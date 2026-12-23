@@ -1,6 +1,41 @@
-#Hotspot Billing for TP-Link Omada (M-Pesa)
-A self-hosted Wi-Fi hotspot billing platform for TP-Link Omada EAP access points in standalone mode (external portal + RADIUS), with M-Pesa STK Push (Safaricom Daraja). Brand it with your own name.
+<!-- Logo: add docs/logo.png and uncomment the next line -->
+<!-- <p align="center"><img src="docs/logo.png" width="120" alt="logo"></p> -->
 
+# Omada M-Pesa Hotspot Billing
+
+**Built by [Henry Wambua](https://github.com/Henrywambua254).** I created this to run my own Wi-Fi hotspot business in Kenya, and I'm sharing it so other hotspot owners can run theirs. Contributions are welcome.
+
+A self-hosted Wi-Fi hotspot billing platform for **TP-Link Omada EAP access points** (standalone mode, external portal + RADIUS), with **M-Pesa STK Push** payments through Safaricom Daraja. Install it on your own server, give it your own brand name, and keep 100% of your customers, data and earnings.
+
+![Licence: MIT](https://img.shields.io/badge/licence-MIT-green) ![Status](https://img.shields.io/badge/status-in%20production-brightgreen)
+
+### Built with
+![Ubuntu](https://img.shields.io/badge/Ubuntu%2024.04-E95420?logo=ubuntu&logoColor=white)
+![Python](https://img.shields.io/badge/Python%203.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-003545?logo=mariadb&logoColor=white)
+![FreeRADIUS](https://img.shields.io/badge/FreeRADIUS%203-2F4F7F)
+![Caddy](https://img.shields.io/badge/Caddy-1F88C0?logo=caddy&logoColor=white)
+![Let's Encrypt](https://img.shields.io/badge/Let's%20Encrypt-003A70?logo=letsencrypt&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![PWA](https://img.shields.io/badge/PWA-5A0FC8?logo=pwa&logoColor=white)
+![TP-Link Omada](https://img.shields.io/badge/TP--Link%20Omada-4ACBD6?logo=tplink&logoColor=white)
+![M-Pesa](https://img.shields.io/badge/M--Pesa%20Daraja-00A650)
+![Oracle Cloud](https://img.shields.io/badge/Oracle%20Cloud%20Free%20Tier-F80000?logo=oracle&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-AI%20agents-black)
+
+## Contents
+[How it works](#how-it-works) · [Features](#features) · [Requirements](#requirements) · [Install](#install) · [Access point setup](#access-point-setup) · [After installing](#after-installing) · [Backups](#backups) · [Troubleshooting](#troubleshooting) · [Limits](#notes-and-limits) · [Roadmap](#roadmap) · [Contributing](#contributing) · [Licence](#licence)
+
+## How it works
+~~
+Customer phone --Wi-Fi--> TP-Link EAP (standalone, external portal)
+                             |  RADIUS (login, usage)       ^ login hand-off
+                             v                              |
+              Your server: FreeRADIUS + MariaDB + app (FastAPI) + HTTPS (Caddy)
+                             |                              ^
+                 M-Pesa STK Push (Safaricom Daraja) --------+ payment confirmation
+~~
 1. A customer joins your Wi-Fi and the EAP opens your branded portal.
 2. They pick a plan and approve the M-Pesa prompt on their phone.
 3. Safaricom confirms the payment, the server creates their login, and the EAP lets them online until the plan ends.
@@ -26,9 +61,7 @@ A self-hosted Wi-Fi hotspot billing platform for TP-Link Omada EAP access points
 **AI agent access (MCP)** with read / write / server-operation keys (works with Claude, Antigravity and other MCP apps)
 
 ## Screenshots
-<!-- Add images to docs/ (blur any real customer data) and list them here, e.g.:
-![Customer portal](docs/portal.png) ![Admin console](docs/admin.png) -->
-*Coming soon.*
+*Coming soon.* (Add images to a docs folder, blur any real customer data, and link them here.)
 
 ## Requirements
 - **A server:** Ubuntu 24.04 with a public IP. Runs on **1 GB RAM with 2 GB swap** (e.g. Oracle Cloud Always Free).
@@ -38,11 +71,11 @@ A self-hosted Wi-Fi hotspot billing platform for TP-Link Omada EAP access points
 - Cloud firewall open for **TCP 80, 443** and **UDP 1812, 1813**.
 
 ## Install
-```bash
+~~bash
 git clone https://github.com/Henrywambua254/Omada-Mpesa-Hotspot-Billing.git
 cd Omada-Mpesa-Hotspot-Billing
 sudo ./install.sh
-```
+~~
 The installer asks for your **brand name**, **domain** and **server IP**, then installs and configures MariaDB, FreeRADIUS, the app, HTTPS, timers, security updates and fail2ban, and creates your admin account. At the end it prints the exact settings for your access points.
 
 ## Access point setup
@@ -72,15 +105,15 @@ If your router gives clients IPv6 addresses, turn off LAN IPv6 (the EAP portal w
 1. Sign in at `https://<your-domain>/kasiadmin` and turn on **two-step sign-in** (Security). Then trust your phone and laptop and add passkeys.
 2. **M-Pesa → Change payment account:** enter your Daraja keys, passkey, store and till, then send a **KSh 1 test**.
 3. **Plans & prices** and **Settings** (portal texts, free trial, speeds).
-4. **Email alerts:** add a Gmail address and App Password to `/etc/kasinet/config.json` (`smtp_user`, `smtp_pass`), then `sudo systemctl restart kasinet`.
+4. **Email alerts:** add a Gmail address and App Password to `/etc/kasinet/config.json` (`smtp_user`, `smtp_pass`), then run `sudo systemctl restart kasinet`.
 
 ## Backups
 Daily encrypted backups to any storage that accepts uploads by URL (e.g. an Oracle Object Storage pre-authenticated request):
-```bash
+~~bash
 sudo sh -c 'openssl rand -hex 32 > /etc/kasinet/backup.key && chmod 600 /etc/kasinet/backup.key'
-echo "PAR_URL='https://…your upload URL…/'" | sudo tee /etc/kasinet/backup.conf >/dev/null && sudo chmod 600 /etc/kasinet/backup.conf
+echo "PAR_URL='https://your-upload-url/'" | sudo tee /etc/kasinet/backup.conf >/dev/null && sudo chmod 600 /etc/kasinet/backup.conf
 sudo systemctl enable --now kasinet-backup.timer
-```
+~~
 Keep a copy of `backup.key` somewhere safe off the server: without it, backups can't be decrypted.
 
 ## Troubleshooting
@@ -107,30 +140,3 @@ Contributions are very welcome: bug fixes, translations, new access point suppor
 
 ## Licence
 MIT © Henry Wambua. See [LICENSE](LICENSE).
-EOF
-cat > CONTRIBUTING.md <<'EOF'
-# Contributing
-
-Thanks for helping improve this project!
-
-1. **Open an issue first** for anything bigger than a small fix, so we can agree on the approach.
-2. **Fork** the repository, create a branch, make your change, and open a **pull request** with a clear description and screenshots for UI changes.
-3. **Never include real data:** no phone numbers, M-Pesa codes, keys, passwords or customer details in code, issues or screenshots.
-4. Keep the portal **light and mobile-first** (many customers use low-end phones), and keep customer-facing text short and plain.
-5. Test on a real setup if you can (Ubuntu 24.04 + a TP-Link Omada EAP), and say what you tested.
-
-Ideas that are especially welcome: translations (Kiswahili first), support for more access points or routers, logo and design work, and documentation.
-EOF
-cat > SECURITY.md <<'EOF'
-# Security
-
-If you find a security problem, **please don't open a public issue**. Report it privately through GitHub:
-**Security → Report a vulnerability** on this repository.
-
-Please include what you found, how to reproduce it, and what it could allow. You'll get a reply as soon as possible, and credit once it's fixed (unless you'd rather stay anonymous).
-EOF
-git add README.md CONTRIBUTING.md SECURITY.md
-git -c user.name="Henrywambua254" -c user.email="Henrywambua254@users.noreply.github.com" commit -q -m "Improve README; add contributing and security guides" && echo "COMMITTED"
-read -rsp "Paste your GitHub token (hidden): " GHT; echo
-git push "https://Henrywambua254:$GHT@github.com/Henrywambua254/Omada-Mpesa-Hotspot-Billing.git" main && echo "PUSHED"
-unset GHT
