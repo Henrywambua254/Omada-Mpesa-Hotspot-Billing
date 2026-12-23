@@ -1,0 +1,9 @@
+[Unit]
+Description={{BRAND}}: re-check unconfirmed M-Pesa payments
+
+[Service]
+Type=oneshot
+User=kasinet
+Group=kasinet
+WorkingDirectory=/opt/kasinet
+ExecStart=/opt/kasinet/venv/bin/python /opt/kasinet/app.py sweep

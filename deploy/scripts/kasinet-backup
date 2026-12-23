@@ -1,0 +1,24 @@
+#!/bin/bash
+# {{BRAND}} daily backup: database + config + app, 7 rotating files (one per weekday)
+set -euo pipefail
+DIR=/var/backups/kasinet
+DAY=$(date +%a)
+mkdir -p "$DIR"; chmod 700 "$DIR"
+TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+mysqldump --single-transaction --quick radius | gzip -9 > "$TMP/db.sql.gz"
+tar -czf "$TMP/files.tgz" -C / etc/kasinet opt/kasinet/app.py opt/kasinet/static etc/caddy/Caddyfile \
+  etc/freeradius/3.0/clients.conf etc/freeradius/3.0/mods-available/sql \
+  etc/systemd/system/kasinet.service etc/systemd/system/kasinet-sweep.service etc/systemd/system/kasinet-sweep.timer
+tar -cf "$DIR/kasinet-$DAY.tar" -C "$TMP" db.sql.gz files.tgz
+chmod 600 "$DIR/kasinet-$DAY.tar"
+SIZE=$(du -h "$DIR/kasinet-$DAY.tar" | cut -f1)
+OFF="local only"
+if [ -f /etc/kasinet/backup.conf ]; then
+  . /etc/kasinet/backup.conf
+  if [ -n "${PAR_URL:-}" ]; then
+    openssl enc -aes-256-cbc -pbkdf2 -salt -pass file:/etc/kasinet/backup.key -in "$DIR/kasinet-$DAY.tar" -out "$TMP/up.enc"
+    if curl -sf -T "$TMP/up.enc" "${PAR_URL}kasinet-$DAY.tar.enc" -o /dev/null; then OFF="copied off-server"; else OFF="OFF-SERVER COPY FAILED"; fi
+  fi
+fi
+mysql radius -e "INSERT INTO kn_audit (actor, action, details) VALUES ('System','Backup','kasinet-$DAY.tar ($SIZE), $OFF')"
+echo "backup kasinet-$DAY.tar | $SIZE | $OFF"

@@ -1,0 +1,2 @@
+# {{BRAND}} app (AI agent server operations): only these exact commands, nothing else
+kasinet ALL=(root) NOPASSWD: /usr/bin/systemctl start --no-block kasinet-backup.service, /usr/bin/systemctl start --no-block kasinet-sweep.service, /usr/bin/systemctl restart --no-block kasinet.service, /usr/bin/systemctl restart --no-block freeradius.service, /usr/bin/journalctl -u kasinet.service -n 80 --no-pager -o short-iso, /usr/bin/journalctl -u freeradius.service -n 80 --no-pager -o short-iso

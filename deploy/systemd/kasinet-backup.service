@@ -1,0 +1,7 @@
+[Unit]
+Description={{BRAND}} daily backup
+After=mariadb.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/kasinet-backup

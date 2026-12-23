@@ -1,0 +1,7 @@
+[Unit]
+Description=Daily {{BRAND}} security update report
+[Timer]
+OnCalendar=*-*-* 07:15
+Persistent=true
+[Install]
+WantedBy=timers.target

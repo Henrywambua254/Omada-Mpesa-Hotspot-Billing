@@ -1,0 +1,22 @@
+#!/bin/bash
+# Summarise the last 24 hours of automatic security updates; send a {{BRAND}} alert only if something happened.
+LOG=/var/log/unattended-upgrades/unattended-upgrades.log
+SINCE=$(date -d '24 hours ago' '+%Y-%m-%d %H:%M')
+PKGS=$(awk -v s="$SINCE" 'substr($0,1,16) >= s && /Packages that will be upgraded:/ {sub(/.*upgraded: /,""); print}' "$LOG" 2>/dev/null | tr '\n' ' ' | xargs)
+ERRS=$(awk -v s="$SINCE" 'substr($0,1,16) >= s && / ERROR /' "$LOG" 2>/dev/null | tail -3 | cut -c1-200)
+BOOT=$(uptime -s)
+LINES=""
+[ -n "$PKGS" ] && LINES="Security updates installed: $PKGS."
+if [ "$(date -d "$BOOT" +%s)" -gt "$(date -d '24 hours ago' +%s)" ]; then
+  LINES="$LINES
+The server restarted at $(date -d "$BOOT" '+%H:%M on %d %b') and is running: $(systemctl is-active freeradius mariadb caddy kasinet | paste -sd' ')."
+fi
+[ -f /var/run/reboot-required ] && LINES="$LINES
+A restart is scheduled for 04:30 to finish an update."
+[ -n "$ERRS" ] && LINES="$LINES
+Problems during updates:
+$ERRS"
+[ -z "$LINES" ] && exit 0
+TITLE="Server updates"
+[ -n "$ERRS" ] && TITLE="Server updates had a problem"
+cd /opt/kasinet && sudo -u kasinet /opt/kasinet/venv/bin/python -c 'import sys, app; print(app.notify(sys.argv[1], sys.argv[2]))' "$TITLE" "$LINES"

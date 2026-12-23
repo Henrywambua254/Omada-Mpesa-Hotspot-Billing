@@ -1,0 +1,21 @@
+{
+  "callback_token": "",
+  "db_name": "",
+  "db_pass": "",
+  "db_user": "",
+  "mpesa_env": "",
+  "mpesa_key": "",
+  "mpesa_partyb": "",
+  "mpesa_passkey": "",
+  "mpesa_secret": "",
+  "mpesa_shortcode": "",
+  "mpesa_type": "",
+  "public_ip": "",
+  "public_url": "",
+  "radius_secret": "",
+  "smtp_host": "",
+  "smtp_pass": "",
+  "smtp_port": "",
+  "smtp_user": "",
+  "vapid_public": ""
+}

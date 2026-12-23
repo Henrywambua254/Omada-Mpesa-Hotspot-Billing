@@ -1,0 +1,1637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f172a">
+<title>{{BRAND}} Console</title>
+<style>
+:root{--ink:#142235;--muted:#718096;--line:#e3e9ef;--bg:#f4f6f8;--navy:#0f172a;--teal:#0f766e;--cyan:#14b8a6;--red:#c2413a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.layout{min-height:100vh;display:grid;grid-template-columns:230px 1fr}
+.side{background:var(--navy);color:#cbd5e1;padding:20px 12px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;font-weight:900;font-size:17px;padding:0 8px}.brand svg{width:36px;height:36px;flex-shrink:0}.brand small{display:block;color:#91a4b8;font-size:9px;letter-spacing:.12em}
+.nav{display:grid;gap:3px}.navlbl{font-size:9px;letter-spacing:.14em;color:#708197;font-weight:900;padding:0 11px;margin:8px 0 3px;text-transform:uppercase}
+.navbtn{border:0;background:transparent;color:#aebccc;border-radius:9px;padding:9px 11px;text-align:left;display:flex;gap:10px;align-items:center;font-size:12.5px;font-weight:700}
+.navbtn:hover,.navbtn.active{background:#1e3443;color:#e6fffa}.navbtn.active{box-shadow:inset 3px 0 var(--cyan)}.navbtn .ic{width:18px;text-align:center}
+.sidefoot{margin-top:auto;border-top:1px solid #273748;padding:12px 8px 0;font-size:11px;color:#8fa1b3}.sidefoot b{color:#e2e8f0;display:block;margin-bottom:6px}
+.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;position:sticky;top:0;z-index:5;gap:10px}
+.crumb{font-size:10px;color:var(--muted);letter-spacing:.06em}.topbar h1{font-size:18px;margin:1px 0 0;letter-spacing:-.4px}
+.tr{display:flex;gap:8px;flex-wrap:wrap}
+.content{padding:22px 26px 40px;max-width:1400px}
+.page{display:none}.page.active{display:block;animation:fade .15s}@keyframes fade{from{opacity:.4}to{opacity:1}}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mt{margin-top:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0;box-shadow:0 2px 6px #0f172a05}
+.card h3{font-size:13px;margin:0 0 10px}
+.kpi .lbl{font-size:11px;color:var(--muted)}.kpi .val{font-size:24px;font-weight:900;letter-spacing:-.8px;margin:6px 0 2px;font-variant-numeric:tabular-nums}.kpi .sub{font-size:10.5px;color:var(--muted)}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 12px;font-weight:800;font-size:12px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}.btn.danger{color:var(--red);border-color:#f0c5c1;background:#fff8f7}.btn.sm{padding:5px 8px;font-size:11px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #edf0f3;white-space:nowrap;vertical-align:middle}
+th{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#7b8796;background:#f8fafb}tr:last-child td{border-bottom:0}td.r,th.r{text-align:right}
+.tag{display:inline-block;font-size:10px;font-weight:900;padding:3px 7px;border-radius:7px;background:#e6f8ef;color:#087f5b}.tag.warn{background:#fff3d6;color:#976100}.tag.red{background:#ffebeb;color:#b42318}.tag.gray{background:#eef2f6;color:#526174}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;min-width:200px}
+.field{display:grid;gap:5px;margin-bottom:11px}.field label{font-size:11px;font-weight:800;color:#526174}
+.field input,.field select,.field textarea{width:100%;padding:9px 10px;border:1px solid #d6dfe7;border-radius:8px;background:#fff;outline:none}
+.field textarea{min-height:80px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #14b8a615}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:12px;font-weight:700}.chk input{accent-color:var(--teal);width:16px;height:16px}
+.muted{color:var(--muted)}.tiny{font-size:11px}
+.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px;flex-wrap:wrap}.pagehead h2{margin:0;font-size:22px;letter-spacing:-.7px}.pagehead p{margin:4px 0 0;color:var(--muted)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:160px;padding-top:8px}.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;min-width:0}
+.bar{width:100%;max-width:26px;background:linear-gradient(180deg,#2dd4bf,#0f766e);border-radius:5px 5px 2px 2px;min-height:3px}.col small{font-size:9px;color:var(--muted)}.col b{font-size:9px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #edf0f3}.row:last-child{border:0}
+.notice{padding:11px 13px;background:#fff6df;color:#8b5600;border:1px solid #f4dfaa;border-radius:10px;font-size:12px;margin-bottom:12px}.notice.ok{background:#effaf7;color:#0f5e55;border-color:#cdeee4}
+.modalbg{display:none;position:fixed;inset:0;background:#0f172a77;z-index:20;align-items:center;justify-content:center;padding:20px}.modalbg.open{display:flex}
+.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 70px #0003}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.mhead h2{margin:0;font-size:17px}.x{border:0;background:#eef2f6;border-radius:50%;width:30px;height:30px;font-size:17px}
+.mact{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
+.toast{position:fixed;right:22px;bottom:22px;background:#0f172a;color:#fff;border-radius:10px;padding:11px 15px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:40;max-width:420px}.toast.show{opacity:1;transform:none}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(140deg,#0f172a,#123f43 70%,#0f766e)}
+.lcard{width:min(380px,100%);background:#fff;border-radius:18px;padding:26px;box-shadow:0 20px 60px #0004}
+.err{color:#b42318;font-size:12px;min-height:18px;margin-top:8px}
+.codes{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.9;background:#f6f9fb;border:1px solid var(--line);border-radius:10px;padding:12px;max-height:300px;overflow:auto;columns:2}
+.empty{padding:26px;text-align:center;color:var(--muted);white-space:normal}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.side{position:static;height:auto;padding:10px;gap:8px}.nav{display:flex;overflow:auto}.navlbl,.sidefoot{display:none}.navbtn{white-space:nowrap}.g3,.g2{grid-template-columns:1fr}.content{padding:14px}.topbar{padding:0 14px}}
+@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%}#printArea .codes{max-height:none;border:0;font-size:16px}}
+.pbar{height:10px;background:#eaf0f4;border-radius:20px;overflow:hidden}.pbar span{display:block;height:100%;background:linear-gradient(90deg,#2dd4bf,#0f766e);border-radius:20px}
+.heat{display:grid;grid-template-columns:34px repeat(24,minmax(0,1fr));gap:2px;font-size:9px}
+.heat .hc{height:20px;border-radius:3px}.heat .hh{text-align:center;color:var(--muted)}.heat .hd{color:var(--muted);font-weight:800;align-self:center}
+.fun{display:grid;gap:8px}.fun .fr2{display:grid;grid-template-columns:150px 1fr 110px;gap:10px;align-items:center;font-size:12px}
+.fun .fb{height:26px;border-radius:7px;background:linear-gradient(90deg,#2dd4bf,#0f766e);min-width:3px}
+.kn-mtop,.kn-tabs,.kn-back{display:none}
+@media (max-width:900px){
+  body{overflow-x:hidden}
+  .kn-wrap{display:block!important;grid-template-columns:none!important}
+  .kn-side{position:fixed!important;top:0;left:0;bottom:0;width:84vw!important;max-width:320px;z-index:70;overflow-y:auto;transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 0 40px #0006}
+  body.kn-nav .kn-side{transform:none}
+  .kn-back{display:block;position:fixed;inset:0;background:#0007;z-index:65;opacity:0;pointer-events:none;transition:opacity .2s}
+  body.kn-nav .kn-back{opacity:1;pointer-events:auto}
+  .kn-main{margin:0!important;width:auto!important;max-width:100%!important;padding:0 12px 92px!important;min-width:0}
+  body.kn-authed .kn-mtop{display:flex;position:sticky;top:0;z-index:50;align-items:center;gap:10px;padding:10px 12px;background:#0b1220;color:#fff;margin:0 -12px 12px}
+  .kn-mtop b{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kn-mtop button{background:#ffffff1f;border:0;color:#fff;width:40px;height:40px;border-radius:12px;font-size:18px;cursor:pointer}
+  body.kn-authed .kn-tabs{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid #e5e7eb;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #0f172a14}
+  .kn-tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:11px;font-weight:700;color:#64748b;padding:4px 0;cursor:pointer}
+  .kn-tabs button .i{font-size:19px;line-height:1.1}
+  .kn-tabs button.on{color:#0f766e}
+  .grid.g2,.grid.g3{grid-template-columns:1fr!important}
+  .grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .fr{display:grid!important;grid-template-columns:1fr!important}
+  .pagehead{flex-direction:column;align-items:stretch!important;gap:10px}
+  .tr,.toolbar{flex-wrap:wrap}
+  .toolbar>*{flex:1 1 140px;min-width:0}
+  input,select,textarea{font-size:16px!important}
+  .card{padding:14px!important}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tablewrap table{min-width:560px}
+  #inHeatmap{overflow-x:auto}.heat{min-width:600px}
+  .fun .fr2{grid-template-columns:105px 1fr 70px}
+  .kpi .val{font-size:22px}
+}
+@media (max-width:900px){
+  .kn-side{display:flex!important;flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;height:100%!important;padding:14px 10px 24px!important;overflow-y:auto!important;overflow-x:hidden!important}
+  .kn-side .kn-navlist{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;overflow:visible!important;gap:2px!important;width:100%!important;height:auto!important}
+  .kn-side .navbtn{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;width:100%!important;flex:none!important;min-height:46px;padding:11px 14px!important;text-align:left!important;white-space:nowrap!important;font-size:15px!important;border-radius:12px!important}
+  .kn-side .navbtn .ic{width:22px;text-align:center;flex:none}
+  .kn-side .navlbl{display:block!important;width:100%!important;padding:14px 14px 4px!important;font-size:11px!important;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+}
+.onl{display:grid;gap:8px}@media(min-width:900px){.onl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.onl-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
+.onl-card:hover{border-color:#0f766e;box-shadow:0 4px 14px #0f766e1a}.onl-ic{font-size:22px;width:28px;text-align:center}
+.onl-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.onl-main b,.onl-main span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.onl-side{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;white-space:nowrap}
+.dvsec{border:1px solid #e2e8f0;border-radius:12px;padding:0 12px;margin:8px 0;background:#fff}
+.dvsec>summary{cursor:pointer;font-weight:800;padding:11px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.dvsec>summary::-webkit-details-marker{display:none}.dvsec>summary::after{content:'▾';color:#64748b}.dvsec[open]>summary::after{content:'▴'}.dvsec[open]{padding-bottom:10px}
+.dvchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+</style>
+<link rel="manifest" href="/admin.webmanifest"><meta name="theme-color" content="#0f766e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="{{BRAND}} Console"><link rel="apple-touch-icon" href="/console-180.png">
+</head>
+<body>
+
+<div id="login" class="login hidden">
+  <form class="lcard" id="loginForm" autocomplete="on">
+    <div class="brand" style="color:var(--ink);padding:0;margin-bottom:18px"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#0F766E"/><path d="M7 26h8l4-10 7 18 5-12h10" fill="none" stroke="#D1FAE5" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="39.5" cy="22" r="2.2" fill="#FBBF24"/></svg><span>{{BRAND}}<small style="color:var(--muted)">ADMIN CONSOLE</small></span></div>
+    <div class="field"><label for="lUser">Username</label><input id="lUser" autocomplete="username" required></div>
+    <div class="field"><label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+    <div class="field hidden" id="lCodeWrap"><label for="lCode">6-digit code from your app</label><input id="lCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+    <button class="btn primary" id="lBtn" style="width:100%;justify-content:center;padding:11px">Sign in</button>
+    <div class="err" id="lErr"></div>
+    <p class="tiny muted" style="margin:6px 0 0">5 wrong attempts locks sign-in for 15 minutes.</p>
+  </form>
+</div>
+
+<div id="appRoot" class="layout hidden">
+  <aside class="side">
+    <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#0F766E"/><path d="M7 26h8l4-10 7 18 5-12h10" fill="none" stroke="#D1FAE5" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="39.5" cy="22" r="2.2" fill="#FBBF24"/></svg><span>{{BRAND}}<small>ADMIN CONSOLE</small></span></div>
+    <div class="nav">
+      <div class="navlbl">Business</div>
+      <button class="navbtn" data-page="overview"><span class="ic">▦</span>Overview</button>
+      <button class="navbtn" data-page="insights"><span class="ic">◔</span>Insights</button>
+      <button class="navbtn" data-page="notify"><span class="ic">🔔</span>Notifications</button>
+      <button class="navbtn" data-page="sessions"><span class="ic">◉</span>Online now</button>
+      <button class="navbtn" data-page="usage"><span class="ic">◍</span>Data usage</button>
+      <button class="navbtn" data-page="speed"><span class="ic">⚡</span>Speed tests</button>
+      <button class="navbtn" data-page="subs"><span class="ic">⏱</span>Active plans</button>
+      <button class="navbtn" data-page="customers"><span class="ic">♙</span>Customers</button>
+      <button class="navbtn" data-page="payments"><span class="ic">◈</span>Payments</button>
+      <button class="navbtn" data-page="finance"><span class="ic">₭</span>Finance</button>
+      <div class="navlbl">Sell</div>
+      <button class="navbtn" data-page="plans"><span class="ic">◇</span>Plans &amp; prices</button>
+      <button class="navbtn" data-page="vouchers"><span class="ic">▤</span>Vouchers</button>
+      <button class="navbtn" data-page="status"><span class="ic">⚑</span>Status updates</button>
+      <div class="navlbl">System</div>
+      <button class="navbtn" data-page="network"><span class="ic">⌁</span>Network</button>
+      <button class="navbtn" data-page="mpesa"><span class="ic">M</span>M-Pesa</button>
+      <button class="navbtn" data-page="security"><span class="ic">⚿</span>Security</button>
+      <button class="navbtn" data-page="health"><span class="ic">♥</span>System health</button>
+      <button class="navbtn" data-page="alerts"><span class="ic">🔔</span>Alerts</button>
+      <button class="navbtn" data-page="mcp"><span class="ic">✦</span>AI agent (MCP)</button>
+      <button class="navbtn" data-page="settings"><span class="ic">⚙</span>Settings</button>
+      <button class="navbtn" data-page="audit"><span class="ic">≡</span>Audit log</button>
+    </div>
+    <div class="sidefoot"><b id="who">admin</b><button class="btn sm" id="logout">Sign out</button></div>
+  </aside>
+  <div>
+    <header class="topbar">
+      <div><div class="crumb">KASINET / <span id="crumb">OVERVIEW</span></div><h1 id="title">Overview</h1></div>
+      <div class="tr"><button class="btn" id="refreshBtn">↻ Refresh</button><a class="btn" href="/" target="_blank" rel="noopener">Open portal ↗</a></div>
+    </header>
+    <main class="content">
+
+      <section class="page" id="page-overview">
+        <div id="apSeen" class="notice ok"></div>
+        <div class="grid g4">
+          <div class="card kpi"><div class="lbl">Collected today</div><div class="val" id="k-today">—</div><div class="sub" id="k-today-sub"></div></div>
+          <div class="card kpi"><div class="lbl">Last 7 days</div><div class="val" id="k-7">—</div><div class="sub">Confirmed M-Pesa payments</div></div>
+          <div class="card kpi"><div class="lbl">Last 30 days</div><div class="val" id="k-30">—</div><div class="sub">Confirmed M-Pesa payments</div></div>
+          <div class="card kpi"><div class="lbl">Online now</div><div class="val" id="k-online">—</div><div class="sub">Devices with a live session</div></div>
+        </div>
+        <div class="grid g4 mt">
+          <div class="card kpi"><div class="lbl">Active plans</div><div class="val" id="k-active">—</div><div class="sub">Paid, voucher or trial time left</div></div>
+          <div class="card kpi"><div class="lbl">Free trials · 7 days</div><div class="val" id="k-trials">—</div><div class="sub">One per device per week</div></div>
+          <div class="card kpi"><div class="lbl">Unconfirmed payments · 24h</div><div class="val" id="k-pending">—</div><div class="sub">Waiting or no M-Pesa reply</div></div>
+          <div class="card kpi"><div class="lbl">Customers</div><div class="val" id="k-customers">—</div><div class="sub">Devices with saved details or payments</div></div>
+        </div>
+        <div class="grid g2 mt">
+          <div class="card"><h3>Collections · last 14 days</h3><div class="chart" id="chart"></div></div>
+          <div class="card"><h3>Top plans · last 30 days</h3><div id="byPlan"></div></div>
+        </div>
+        <div class="grid g4 mt">
+          <div class="card kpi"><div class="lbl">Data used today</div><div class="val" id="k-data-today">—</div><div class="sub">Download + upload, all devices</div></div>
+          <div class="card kpi"><div class="lbl">Data used · 7 days</div><div class="val" id="k-data-7">—</div><div class="sub">Download + upload, all devices</div></div>
+          <div class="card kpi"><div class="lbl">Peak online today</div><div class="val" id="k-peak">—</div><div class="sub">Most devices at once</div></div>
+          <div class="card kpi"><div class="lbl">Default speed</div><div class="val" id="k-speed">—</div><div class="sub">Per device, unless customised</div></div>
+        </div>
+        <div class="grid g2 mt">
+          <div class="card"><h3>Network traffic · last 24 hours</h3><div class="chart" id="trafChart" style="gap:2px"></div><p class="tiny muted" style="margin:8px 0 0">Average Mbps per half hour, from access point reports.</p></div>
+          <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h3 style="margin:0">Top data users · today</h3><button class="btn sm" data-go="usage">All devices</button></div><div id="topUsers"></div></div>
+        </div>
+        <div class="card mt"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="margin:0">Recent payments</h3><button class="btn sm" data-go="payments">View all</button></div>
+          <div class="tablewrap"><table><thead><tr><th>Time</th><th>Customer</th><th>Plan</th><th class="r">Amount</th><th>Status</th><th>M-Pesa code</th></tr></thead><tbody id="recentPay"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-insights">
+        <div class="pagehead"><div><h2>Insights</h2><p>How visitors become customers, when they buy, and who to win back.</p></div>
+          <select id="inDays" class="btn"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div>
+        <div class="grid g2">
+          <div class="card"><h3>Conversion funnel</h3><div id="inFunnel"></div></div>
+          <div class="card"><h3>Retention</h3><div id="inRet"></div></div>
+        </div>
+        <div class="card mt">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><h3 style="margin:0">When it happens</h3>
+            <select id="inHeat" class="btn"><option value="s">Sales (KSh)</option><option value="n">Number of sales</option><option value="online">Devices online</option><option value="mbps">Network traffic (Mbps)</option></select></div>
+          <div id="inHeatmap"></div><p class="tiny muted" id="inHeatNote" style="margin:10px 0 0"></p>
+        </div>
+        <div class="card mt"><h3>Capacity · daily peak traffic</h3><div class="chart" id="inCap" style="gap:3px"></div><p class="tiny muted" id="inCapNote" style="margin:8px 0 0"></p></div>
+        <div class="card mt"><h3>Win back customers</h3>
+          <p class="tiny muted" style="margin:0 0 8px">Customers who haven't bought in over a week, biggest spenders first. "Send offer" creates a free voucher and opens WhatsApp with a message ready to send.</p>
+          <div class="tablewrap"><table><thead><tr><th>Customer</th><th>Status</th><th class="r">Purchases</th><th class="r">Spent</th><th>Last bought</th><th>Usually every</th><th>Offer</th><th></th></tr></thead><tbody id="inWin"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-speed">
+        <div class="pagehead"><div><h2>Speed tests</h2><p>Real speed tests by customers on a plan. Typical speeds are medians: half the tests were faster, half slower.</p></div>
+          <div class="tr"><select id="stDays" class="btn"><option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select><button class="btn" id="stCsv">Export CSV</button></div></div>
+        <div class="grid g4">
+          <div class="card kpi"><div class="lbl">Typical download</div><div class="val" id="st-d">—</div><div class="sub" id="st-d2"></div></div>
+          <div class="card kpi"><div class="lbl">Typical upload</div><div class="val" id="st-u">—</div><div class="sub">Mbps</div></div>
+          <div class="card kpi"><div class="lbl">Typical ping</div><div class="val" id="st-p">—</div><div class="sub">ms</div></div>
+          <div class="card kpi"><div class="lbl">Tests</div><div class="val" id="st-n">—</div><div class="sub" id="st-n2"></div></div>
+        </div>
+        <div class="grid g2 mt">
+          <div class="card"><h3>By access point</h3><div id="stAps"></div></div>
+          <div class="card"><h3>Typical download by hour</h3><div class="chart" id="stHours" style="gap:3px"></div><p class="tiny muted" style="margin:6px 0 0">Lower bars at busy hours mean the network is getting congested.</p></div>
+        </div>
+        <div class="card mt"><h3>All tests</h3>
+          <div class="tablewrap"><table><thead><tr><th>Time</th><th>Device</th><th>Access point</th><th>Server</th><th class="r">Down</th><th class="r">Up</th><th class="r">Ping</th><th class="r">Jitter</th><th class="r">Data used</th><th class="r">Limit</th><th></th></tr></thead><tbody id="stRows"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-notify">
+        <div class="pagehead"><div><h2>Notifications</h2><p>Customers who turned on notifications, and messages you send them.</p></div></div>
+        <div class="grid g4">
+          <div class="card kpi"><div class="lbl">Subscribers</div><div class="val" id="nt-s">—</div><div class="sub">devices with notifications on</div></div>
+          <div class="card kpi"><div class="lbl">With an active plan</div><div class="val" id="nt-a">—</div><div class="sub" id="nt-a2"></div></div>
+          <div class="card kpi"><div class="lbl">Sent (30 days)</div><div class="val" id="nt-30">—</div><div class="sub">delivered notifications</div></div>
+          <div class="card kpi"><div class="lbl">Click rate</div><div class="val" id="nt-ctr">—</div><div class="sub">tapped / delivered, 30 days</div></div>
+        </div>
+        <div class="card mt" id="ntCompose"><h3>Send a notification</h3>
+          <div class="fr"><div class="field"><label for="ntAud">Send to</label><select id="ntAud"></select></div>
+            <div class="field"><label for="ntUrl">When tapped, open</label><select id="ntUrl"><option value="/">The portal</option><option value="/?go=plans">Plans (to buy)</option></select></div></div>
+          <div class="toolbar" style="margin-bottom:6px"><span class="tiny muted">Templates:</span>
+            <button class="btn sm" data-nttpl="offer">Offer</button><button class="btn sm" data-nttpl="outage">Outage</button><button class="btn sm" data-nttpl="back">Back online + free time</button><button class="btn sm" data-nttpl="miss">We miss you</button></div>
+          <div class="field"><label for="ntTitle">Title (60 characters)</label><input id="ntTitle" maxlength="60"></div>
+          <div class="field"><label for="ntBody">Message (200 characters). <span class="muted">{name} becomes the customer's first name.</span></label><textarea id="ntBody" rows="3" maxlength="200"></textarea></div>
+          <div id="ntPrev" style="margin:6px 0 10px"></div>
+          <button class="btn primary" id="ntSend">Send</button>
+        </div>
+        <div class="card mt" id="ofCard"><h3>🎁 Personal offers</h3>
+          <p class="tiny muted" style="margin:0 0 8px">An offer only works on that customer's own device. A forwarded link does nothing for anyone else.</p>
+          <div class="fr"><div class="field"><label for="ofCust">Customer</label><select id="ofCust"></select></div>
+            <div class="field"><label for="ofType">Offer</label><select id="ofType"><option value="free">Free time</option><option value="plan">Special price on a plan</option><option value="custom">Custom deal (time + price)</option><option value="percent">% off every plan</option></select></div></div>
+          <div class="fr"><div class="field" id="ofPlanW"><label for="ofPlan">Plan</label><select id="ofPlan"></select></div>
+            <div class="field" id="ofDurW"><label for="ofDur">Time to give (hours)</label><input id="ofDur" type="number" min="0.1" step="0.5" value="3"></div>
+            <div class="field" id="ofPriceW"><label for="ofPrice">Offer price (KSh)</label><input id="ofPrice" type="number" min="1" value="5"></div>
+            <div class="field" id="ofPctW"><label for="ofPct">Discount (%)</label><input id="ofPct" type="number" min="1" max="90" value="30"></div></div>
+          <div class="fr"><div class="field"><label for="ofValid">Valid for (hours)</label><input id="ofValid" type="number" min="1" max="720" value="48"></div>
+            <div class="field"><label for="ofUses">Uses</label><input id="ofUses" type="number" min="1" max="10" value="1"></div></div>
+          <label class="tiny" style="display:flex;gap:6px;align-items:center;margin:4px 0 10px"><input type="checkbox" id="ofNotify" checked> Send them a notification now (if they have notifications on)</label>
+          <button class="btn primary" id="ofCreate">Create offer</button>
+          <div id="ofOut"></div>
+          <div class="tablewrap mt"><table><thead><tr><th>Customer</th><th>Offer</th><th>Status</th><th>Opened</th><th>Used</th><th>Ends</th><th></th></tr></thead><tbody id="ofRows"></tbody></table></div>
+        </div>
+        <div class="card mt"><h3>Automatic notifications</h3><p class="tiny muted" style="margin:0 0 8px">Sent automatically to customers who turned notifications on. Each one replaces the previous on their phone.</p><div id="ntAuto"></div></div>
+        <div class="card mt"><h3>Sent messages</h3>
+          <div class="tablewrap"><table><thead><tr><th>Sent</th><th>Message</th><th>To</th><th class="r">Recipients</th><th class="r">Delivered</th><th class="r">Shown</th><th class="r">Clicked</th><th></th></tr></thead><tbody id="ntMsgs"></tbody></table></div>
+          <p class="tiny muted" style="margin:8px 0 0">Delivered = accepted by the phone's notification service. Shown = appeared on the phone. Clicked = tapped. Phones don't report whether a notification was read.</p>
+        </div>
+        <div class="card mt"><h3>Subscribers</h3>
+          <div class="tablewrap"><table><thead><tr><th>Customer</th><th>Subscribed</th><th>Plan</th><th class="r">Received</th><th class="r">Clicked</th><th></th></tr></thead><tbody id="ntSubs"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-sessions">
+        <div class="pagehead"><div><h2>Online now</h2><p>Devices your access point reports as connected. Refreshes every 30 seconds.</p></div><span class="tag" id="sessCount">0 online</span></div>
+        <div id="sessCards" class="onl"></div>
+      </section>
+
+      <section class="page" id="page-usage">
+        <div class="pagehead"><div><h2>Data usage</h2><p>What each device downloads and uploads, its speed, and its controls. Updated every 5 minutes from your access points.</p></div><button class="btn" id="uExport">Export CSV</button></div>
+        <div class="grid g4">
+          <div class="card kpi"><div class="lbl">Downloaded</div><div class="val" id="u-down">—</div><div class="sub">By customers, this period</div></div>
+          <div class="card kpi"><div class="lbl">Uploaded</div><div class="val" id="u-up">—</div><div class="sub">By customers, this period</div></div>
+          <div class="card kpi"><div class="lbl">Devices with usage</div><div class="val" id="u-dev">—</div><div class="sub">This period</div></div>
+          <div class="card kpi"><div class="lbl">Default speed</div><div class="val" id="u-def">—</div><div class="sub">Change in Settings → Speeds</div></div>
+        </div>
+        <div class="card mt" id="heavyCard"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">Heaviest users · last hour</h3><span class="tiny muted" id="heavyNote"></span></div><div id="heavyList" style="margin-top:8px"></div></div>
+        <div class="grid g2 mt">
+          <div class="card"><h3>By access point</h3><div id="uAps"></div></div>
+          <div class="card"><h3>Daily data (download + upload)</h3><div class="chart" id="uDaily" style="gap:3px"></div></div>
+        </div>
+        <div class="toolbar mt"><select id="uPeriod"><option value="today">Today</option><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option></select><select id="uFilter"><option value="">All devices</option><option value="online">Online now</option><option value="custom">Custom speed</option><option value="blocked">Blocked</option></select><input id="uSearch" placeholder="Search name, phone or device…"></div>
+        <div class="tablewrap"><table><thead><tr><th>Customer / device</th><th>Current plan</th><th class="r">Down</th><th class="r">Up</th><th class="r">Total</th><th>Speed</th><th>Status</th><th>Last seen</th><th></th></tr></thead><tbody id="uRows"></tbody></table></div>
+        <p class="tiny muted" style="margin:10px 2px 0">Usage counts sessions active in the chosen period. Speed changes apply when a device next connects.</p>
+      </section>
+
+      <section class="page" id="page-subs">
+        <div class="pagehead"><div><h2>Active plans</h2><p>Every paid plan, voucher and trial. Extend or end with a reason — all changes are logged.</p></div></div>
+        <div class="toolbar"><select id="subsFilter"><option value="active">Active only</option><option value="all">All</option><option value="ended">Ended</option></select></div>
+        <div class="tablewrap"><table><thead><tr><th>Customer / device</th><th>Plan</th><th>Source</th><th>Reference</th><th>Started</th><th>Ends</th><th>Status</th><th>Actions</th></tr></thead><tbody id="subsRows"></tbody></table></div>
+      </section>
+
+      <section class="page" id="page-customers">
+        <div class="pagehead"><div><h2>Customers</h2><p>Devices that saved their details or paid. Customers edit their own name and number on the portal.</p></div><button class="btn" id="custExport">Export CSV</button></div>
+        <div class="toolbar"><input id="custSearch" placeholder="Search name, phone or device…"></div>
+        <div class="tablewrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Device</th><th class="r">Total spent</th><th>Latest plan ends</th><th>First seen</th><th></th></tr></thead><tbody id="custRows"></tbody></table></div>
+      </section>
+
+      <section class="page" id="page-payments">
+        <div class="pagehead"><div><h2>Payments</h2><p>Only payments confirmed by M-Pesa give access. The latest 300 are shown.</p></div><button class="btn" id="payExport">Export CSV</button></div>
+        <div class="toolbar"><select id="payFilter"><option value="">All payments</option><option value="paid">Paid</option><option value="pending">Waiting</option><option value="timeout">Unconfirmed</option><option value="failed">Failed</option></select></div>
+        <div class="tablewrap"><table><thead><tr><th>Time</th><th>Customer</th><th>Phone</th><th>Plan</th><th class="r">Amount</th><th>Status</th><th>M-Pesa code</th><th>Details</th></tr></thead><tbody id="payRows"></tbody></table></div>
+      </section>
+
+      <section class="page" id="page-finance">
+        <div class="pagehead"><div><h2>Finance</h2><p>Income, costs, profit and break-even. M-Pesa income is added automatically.</p></div>
+          <div class="tr"><select id="fMonth" class="btn"></select><button class="btn" id="fExport">Export CSV</button><button class="btn primary" id="fPdf">Statement PDF</button><label class="tiny" style="display:flex;align-items:center;gap:5px;white-space:nowrap"><input type="checkbox" id="fPdfRc" checked> with receipts</label></div></div>
+        <div class="card" id="ispCycle" style="margin-bottom:12px"></div>
+        <div class="card" id="elecCard" style="margin-bottom:12px"><h3>Electricity · running costs</h3>
+          <div class="fr"><div class="field"><label for="elW">Equipment power (watts, on 24/7)</label><input id="elW" type="number" step="0.1" min="0"></div>
+            <div class="field"><label for="elOn">Count it in profit</label><select id="elOn"><option value="1">Yes</option><option value="0">No</option></select></div></div>
+          <div class="fr"><div class="field"><label for="elK">Token: KSh</label><input id="elK" type="number" min="0"></div>
+            <div class="field"><label for="elKwh">buys (kWh)</label><input id="elKwh" type="number" step="0.1" min="0"></div></div>
+          <div id="elCalc"></div>
+          <button class="btn primary" id="elSave" style="margin-top:8px">Save</button>
+          <p class="tiny muted" style="margin:8px 0 0">EAP 110 version 4 or newer: 2.8 W; older versions up to 7.7 W (see the label underneath). Add about 15% for the power adapter. If your fibre ONT is on your meter, add its watts too. The cost is added to your expenses automatically about every KSh 10.</p>
+        </div>
+        <div class="grid g4">
+          <div class="card kpi"><div class="lbl">Income</div><div class="val" id="f-in">—</div><div class="sub" id="f-in-sub"></div></div>
+          <div class="card kpi"><div class="lbl">Costs</div><div class="val" id="f-cost">—</div><div class="sub" id="f-cost-sub"></div></div>
+          <div class="card kpi"><div class="lbl">Profit</div><div class="val" id="f-profit">—</div><div class="sub">Income minus costs</div></div>
+          <div class="card kpi"><div class="lbl">Break-even</div><div class="val" id="f-be">—</div><div class="sub" id="f-be-sub"></div></div>
+        </div>
+        <div class="grid g2 mt">
+          <div class="card"><h3>Break-even</h3><div id="fBE"></div></div>
+          <div class="card"><h3>ISP details (calendar month view)</h3>
+            <div class="field"><label for="fIspName">Provider / package</label><input id="fIspName" maxlength="60" placeholder="e.g. Safaricom Fibre 40 Mbps"></div>
+            <div class="fr"><div class="field"><label for="fIspCost">Monthly cost (KSh)</label><input id="fIspCost" type="number" min="0"></div>
+              <div class="field"><label for="fIspDue">Due on day</label><input id="fIspDue" type="number" min="1" max="28"></div></div>
+            <div class="row"><span>Next payment due</span><b id="fIspNext">—</b></div>
+            <div class="tr" style="margin-top:10px"><button class="btn" id="fIspSave">Save ISP details</button><button class="btn primary" id="fIspRecord">Record this month's ISP payment</button></div>
+          </div>
+        </div>
+        <div class="grid g2 mt">
+          <div class="card"><h3>Daily M-Pesa income</h3><div class="chart" id="fChart" style="gap:3px"></div></div>
+          <div class="card"><h3>Income by plan</h3><div id="fPlans"></div></div>
+        </div>
+        <div class="card mt"><h3>Other income &amp; expenses</h3>
+          <div class="toolbar">
+            <input id="lDate" type="date" style="min-width:140px">
+            <select id="lKind"><option value="expense">Expense</option><option value="income">Income</option></select>
+            <input id="lCat" list="lCats" placeholder="Category" maxlength="40" style="min-width:170px"><datalist id="lCats"></datalist>
+            <input id="lAmt" type="number" min="1" placeholder="Amount (KSh)" style="min-width:130px">
+            <input id="lNote" maxlength="200" placeholder="Note (optional)">
+            <button class="btn primary" id="lAdd">Add</button>
+          </div>
+          <div class="tablewrap"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Note</th><th class="r">Amount</th><th>Added by</th><th></th></tr></thead><tbody id="lRows"></tbody></table></div>
+          <p class="tiny muted" style="margin:8px 0 0">Record cash voucher sales as income so they count towards profit. If no ISP payment is recorded for a month, the monthly ISP cost above is counted as expected.</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-plans">
+        <div class="pagehead"><div><h2>Plans &amp; prices</h2><p>What customers see on the portal. Hidden plans stay valid for anyone who already bought them.</p></div><button class="btn primary" data-editplan="0">＋ New plan</button></div>
+        <div class="tablewrap"><table><thead><tr><th>Order</th><th>Name</th><th>Duration</th><th>Speed shown on portal</th><th class="r">Price</th><th>Badge</th><th>Portal</th><th></th></tr></thead><tbody id="planRows"></tbody></table></div>
+        <div class="notice mt">Plan speeds are what customers see on the portal. The speed each device actually gets is set in Settings → Speeds (everyone) and per device under Data usage.</div>
+      </section>
+
+      <section class="page" id="page-vouchers">
+        <div class="pagehead"><div><h2>Vouchers</h2><p>For cash sales and gifts. Each code works once, on one device.</p></div><button class="btn" id="vExport">Export CSV</button></div>
+        <div class="grid g2">
+          <div class="card"><h3>Create vouchers</h3>
+            <div class="field"><label for="vPlan">Plan</label><select id="vPlan"></select></div>
+            <div class="fr"><div class="field"><label for="vCount">How many</label><input id="vCount" type="number" min="1" max="200" value="5"></div>
+              <div class="field"><label for="vMode">Validity</label><select id="vMode"><option value="plan">Same as plan</option><option value="custom">Custom</option></select></div></div>
+            <div class="fr hidden" id="vCustom"><div class="field"><label for="vVal">Length</label><input id="vVal" type="number" min="1" value="2"></div>
+              <div class="field"><label for="vUnit">Unit</label><select id="vUnit"><option value="1">Minutes</option><option value="60" selected>Hours</option><option value="1440">Days</option></select></div></div>
+            <div class="fr"><div class="field"><label for="vBy">Redeem before (optional)</label><input id="vBy" type="date"></div>
+              <div class="field"><label for="vNote">Note</label><input id="vNote" maxlength="100" placeholder="e.g. Shop batch Dec"></div></div>
+            <button class="btn primary" id="vGen">Create vouchers</button>
+          </div>
+          <div class="card"><h3>How vouchers work</h3>
+            <div class="row"><span>Time starts</span><b>When the customer redeems it</b></div>
+            <div class="row"><span>Uses</span><b>Once, on one device</b></div>
+            <div class="row"><span>Redeem before</span><b>Last day an unused code works</b></div>
+            <div class="row"><span>Where customers redeem</span><b>Portal → My Wi-Fi</b></div>
+            <p class="tiny muted" style="margin:10px 0 0">Void a code if it's lost or sold by mistake. Used codes can't be changed — extend the customer's plan instead.</p>
+          </div>
+        </div>
+        <div class="toolbar mt"><select id="vFilter"><option value="">All codes</option><option value="unused">Unused</option><option value="used">Used</option><option value="void">Void</option></select></div>
+        <div class="tablewrap"><table><thead><tr><th>Code</th><th>Plan</th><th>Validity</th><th>Note</th><th>Redeem before</th><th>Status</th><th>Used</th><th></th></tr></thead><tbody id="vRows"></tbody></table></div>
+      </section>
+
+      <section class="page" id="page-status">
+        <div class="pagehead"><div><h2>Status updates</h2><p>Shown on the portal's Help page. Ongoing issues also appear as a banner on the home page.</p></div></div>
+        <div class="grid g2">
+          <div class="card"><h3>Post an update</h3>
+            <div class="field"><label for="aTitle">Title</label><input id="aTitle" maxlength="120" placeholder="e.g. Slow speeds this evening"></div>
+            <div class="field"><label for="aBody">Details</label><textarea id="aBody" maxlength="2000" placeholder="What's happening and when you expect it fixed"></textarea></div>
+            <div class="field"><label for="aState">State</label><select id="aState"><option value="active">Ongoing (shows banner)</option><option value="resolved">Resolved</option></select></div>
+            <button class="btn primary" id="aPost">Post update</button>
+          </div>
+          <div id="annList"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-network">
+        <div class="pagehead"><div><h2>Network</h2><p>Your access points, and the exact settings to enter on each one.</p></div><button class="btn primary" data-editap="0">＋ Add access point</button></div>
+        <div class="grid g2">
+          <div class="card"><h3>Portal settings for each EAP</h3><p class="tiny muted" style="margin:0 0 6px">On the EAP open Wireless › Portal, pick your SSID and set each field from top to bottom.</p><div id="netSetup"></div></div>
+          <div>
+            <div class="card"><h3>Free Authentication Policy</h3><p class="tiny muted" style="margin:0 0 6px">Below the portal settings. Lets phones open the portal before they pay.</p><div id="netPolicy"></div></div>
+            <div class="notice mt">Also on each site: use a strong EAP admin password, turn on <b>Guest Network</b> for the SSID if your firmware has it, and switch off or lock the ISP router's own Wi-Fi.</div>
+          </div>
+        </div>
+        <div class="card mt"><h3>Access points</h3>
+          <div class="tablewrap"><table><thead><tr><th>Name</th><th>NAS ID</th><th>AP MAC</th><th>Status</th><th>Last report</th><th>Online now</th><th>Devices 24h</th><th></th></tr></thead><tbody id="apRows"></tbody></table></div>
+          <p class="tiny muted" style="margin:10px 0 0">An EAP reports when customers are connected. "Idle or offline" with no customers around is normal.</p>
+        </div>
+        <div class="card mt" id="unknownBox" hidden><h3>Unregistered access points</h3><p class="tiny muted" style="margin:0 0 8px">These sent customer sessions to your server but aren't on your list.</p><div id="unknownAps"></div></div>
+      </section>
+
+      <section class="page" id="page-security">
+        <div class="pagehead"><div><h2>Security</h2><p>Admin accounts, two-step sign-in and passwords.</p></div><button class="btn danger" id="secOutAll">Sign out other devices</button></div>
+        <div class="card" id="devCard" style="margin-bottom:12px"><h3>Devices &amp; passkeys</h3><div id="devBox"></div></div>
+        <div class="grid g2">
+          <div class="card"><h3>Two-step sign-in</h3><div id="tfaBox"></div></div>
+          <div class="card"><h3>Change your password</h3>
+            <div class="field"><label for="pwCur">Current password</label><input id="pwCur" type="password" autocomplete="current-password"></div>
+            <div class="field"><label for="pwNew">New password (10+ characters)</label><input id="pwNew" type="password" autocomplete="new-password"></div>
+            <div class="field"><label for="pwNew2">Repeat new password</label><input id="pwNew2" type="password" autocomplete="new-password"></div>
+            <button class="btn primary" id="pwSave">Change password</button>
+          </div>
+        </div>
+        <div class="card mt"><h3>Admin accounts</h3>
+          <div class="tablewrap"><table><thead><tr><th>Username</th><th>Two-step sign-in</th><th>Created</th><th></th></tr></thead><tbody id="admRows"></tbody></table></div>
+          <div class="toolbar mt"><input id="admUser" placeholder="New admin username" maxlength="40"><input id="admPass" type="password" placeholder="Password (10+ characters)" autocomplete="new-password"><button class="btn primary" id="admAdd">Add admin</button></div>
+          <p class="tiny muted" style="margin:0">Every admin can see and change everything. Ask each one to turn on two-step sign-in.</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-mpesa">
+        <div class="pagehead"><div><h2>M-Pesa</h2><p>Your payment connection to Safaricom.</p></div><button class="btn" id="mpPause">Pause M-Pesa</button></div>
+        <div class="grid g2">
+          <div class="card"><h3>Connection</h3><div id="mpStatus"></div></div>
+          <div class="card"><h3>Send a KSh 1 test prompt</h3>
+            <p class="muted" style="margin-top:0">Sends a real KSh 1 prompt. The shilling goes to your own till.</p>
+            <div class="field"><label for="mpPhone">Phone number</label><input id="mpPhone" type="tel" placeholder="07XX XXX XXX"></div>
+            <button class="btn primary" id="mpTest">Send test prompt</button>
+            <div id="mpTestOut" class="tiny muted" style="margin-top:8px"></div>
+          </div>
+        </div>
+        <div class="card mt"><h3>Last 24 hours</h3><div id="mp24"></div></div>
+        <div class="card mt"><h3>Name shown on M-Pesa prompts</h3>
+          <p class="tiny muted" style="margin:0 0 8px">Customers see a short note at checkout so they aren't surprised by this name on the prompt. Leave empty to hide the note (e.g. once your till shows {{BRAND}}).</p>
+          <div class="toolbar"><input id="mpPayee" maxlength="40" placeholder="e.g. OWNER"><button class="btn primary" id="mpPayeeSave">Save</button></div>
+        </div>
+        <div class="card mt" id="mpcCard"><h3>Change payment account</h3>
+          <div id="mpcNow" class="tiny muted" style="margin-bottom:10px"></div>
+          <div class="fr"><div class="field"><label for="mpcEnv">Mode</label><select id="mpcEnv"><option value="production">Live (real payments)</option><option value="sandbox">Sandbox (testing)</option></select></div>
+            <div class="field"><label for="mpcType">Type</label><select id="mpcType"><option value="till">Buy Goods (till)</option><option value="paybill">Paybill</option></select></div></div>
+          <div class="fr"><div class="field"><label for="mpcSc">Store / head office number</label><input id="mpcSc" inputmode="numeric" maxlength="7"></div>
+            <div class="field" id="mpcTillWrap"><label for="mpcTill">Till number (where money goes)</label><input id="mpcTill" inputmode="numeric" maxlength="8"></div></div>
+          <div class="field"><label for="mpcKey">Consumer key <span class="muted" id="mpcKeyNow"></span></label><input id="mpcKey" type="password" autocomplete="off" placeholder="Leave empty to keep the current one"></div>
+          <div class="field"><label for="mpcSec">Consumer secret <span class="muted" id="mpcSecNow"></span></label><input id="mpcSec" type="password" autocomplete="off" placeholder="Leave empty to keep the current one"></div>
+          <div class="field"><label for="mpcPass">Passkey <span class="muted" id="mpcPassNow"></span></label><input id="mpcPass" type="password" autocomplete="off" placeholder="Leave empty to keep the current one"></div>
+          <div class="field"><label for="mpcCode">6-digit code from your authenticator app</label><input id="mpcCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+          <div class="tr"><button class="btn primary" id="mpcSave">Check with Safaricom &amp; save</button><button class="btn" id="mpcUndo">Undo last change</button></div>
+          <p class="tiny muted" style="margin:8px 0 0">Safaricom checks the keys first; if they're wrong, nothing changes. Every change sends you an email and phone alert. After saving, {{BRAND}} restarts for a few seconds. Then send a KSh 1 test above.</p>
+        </div>
+        <p class="tiny muted" style="margin:10px 2px 0">Changing the payment account needs a fresh code from your authenticator app, and you get an alert every time.</p>
+      </section>
+
+      <section class="page" id="page-health">
+        <div class="pagehead"><div><h2>System health</h2><p>Is everything running? Refreshes when you open this page.</p></div></div>
+        <div class="grid g3">
+          <div class="card"><h3>Services</h3><div id="hSvc"></div></div>
+          <div class="card"><h3>Server</h3><div id="hRes"></div></div>
+          <div class="card"><h3>Jobs &amp; activity</h3><div id="hJobs"></div></div>
+        </div>
+        <div class="card mt"><h3>Login checks · latest</h3>
+          <p class="tiny muted" style="margin:0 0 8px">Logins from unregistered access points, other devices, or a second session on one plan. In "Log only" mode these are recorded, not blocked.</p>
+          <div id="hRad"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-alerts">
+        <div class="pagehead"><div><h2>Alerts</h2><p>Emails when something needs attention, plus a summary every evening.</p></div>
+          <div class="tr"><button class="btn" id="alTest">Send test alert</button><button class="btn" id="alSum">Send today's summary now</button><button class="btn" id="alWkNow">Send weekly report now</button><button class="btn" id="alMoNow">Send monthly report now</button></div></div>
+        <div class="grid g2">
+          <div class="card"><h3>Email</h3><div id="alCh"></div>
+            <div class="field" style="margin-top:10px"><label for="alEmailTo">Send alerts to</label><input id="alEmailTo" type="email" maxlength="120"></div>
+            <div class="field"><label for="alEm">Email alerts</label><select id="alEm"><option value="1">On</option><option value="0">Off</option></select></div>
+          </div>
+          <div class="card"><h3>Daily summary</h3>
+            <div class="fr"><div class="field"><label for="alSumOn">Daily summary</label><select id="alSumOn"><option value="1">On</option><option value="0">Off</option></select></div>
+              <div class="field"><label for="alSumTime">Send at</label><input id="alSumTime" type="time"></div></div>
+            <div class="fr"><div class="field"><label for="alWk">Weekly report (Mondays)</label><select id="alWk"><option value="1">On</option><option value="0">Off</option></select></div><div class="field"><label for="alMo">Monthly report (1st of month)</label><select id="alMo"><option value="1">On</option><option value="0">Off</option></select></div></div>
+          </div>
+        </div>
+        <div class="card mt"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">📱 Phone notifications</h3><select id="alPushOn" class="btn"><option value="1">On</option><option value="0">Off</option></select></div><div id="alPush" style="margin-top:8px"></div></div>
+        <div class="card mt"><h3>What to alert me about</h3>
+          <div class="grid g3">
+            <div class="field"><label for="alSvc">Server or service down</label><select id="alSvc"><option value="1">On</option><option value="0">Off</option></select></div>
+            <div class="field"><label for="alAp">EAP stopped reporting</label><select id="alAp"><option value="1">On</option><option value="0">Off</option></select></div>
+            <div class="field"><label for="alPay">Payments failing</label><select id="alPay"><option value="1">On</option><option value="0">Off</option></select></div>
+            <div class="field"><label for="alBk">Backup problems</label><select id="alBk"><option value="1">On</option><option value="0">Off</option></select></div>
+            <div class="field"><label for="alIsp">ISP about to expire</label><select id="alIsp"><option value="1">On</option><option value="0">Off</option></select></div>
+            <div class="field"><label for="alCap">Network busy (capacity)</label><select id="alCap"><option value="1">On</option><option value="0">Off</option></select></div>
+            <div class="field"><label for="alBig">Big sale: alert from (KSh, 0 = off)</label><input id="alBig" type="number" min="0"></div>
+            <div class="field"><label for="alLine">Your ISP line speed (Mbps)</label><input id="alLine" type="number" min="0" max="10000"></div>
+            <div class="field"><label for="alHv">Heavy data use</label><select id="alHv"><option value="1">On</option><option value="0">Off</option></select></div>
+            <div class="field"><label for="alHvGb">Heavy = more than (GB per hour)</label><input id="alHvGb" type="number" min="1" max="100"></div>
+          </div>
+          <button class="btn primary" id="alSave">Save alert settings</button>
+          <p class="tiny muted" style="margin:8px 0 0">Checks run every 2 minutes and repeats are suppressed. If the whole server goes down, UptimeRobot emails you instead.</p>
+        </div>
+        <div class="card mt"><h3>Recent alerts</h3><div id="alHist"></div></div>
+      </section>
+
+      <section class="page" id="page-mcp">
+        <div class="pagehead"><div><h2>AI agent (MCP)</h2><p>Let an AI assistant (Claude and other MCP apps) look at your business and, if you allow it, create vouchers or post status updates.</p></div></div>
+        <div class="grid g2">
+          <div class="card"><h3>Connect an AI agent</h3>
+            <div class="row"><span>Server name</span><b>kasinet</b></div>
+            <div class="row"><span>Server address</span><b id="mcpUrl" style="word-break:break-all"></b></div>
+            <div class="field" style="margin-top:10px"><label for="mcpName">Name this access</label><input id="mcpName" maxlength="40" placeholder="e.g. Claude on my laptop"></div>
+            <div class="field"><label for="mcpAccess">Access</label><select id="mcpAccess"><option value="read">Read only (recommended)</option><option value="write">Read &amp; write (vouchers, plans, customers, settings)</option><option value="ops">Full control (+ backups, restarts, logs)</option></select></div>
+            <button class="btn primary" id="mcpCreate">Create access key</button>
+            <div id="mcpNew"></div>
+          </div>
+          <div class="card"><h3>What the agent can do</h3><div id="mcpTools"></div></div>
+        </div>
+        <div class="card mt"><h3>Access keys</h3>
+          <div class="tablewrap"><table><thead><tr><th>Name</th><th>Access</th><th>Created</th><th>Last used</th><th class="r">Calls</th><th></th></tr></thead><tbody id="mcpRows"></tbody></table></div>
+          <p class="tiny muted" style="margin:8px 0 0">Phone numbers are always masked for the agent, and it never sees login passwords or M-Pesa keys. Every change an agent makes is in the Audit log. Revoking a key stops it immediately.</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="pagehead"><div><h2>Settings</h2><p>Changes apply on the portal immediately.</p></div><button class="btn primary" id="setSave">Save settings</button></div>
+        <div class="grid g2">
+          <div class="card"><h3>Landing page</h3>
+            <div class="field"><label for="sBrand">Brand name</label><input id="sBrand" maxlength="40"></div>
+            <div class="field"><label for="sHead">Headline</label><input id="sHead" maxlength="80"></div>
+            <div class="field"><label for="sSub">Sub-headline</label><input id="sSub" maxlength="160"></div>
+            <div class="field"><label for="sPromo">Promo line (leave empty to hide)</label><input id="sPromo" maxlength="160"></div>
+            <div class="field"><label for="sWa">WhatsApp number</label><input id="sWa" maxlength="15" placeholder="2547XXXXXXXX"></div>
+          </div>
+          <div>
+            <div class="card"><h3>Free trial</h3>
+              <div class="fr"><div class="field"><label for="sTrialOn">Trial</label><select id="sTrialOn"><option value="1">On</option><option value="0">Off</option></select></div>
+                <div class="field"><label for="sTrialMin">Minutes</label><input id="sTrialMin" type="number" min="1" max="120"></div></div>
+              <div class="fr"><div class="field"><label for="sTrialWin">Once every (days)</label><input id="sTrialWin" type="number" min="1" max="90"></div>
+                <div class="field"><label for="sTrialDown">Speed (Mbps)</label><input id="sTrialDown" type="number" min="1" max="1000"></div></div>
+              <p class="tiny muted" style="margin:0">Limited by device. A determined user can get a new device ID by changing their phone's Wi-Fi privacy setting, so keep trials short.</p>
+            </div>
+            <div class="card mt"><h3>Speeds</h3>
+              <div class="fr"><div class="field"><label for="sDefDown">Default download (Mbps)</label><input id="sDefDown" type="number" min="1" max="1000"></div>
+                <div class="field"><label for="sDefUp">Default upload (Mbps)</label><input id="sDefUp" type="number" min="1" max="1000"></div></div>
+              <p class="tiny muted" style="margin:0">Every device gets this speed unless you set a custom one under Data usage. Applies when each device next connects.</p>
+            </div>
+            <div class="card mt" id="prvCard"><h3>Privacy &amp; data</h3>
+              <p class="tiny muted" style="margin:0 0 8px">Your <a href="/privacy" target="_blank">Privacy notice</a> and <a href="/terms" target="_blank">Terms of use</a> update automatically from these settings.</p>
+              <div class="field"><label for="prvEmail">Contact email on the Privacy notice (empty = WhatsApp only)</label><input id="prvEmail" type="email" maxlength="120"></div>
+              <div class="fr"><div class="field"><label for="prvUse">Keep usage records &amp; visits (months)</label><input id="prvUse" type="number" min="1" max="120"></div>
+                <div class="field"><label for="prvCus">Delete inactive customers' profiles after (months)</label><input id="prvCus" type="number" min="1" max="120"></div></div>
+              <div class="fr"><div class="field"><label for="prvPh">Mask phone numbers on payments after (months)</label><input id="prvPh" type="number" min="1" max="120"></div>
+                <div class="field"><label for="prvAud">Keep audit log (months)</label><input id="prvAud" type="number" min="1" max="120"></div></div>
+              <div class="tr"><button class="btn primary" id="prvSave">Save</button><button class="btn" id="prvRun">Run clean-up now</button></div>
+              <div id="prvLast" class="tiny muted" style="margin-top:8px"></div>
+              <div class="field" style="margin-top:14px"><label for="prvMac">Erase a customer's data (device ID, on request)</label><input id="prvMac" placeholder="AA-BB-CC-DD-EE-FF"></div>
+              <button class="btn danger" id="prvForget">Erase this customer's data</button>
+              <p class="tiny muted" style="margin:8px 0 0">Clean-up runs automatically every night at 03:45. Payments are kept for tax records; only the phone number on them is masked.</p>
+            </div>
+            <div class="card mt"><h3>Rules</h3>
+              <div class="fr"><div class="field"><label for="rAp">Only registered access points</label><select id="rAp"><option value="off">Off</option><option value="log">Log only (testing)</option><option value="enforce">Enforce</option></select></div>
+                <div class="field"><label for="rDev">Device lock + one session per plan</label><select id="rDev"><option value="off">Off</option><option value="log">Log only (testing)</option><option value="enforce">Enforce</option></select></div></div>
+              <div class="fr"><div class="field"><label for="rMove">Move a plan with its M-Pesa code</label><select id="rMove"><option value="1">Allowed</option><option value="0">Not allowed</option></select></div>
+                <div class="field"><label for="rRem">Expiry reminder (minutes before)</label><input id="rRem" type="number" min="5" max="120"></div></div>
+              <div class="fr"><div class="field"><label for="rGap">Speed test: one per device every (seconds)</label><input id="rGap" type="number" min="30" max="3600"></div>
+                <div class="field"><label for="rCap">Max session length (minutes, 0 = off)</label><input id="rCap" type="number" min="0" max="1440"></div></div>
+              <p class="tiny muted" style="margin:0">Keep the two checks on "Log only" for a day, look at System health, then switch to Enforce. Max session length makes devices log in again on a schedule (the login page briefly reappears), so leave it at 0 unless you need it.</p>
+            </div>
+            <div class="card mt"><h3>Access point login</h3>
+              <div class="field"><label for="sMethod">How the portal hands the login to the EAP</label><select id="sMethod"><option value="get">Redirect (GET) — no browser warning</option><option value="post">Form (POST) — TP-Link default</option></select></div>
+              <p class="tiny muted" style="margin:0">Start with Redirect. Switch to Form only if your EAP rejects redirect logins during testing.</p>
+            </div>
+            <div class="card mt"><h3>M-Pesa</h3><div id="mpesaInfo" class="muted"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-audit">
+        <div class="pagehead"><div><h2>Audit log</h2><p>Sign-ins, changes and M-Pesa callbacks. Latest 300.</p></div></div>
+        <div class="tablewrap"><table><thead><tr><th>Time</th><th>Who</th><th>Action</th><th>Details</th></tr></thead><tbody id="auditRows"></tbody></table></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="modalbg" id="modalBg" role="dialog" aria-modal="true"><div class="modal"><div class="mhead"><h2 id="mTitle"></h2><button class="x" data-close aria-label="Close">×</button></div><div id="mBody"></div><div class="mact" id="mAct"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'KSh '+Math.round(+n||0).toLocaleString('en-KE');
+const fmt=iso=>{if(!iso)return'—';const d=new Date(iso);return isNaN(d)?'—':d.toLocaleString('en-KE',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})};
+const ago=iso=>{const m=Math.round((Date.now()-new Date(iso))/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
+const bytes=b=>{b=+b||0;return b<1e6?(b/1e3).toFixed(0)+' KB':b<1e9?(b/1e6).toFixed(1)+' MB':(b/1e9).toFixed(2)+' GB'};
+const dur=m=>{m=+m;if(!m)return'—';if(m%1440===0)return m/1440+(m===1440?' day':' days');if(m%60===0)return m/60+(m===60?' hour':' hours');return m+' min'};
+const phone=p=>p?'0'+String(p).slice(3):'—';
+const vcode=c=>c&&c.length===10?c.slice(0,2)+'-'+c.slice(2,6)+'-'+c.slice(6):c;
+const STATUS={paid:['','Paid'],pending:['warn','Waiting'],timeout:['warn','Unconfirmed'],failed:['red','Failed']};
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200)}
+
+async function api(p,method='GET',body){
+  const r=await fetch(p,{method,headers:body!==undefined?{'Content-Type':'application/json'}:{},body:body!==undefined?JSON.stringify(body):undefined,credentials:'same-origin',cache:'no-store'});
+  let j={};try{j=await r.json()}catch(e){}
+  if(r.status===401&&!p.endsWith('/login')){showLogin();throw new Error('Please sign in again')}
+  if(!r.ok){const d=j.detail;throw new Error(typeof d==='string'?d:Array.isArray(d)?'Please check the form values.':'Request failed ('+r.status+')')}
+  return j;
+}
+function modal(title,body,actions){$('#mTitle').textContent=title;$('#mBody').innerHTML=body;$('#mAct').innerHTML=actions||'';$('#modalBg').classList.add('open')}
+function closeModal(){$('#modalBg').classList.remove('open')}
+function csv(name,headers,rows){
+  const safe=v=>{let s=String(v??'');if(/^[=+@\-\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
+  const blob=new Blob([[headers,...rows].map(r=>r.map(safe).join(',')).join('\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function empty(cols,msg){return'<tr><td colspan="'+cols+'" class="empty">'+esc(msg)+'</td></tr>'}
+
+/* ---------- auth ---------- */
+let liveT=null;
+function showLogin(){$('#appRoot').classList.add('hidden');$('#login').classList.remove('hidden');clearInterval(liveT);setTimeout(()=>$('#lUser').focus(),50)}
+function showApp(me){$('#login').classList.add('hidden');$('#appRoot').classList.remove('hidden');$('#who').textContent=me.username;go(location.hash.slice(1)||'overview')}
+/* ---------- passkey helpers ---------- */
+const b64u2buf=v=>{v=v.replace(/-/g,'+').replace(/_/g,'/');const p=v.length%4?'='.repeat(4-v.length%4):'';const b=atob(v+p);return Uint8Array.from(b,c=>c.charCodeAt(0)).buffer};
+const buf2b64u=b=>{let s='';new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+function pkCreateOpts(o){o.challenge=b64u2buf(o.challenge);o.user.id=b64u2buf(o.user.id);(o.excludeCredentials||[]).forEach(c=>c.id=b64u2buf(c.id));return o}
+function pkGetOpts(o){o.challenge=b64u2buf(o.challenge);(o.allowCredentials||[]).forEach(c=>c.id=b64u2buf(c.id));return o}
+function pkCredJSON(c){const r=c.response,j={id:c.id,rawId:buf2b64u(c.rawId),type:c.type,clientExtensionResults:c.getClientExtensionResults?c.getClientExtensionResults():{},response:{clientDataJSON:buf2b64u(r.clientDataJSON)}};
+  if(c.authenticatorAttachment)j.authenticatorAttachment=c.authenticatorAttachment;
+  if(r.attestationObject){j.response.attestationObject=buf2b64u(r.attestationObject);if(r.getTransports)j.response.transports=r.getTransports()}
+  if(r.authenticatorData){j.response.authenticatorData=buf2b64u(r.authenticatorData);j.response.signature=buf2b64u(r.signature);if(r.userHandle)j.response.userHandle=buf2b64u(r.userHandle)}
+  return j}
+async function loginNext(r){
+  if(r&&r.step==='passkey'){
+    $('#lErr').textContent='Confirm with your passkey (fingerprint, face or screen lock)…';
+    let cred;
+    try{cred=await navigator.credentials.get({publicKey:pkGetOpts(r.options)})}
+    catch(e){$('#lCodeWrap').classList.remove('hidden');$('#lCode').focus();throw new Error('Passkey cancelled. Enter your 6-digit authenticator code instead, then Sign in.')}
+    return loginNext(await api('/api/admin/login/passkey','POST',{ticket:r.ticket,credential:pkCredJSON(cred)}));
+  }
+  if(r&&r.step==='choose'){
+    $('#lErr').textContent='';$('#lBtn').disabled=false;
+    return new Promise((res,rej)=>{
+      modal('Only 2 devices can be signed in','<p class="muted" style="margin-top:0">You\'re already signed in on two devices. Sign one out to continue here.</p>'+
+        r.sessions.map(x=>'<div class="row"><span><b>'+esc(x.name)+'</b>'+(x.trusted?' <span class="tag">Trusted</span>':'')+'<br><span class="tiny muted">Last used '+esc(ago(x.last_seen))+(x.ip?' · '+esc(x.ip):'')+'</span></span><button class="btn sm danger" data-lchoose="'+esc(x.sid)+'">Sign it out</button></div>').join(''),
+        '<button class="btn" data-close id="lChooseCancel">Cancel</button>');
+      const cn=$('#lChooseCancel');if(cn)cn.addEventListener('click',()=>res(null));
+      document.querySelectorAll('[data-lchoose]').forEach(x=>x.onclick=async()=>{
+        try{const z=await api('/api/admin/login/finish','POST',{ticket:r.ticket,signout:x.dataset.lchoose});const c=document.querySelector('[data-close]');if(c)c.click();res(await loginNext(z))}
+        catch(e){const c=document.querySelector('[data-close]');if(c)c.click();rej(e)}});
+    });
+  }
+  return r;
+}
+$('#loginForm').onsubmit=async e=>{
+  e.preventDefault();$('#lErr').textContent='';const b=$('#lBtn');b.disabled=true;
+  try{
+    const r=await loginNext(await api('/api/admin/login','POST',{username:$('#lUser').value,password:$('#lPass').value,code:$('#lCode').value.trim()}));
+    if(r&&r.ok){$('#lCode').value='';$('#lPass').value='';$('#lErr').textContent='';showApp(r);
+      if(!r.trusted)setTimeout(()=>toast(r.can_trust?'Signed in on a new device. Open Security to trust it.':'Signed in for 12 hours on this device.'),900)}
+  }catch(err){if(err.message==='2FA_REQUIRED'){$('#lCodeWrap').classList.remove('hidden');$('#lCode').focus();$('#lErr').textContent='Enter the 6-digit code from your authenticator app.'}else $('#lErr').textContent=err.message}
+  b.disabled=false;
+};
+$('#logout').onclick=async()=>{try{await api('/api/admin/logout','POST')}catch(e){}showLogin()};
+
+/* ---------- navigation ---------- */
+const TITLES={overview:'Overview',sessions:'Online now',subs:'Active plans',customers:'Customers',payments:'Payments',plans:'Plans & prices',vouchers:'Vouchers',status:'Status updates',settings:'Settings',audit:'Audit log',usage:'Data usage',notify:'Notifications',speed:'Speed tests',mcp:'AI agent (MCP)',insights:'Insights',alerts:'Alerts',finance:'Finance',security:'Security',mpesa:'M-Pesa',health:'System health',network:'Network'};
+let current='overview';
+function go(p){
+  if(!TITLES[p])p='overview';current=p;
+  $$('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));
+  $$('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+  $('#title').textContent=TITLES[p];$('#crumb').textContent=TITLES[p].toUpperCase();
+  history.replaceState(null,'','#'+p);refresh();
+  clearInterval(liveT);if(p==='overview'||p==='sessions')liveT=setInterval(refresh,30000);
+}
+async function refresh(){try{await LOAD[current]()}catch(e){if(e.message!=='Please sign in again')toast(e.message)}}
+$$('.navbtn').forEach(b=>b.onclick=()=>go(b.dataset.page));
+$('#refreshBtn').onclick=refresh;
+
+/* ---------- overview ---------- */
+async function loadOverview(){loadOverviewExtra().catch(()=>{});
+  const [d,p]=await Promise.all([api('/api/admin/overview'),api('/api/admin/payments')]);const r=d.revenue;
+  $('#k-today').textContent=money(r.today);$('#k-today-sub').textContent=(+r.n_today||0)+' payments today';
+  $('#k-7').textContent=money(r.d7);$('#k-30').textContent=money(r.d30);
+  $('#k-online').textContent=d.online;$('#k-active').textContent=d.active_plans;$('#k-trials').textContent=d.trials_7d;
+  $('#k-pending').textContent=d.pending;$('#k-customers').textContent=d.customers;
+  const ap=$('#apSeen');
+  if(d.ap_last_accounting){const mins=(Date.now()-new Date(d.ap_last_accounting))/60000;ap.className='notice'+(mins<20?' ok':'');ap.innerHTML='Access point last reported <b>'+esc(ago(d.ap_last_accounting))+'</b>.'+(mins<20?'':' If customers are online, check the EAP and its internet connection.')}
+  else{ap.className='notice';ap.textContent='No access point has reported yet. This fills in once your EAP 110 is connected to this server.'}
+  const map={};(d.daily||[]).forEach(x=>map[String(x.d).slice(0,10)]=+x.total);
+  const days=[];for(let i=13;i>=0;i--){const t=new Date();t.setDate(t.getDate()-i);const k=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');days.push([t,map[k]||0])}
+  const max=Math.max(1,...days.map(x=>x[1]));
+  $('#chart').innerHTML=days.map(([t,v])=>'<div class="col" title="'+esc(money(v))+'"><b>'+(v?(v>=1000?(v/1000).toFixed(1)+'k':v):'')+'</b><div class="bar" style="height:'+Math.max(2,v/max*100)+'%"></div><small>'+t.getDate()+'</small></div>').join('');
+  $('#byPlan').innerHTML=(d.by_plan||[]).length?d.by_plan.map(x=>'<div class="row"><span>'+esc(x.plan)+' <span class="muted tiny">· '+x.n+' sold</span></span><b>'+money(x.total)+'</b></div>').join(''):'<p class="muted">No sales in the last 30 days yet.</p>';
+  $('#recentPay').innerHTML=p.payments.slice(0,8).map(x=>{const s=STATUS[x.status]||['gray',x.status];return'<tr><td>'+fmt(x.created_at)+'</td><td>'+esc(x.customer||phone(x.phone))+'</td><td>'+esc(x.plan)+'</td><td class="r">'+money(x.amount)+'</td><td><span class="tag '+s[0]+'">'+s[1]+'</span></td><td>'+esc(x.receipt||'—')+'</td></tr>'}).join('')||empty(6,'No payments yet.');
+}
+
+/* ---------- sessions ---------- */
+async function loadSessions(){
+  const{online}=await api('/api/admin/online2');$('#sessCount').textContent=online.length+' online';
+  $('#sessCards').innerHTML=online.map(o=>{const ic=o.type==='computer'?'💻':'📱',title=o.name||o.model||o.mac,sub=[o.name?o.model:'',o.ap].filter(Boolean).join(' · ')||o.mac;
+    return '<button class="onl-card" data-device="'+esc(o.mac)+'"><span class="onl-ic">'+ic+'</span><span class="onl-main"><b>'+esc(title)+'</b><span class="tiny muted">'+esc(sub)+'</span></span>'+
+      '<span class="onl-side"><b>'+bytes(o.bytes)+'</b><span class="tiny muted">'+esc(o.plan||'')+(o.left_min!=null?' · '+leftTxt(o.left_min):'')+'</span></span></button>'}).join('')
+    ||'<div class="card"><p class="muted" style="margin:0">Nobody online right now. Devices appear here once your access point reports them.</p></div>';
+}
+
+/* ---------- active plans ---------- */
+let SUBS=[];
+async function loadSubs(){SUBS=(await api('/api/admin/access')).access;renderSubs()}
+function renderSubs(){
+  const f=$('#subsFilter').value;
+  const list=SUBS.filter(a=>f==='all'||(f==='active'?+a.active:!+a.active));
+  $('#subsRows').innerHTML=list.map(a=>'<tr><td><b>'+esc(a.customer||'—')+'</b><br><span class="tiny muted">'+esc(a.mac)+(a.phone?' · '+esc(phone(a.phone)):'')+'</span></td><td>'+esc(a.plan)+'</td><td><span class="tag '+(a.source==='trial'?'gray':a.source==='voucher'?'warn':'')+'">'+esc(a.source)+'</span></td><td class="tiny">'+esc(a.ref||'')+'</td><td>'+fmt(a.starts_at)+'</td><td>'+fmt(a.expires_at)+'</td><td>'+(+a.active?'<span class="tag">Active</span>':'<span class="tag gray">Ended</span>')+'</td>'+'<td><button class="btn sm" data-device="'+esc(a.mac)+'">Device</button> <button class="btn sm" data-adj="'+a.id+'">Extend</button> '+(+a.active?'<button class="btn sm danger" data-end="'+a.id+'">End</button>':'')+'</td></tr>').join('')||empty(8,f==='active'?'No active plans right now.':'Nothing here yet.');
+}
+$('#subsFilter').onchange=renderSubs;
+function adjustModal(id,end){
+  const a=SUBS.find(x=>x.id===id);if(!a)return;
+  modal(end?'End plan':'Add time',
+    '<p class="muted" style="margin-top:0">'+esc(a.customer||a.mac)+' · '+esc(a.plan)+' · ends '+fmt(a.expires_at)+'</p>'+
+    (end?'<div class="notice">Your access point can\'t disconnect a device instantly. It loses access at its next login, or when its current session time runs out.</div>':
+    '<div class="fr"><div class="field"><label>Add</label><input id="adjVal" type="number" min="1" value="1"></div><div class="field"><label>Unit</label><select id="adjUnit"><option value="60">Hours</option><option value="1440">Days</option><option value="1">Minutes</option></select></div></div>')+
+    '<div class="field"><label>Reason (saved in audit log)</label><input id="adjReason" maxlength="200" placeholder="'+(end?'e.g. Refunded':'e.g. Compensation for outage')+'"></div>',
+    '<button class="btn" data-close>Cancel</button><button class="btn '+(end?'danger':'primary')+'" id="adjSave">'+(end?'End plan':'Add time')+'</button>');
+  $('#adjSave').onclick=async()=>{
+    const reason=$('#adjReason').value.trim();if(!reason)return toast('Enter a reason');
+    const minutes=end?0:Math.round((+$('#adjVal').value||0)*(+$('#adjUnit').value));
+    if(!end&&minutes<1)return toast('Enter how much time to add');
+    try{await api('/api/admin/access/'+id+'/adjust','POST',{minutes,reason});closeModal();toast(end?'Plan ended':'Time added');loadSubs()}catch(e){toast(e.message)}
+  };
+}
+
+/* ---------- customers ---------- */
+let CUST=[];
+async function loadCustomers(){CUST=(await api('/api/admin/customers')).customers;renderCustomers()}
+function renderCustomers(){
+  const q=$('#custSearch').value.trim().toLowerCase();
+  const list=CUST.filter(c=>!q||[c.name,c.phone,phone(c.phone),c.mac].join(' ').toLowerCase().includes(q));
+  $('#custRows').innerHTML=list.map(c=>'<tr><td><b>'+esc(c.name||'—')+'</b></td><td>'+esc(phone(c.phone))+'</td><td class="tiny">'+esc(c.mac)+'</td><td class="r">'+money(c.spent)+'</td><td>'+fmt(c.last_expiry)+'</td><td>'+fmt(c.created_at)+'</td><td><button class="btn sm" data-device="'+esc(c.mac)+'">Manage</button></td></tr>').join('')||empty(6,q?'No matches.':'No customers yet.');
+}
+$('#custSearch').oninput=renderCustomers;
+$('#custExport').onclick=()=>csv('kasinet-customers.csv',['name','phone','device','total_spent','latest_plan_ends','first_seen'],CUST.map(c=>[c.name,phone(c.phone),c.mac,c.spent,c.last_expiry,c.created_at]));
+
+/* ---------- payments ---------- */
+let PAYS=[];
+async function loadPayments(){
+  const f=$('#payFilter').value;PAYS=(await api('/api/admin/payments'+(f?'?status='+encodeURIComponent(f):''))).payments;
+  $('#payRows').innerHTML=PAYS.map(x=>{const s=STATUS[x.status]||['gray',x.status];return'<tr><td>'+fmt(x.created_at)+'</td><td>'+esc(x.customer||'—')+'</td><td>'+esc(phone(x.phone))+'</td><td>'+esc(x.plan)+'</td><td class="r">'+money(x.amount)+'</td><td><span class="tag '+s[0]+'">'+s[1]+'</span></td><td><b>'+esc(x.receipt||'—')+'</b></td><td class="tiny muted" style="white-space:normal;max-width:260px">'+esc(x.result_desc||'')+'</td></tr>'}).join('')||empty(8,'No payments here.');
+}
+$('#payFilter').onchange=refresh;
+$('#payExport').onclick=()=>csv('kasinet-payments.csv',['time','customer','phone','device','plan','amount','status','mpesa_code','details'],PAYS.map(x=>[x.created_at,x.customer,phone(x.phone),x.mac,x.plan,x.amount,x.status,x.receipt,x.result_desc]));
+
+/* ---------- plans ---------- */
+let PLANS=[];
+async function loadPlans(){
+  PLANS=(await api('/api/admin/plans')).plans;
+  $('#planRows').innerHTML=PLANS.map(p=>'<tr><td>'+esc(p.sort)+'</td><td><b>'+esc(p.name)+'</b></td><td>'+dur(p.duration_min)+'</td><td>'+p.down_mbps+'/'+p.up_mbps+' Mbps</td><td class="r"><b>'+money(p.price)+'</b></td><td>'+(+p.popular?'<span class="tag">Most popular</span>':'')+'</td><td>'+(+p.active?'<span class="tag">Shown</span>':'<span class="tag gray">Hidden</span>')+'</td><td><button class="btn sm" data-editplan="'+p.id+'">Edit</button></td></tr>').join('')||empty(8,'No plans yet.');
+}
+function planModal(id){
+  const p=PLANS.find(x=>x.id===id)||{name:'',price:'',duration_min:60,down_mbps:25,up_mbps:25,popular:0,active:1,sort:PLANS.length+1};
+  const m=+p.duration_min,unit=m%1440===0?1440:m%60===0?60:1;
+  modal(id?'Edit plan':'New plan',
+    '<div class="field"><label>Name customers see</label><input id="plName" maxlength="60" value="'+esc(p.name)+'" placeholder="e.g. Unlimited 24 Hours"></div>'+
+    '<div class="fr"><div class="field"><label>Price (KSh)</label><input id="plPrice" type="number" min="1" value="'+esc(p.price)+'"></div><div class="field"><label>Order on portal</label><input id="plSort" type="number" value="'+esc(p.sort)+'"></div></div>'+
+    '<div class="fr"><div class="field"><label>Duration</label><input id="plDur" type="number" min="1" value="'+(m/unit)+'"></div><div class="field"><label>Unit</label><select id="plUnit"><option value="1"'+(unit===1?' selected':'')+'>Minutes</option><option value="60"'+(unit===60?' selected':'')+'>Hours</option><option value="1440"'+(unit===1440?' selected':'')+'>Days</option></select></div></div>'+
+    '<div class="fr"><div class="field"><label>Shown on portal: download (Mbps)</label><input id="plDown" type="number" min="1" value="'+esc(p.down_mbps)+'"></div><div class="field"><label>Shown on portal: upload (Mbps)</label><input id="plUp" type="number" min="1" value="'+esc(p.up_mbps)+'"></div></div>'+
+    '<label class="chk"><input type="checkbox" id="plPop"'+(+p.popular?' checked':'')+'> Show "Most popular" badge</label>'+
+    '<label class="chk"><input type="checkbox" id="plAct"'+(+p.active?' checked':'')+'> Show on portal</label>'+
+    '<p class="tiny muted">Price changes apply to new purchases only. Customers who already paid keep their time.</p>',
+    '<button class="btn" data-close>Cancel</button><button class="btn primary" id="plSave">Save plan</button>');
+  $('#plSave').onclick=async()=>{
+    const body={name:$('#plName').value.trim(),price:Math.round(+$('#plPrice').value),duration_min:Math.round(+$('#plDur').value*+$('#plUnit').value),down_mbps:Math.round(+$('#plDown').value),up_mbps:Math.round(+$('#plUp').value),popular:$('#plPop').checked,active:$('#plAct').checked,sort:Math.round(+$('#plSort').value||0)};
+    if(!body.name)return toast('Enter a plan name');
+    try{await api(id?'/api/admin/plans/'+id:'/api/admin/plans',id?'PUT':'POST',body);closeModal();toast('Plan saved');loadPlans()}catch(e){toast(e.message)}
+  };
+}
+
+/* ---------- vouchers ---------- */
+let VOUCH=[];
+async function loadVouchers(){
+  if(!PLANS.length)PLANS=(await api('/api/admin/plans')).plans;
+  const sel=$('#vPlan'),keep=sel.value;
+  sel.innerHTML=PLANS.map(p=>'<option value="'+p.id+'">'+esc(p.name)+' · '+dur(p.duration_min)+' · '+money(p.price)+(+p.active?'':' (hidden)')+'</option>').join('');
+  if(keep)sel.value=keep;
+  VOUCH=(await api('/api/admin/vouchers')).vouchers;renderVouchers();
+}
+function renderVouchers(){
+  const f=$('#vFilter').value,pm={};PLANS.forEach(p=>pm[p.id]=p);
+  const list=VOUCH.filter(v=>!f||v.status===f);
+  $('#vRows').innerHTML=list.map(v=>{const st=v.status==='unused'?['','Unused']:v.status==='used'?['gray','Used']:['red','Void'];
+    return'<tr><td><b style="font-family:ui-monospace,Consolas,monospace">'+esc(vcode(v.code))+'</b></td><td>'+esc(v.plan||'')+'</td><td>'+dur(v.duration_min||(pm[v.plan_id]&&pm[v.plan_id].duration_min))+(v.duration_min?' <span class="tag gray">custom</span>':'')+'</td><td>'+esc(v.note||'')+'</td><td>'+esc(v.redeem_by||'—')+'</td><td><span class="tag '+st[0]+'">'+st[1]+'</span></td><td class="tiny">'+(v.used_at?fmt(v.used_at)+'<br>'+esc(v.used_mac||''):'—')+'</td><td>'+(v.status==='unused'?'<button class="btn sm danger" data-void="'+esc(v.code)+'">Void</button>':'')+'</td></tr>'}).join('')||empty(8,'No vouchers yet.');
+}
+$('#vFilter').onchange=renderVouchers;
+$('#vMode').onchange=()=>$('#vCustom').classList.toggle('hidden',$('#vMode').value!=='custom');
+$('#vGen').onclick=async()=>{
+  const custom=$('#vMode').value==='custom';
+  const body={plan_id:+$('#vPlan').value,count:Math.round(+$('#vCount').value),duration_min:custom?Math.round(+$('#vVal').value*+$('#vUnit').value):null,note:$('#vNote').value.trim(),redeem_by:$('#vBy').value||null};
+  if(!(body.count>=1&&body.count<=200))return toast('Create between 1 and 200 at a time');
+  if(custom&&!(body.duration_min>=1))return toast('Enter a valid custom duration');
+  const b=$('#vGen');b.disabled=true;
+  try{const r=await api('/api/admin/vouchers','POST',body);showCodes(r.codes,body);loadVouchers()}catch(e){toast(e.message)}
+  b.disabled=false;
+};
+function showCodes(codes,body){
+  const p=PLANS.find(x=>x.id===body.plan_id)||{};const valid=dur(body.duration_min||p.duration_min);
+  modal(codes.length+' voucher'+(codes.length>1?'s':'')+' created',
+    '<div id="printArea"><h2 style="margin:0 0 4px">{{BRAND}} Wi-Fi vouchers</h2><p class="muted" style="margin:0 0 10px">'+esc(p.name||'')+' · '+esc(valid)+' unlimited'+(body.redeem_by?' · redeem before '+esc(body.redeem_by):'')+'</p>'+
+    '<div class="codes">'+codes.map(c=>esc(vcode(c))).join('<br>')+'</div>'+
+    '<p class="tiny muted" style="margin:10px 0 0">Connect to {{BRAND}} Wi-Fi → My Wi-Fi → Redeem voucher.</p></div>',
+    '<button class="btn" id="cpCodes">Copy all</button><button class="btn" onclick="window.print()">Print</button><button class="btn primary" data-close>Done</button>');
+  $('#cpCodes').onclick=()=>navigator.clipboard.writeText(codes.map(vcode).join('\n')).then(()=>toast('Codes copied'),()=>toast('Copy failed — select and copy manually'));
+}
+async function voidVoucher(code){
+  if(!confirm('Void voucher '+vcode(code)+'? It will stop working.'))return;
+  try{await api('/api/admin/vouchers/'+encodeURIComponent(code)+'/void','POST');toast('Voucher voided');loadVouchers()}catch(e){toast(e.message)}
+}
+$('#vExport').onclick=()=>csv('kasinet-vouchers.csv',['code','plan','custom_minutes','note','redeem_by','status','used_at','used_device','created_at'],VOUCH.map(v=>[vcode(v.code),v.plan,v.duration_min,v.note,v.redeem_by,v.status,v.used_at,v.used_mac,v.created_at]));
+
+/* ---------- status updates ---------- */
+let ANN=[];
+async function loadStatus(){
+  ANN=(await api('/api/admin/announcements')).announcements;
+  $('#annList').innerHTML=ANN.length?ANN.map(a=>{const st=a.state==='active'?['warn','Ongoing']:a.state==='resolved'?['','Resolved']:['gray','Hidden'];
+    return'<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px"><h3 style="margin:0">'+esc(a.title)+'</h3><span class="tag '+st[0]+'">'+st[1]+'</span></div>'+(a.body?'<p class="muted" style="white-space:pre-line;margin:8px 0">'+esc(a.body)+'</p>':'')+'<div class="tiny muted">Updated '+fmt(a.updated_at)+'</div><div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">'+
+      (a.state!=='resolved'?'<button class="btn sm" data-ann="'+a.id+'" data-state="resolved">Mark resolved</button>':'')+
+      (a.state!=='active'?'<button class="btn sm" data-ann="'+a.id+'" data-state="active">Reopen</button>':'')+
+      (a.state!=='hidden'?'<button class="btn sm danger" data-ann="'+a.id+'" data-state="hidden">Hide</button>':'')+'</div></div>'}).join(''):'<div class="card muted">No updates posted. The portal shows "All systems normal".</div>';
+}
+$('#aPost').onclick=async()=>{
+  const body={title:$('#aTitle').value.trim(),body:$('#aBody').value.trim(),state:$('#aState').value};
+  if(!body.title)return toast('Enter a title');
+  try{await api('/api/admin/announcements','POST',body);$('#aTitle').value='';$('#aBody').value='';toast('Update posted');loadStatus()}catch(e){toast(e.message)}
+};
+async function setAnn(id,state){
+  const a=ANN.find(x=>x.id===id);if(!a)return;
+  try{await api('/api/admin/announcements/'+id,'PUT',{title:a.title,body:a.body||'',state});toast('Updated');loadStatus()}catch(e){toast(e.message)}
+}
+
+/* ---------- settings ---------- */
+async function loadSettings(){loadPrivacy().catch(()=>{});
+  const d=await api('/api/admin/settings'),s=d.settings;
+  $('#sBrand').value=s.brand_name||'';$('#sHead').value=s.headline||'';$('#sSub').value=s.subheadline||'';$('#sPromo').value=s.promo_text||'';$('#sWa').value=s.whatsapp||'';
+  $('#sTrialOn').value=s.trial_enabled||'1';$('#sTrialMin').value=s.trial_minutes||10;$('#sTrialWin').value=s.trial_window_days||7;$('#sTrialDown').value=s.trial_down_mbps||25;
+  $('#sMethod').value=s.ap_login_method||'get';$('#rAp').value=s.check_ap||'log';$('#rDev').value=s.check_device||'log';$('#rMove').value=s.code_move_enabled||'1';$('#rRem').value=s.reminder_minutes||15;$('#rGap').value=s.speedtest_gap||120;$('#rCap').value=s.max_session_min||0;$('#sDefDown').value=s.default_down_mbps||12;$('#sDefUp').value=s.default_up_mbps||12;
+  $('#mpesaInfo').innerHTML=d.mpesa_ready?('Connected · <b>'+(d.mpesa_env==='production'?'LIVE — real payments':'Sandbox — test mode')+'</b>'):'Not set up — customers see "M-Pesa coming soon" and can use vouchers.';
+}
+$('#setSave').onclick=async()=>{
+  const wa=$('#sWa').value.trim();if(wa&&!/^254\d{9}$/.test(wa))return toast('WhatsApp number must look like 2547XXXXXXXX');
+  const mbps=$('#sTrialDown').value;
+  const body={brand_name:$('#sBrand').value,headline:$('#sHead').value,subheadline:$('#sSub').value,promo_text:$('#sPromo').value,whatsapp:wa,
+    trial_enabled:$('#sTrialOn').value,trial_minutes:$('#sTrialMin').value,trial_window_days:$('#sTrialWin').value,trial_down_mbps:mbps,trial_up_mbps:mbps,
+    ap_login_method:$('#sMethod').value,check_ap:$('#rAp').value,check_device:$('#rDev').value,code_move_enabled:$('#rMove').value,reminder_minutes:$('#rRem').value,speedtest_gap:$('#rGap').value,max_session_min:$('#rCap').value,default_down_mbps:$('#sDefDown').value,default_up_mbps:$('#sDefUp').value};
+  const b=$('#setSave');b.disabled=true;
+  try{await api('/api/admin/settings','PUT',body);toast('Settings saved — live on the portal now');loadSettings()}catch(e){toast(e.message)}
+  b.disabled=false;
+};
+
+/* ---------- audit ---------- */
+async function loadAudit(){
+  const{audit}=await api('/api/admin/audit');
+  $('#auditRows').innerHTML=audit.map(a=>'<tr><td>'+fmt(a.at)+'</td><td>'+esc(a.actor)+'</td><td><b>'+esc(a.action)+'</b></td><td class="tiny muted" style="white-space:normal;max-width:620px;word-break:break-word">'+esc(a.details)+'</td></tr>').join('')||empty(4,'Nothing logged yet.');
+}
+
+/* ---------- network ---------- */
+let NET={aps:[],unknown:[],setup:{}};
+function copyBtn(v){return '<button class="btn sm" data-copy="'+esc(v)+'">Copy</button>'}
+function srow(label,val,o){o=o||{};return '<div class="row"><span>'+esc(label)+(o.hint?'<br><span class="tiny muted">'+esc(o.hint)+'</span>':'')+'</span><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;text-align:right"><b style="font-family:ui-monospace,Consolas,monospace">'+(o.html||esc(val))+'</b>'+(o.copy===false?'':copyBtn(val))+'</span></div>'}
+function apStatus(a){
+  if(!+a.enabled)return['gray','Disabled'];
+  if(!a.last_seen)return['gray','Not seen yet'];
+  const m=(Date.now()-new Date(a.last_seen))/60000;
+  return m<20?['','Reporting']:['warn','Idle or offline'];
+}
+async function loadNetwork(){
+  NET=await api('/api/admin/network');const s=NET.setup;
+  $('#netSetup').innerHTML=
+    srow('Authentication Type','External RADIUS Server',{copy:false})+
+    srow('RADIUS Server IP',s.radius_ip)+
+    srow('RADIUS Port',String(s.auth_port))+
+    srow('RADIUS Password',s.secret,{html:'<span id="secMask">••••••••••••</span> <button class="btn sm" id="secShow">Show</button>'})+
+    srow('NAS ID','See the access point list below',{copy:false,hint:'Each EAP uses its own NAS ID'})+
+    srow('RADIUS Accounting','Enable',{copy:false})+
+    srow('Accounting Server IP',s.radius_ip)+
+    srow('Accounting Server Port',String(s.acct_port))+
+    srow('Accounting Server Password','Same as RADIUS Password',{copy:false})+
+    srow('Interim Update','Enable',{copy:false})+
+    srow('Interim Interval',String(s.interim),{hint:'seconds'})+
+    srow('Authentication Timeout','Custom: 10 minutes',{copy:false,hint:'Keep it short. Until it runs out, the EAP can let a device back in without asking your server.'})+
+    srow('Portal Customization','External Web Portal',{copy:false})+
+    srow('External Web Portal URL',s.portal_url);
+  const sh=$('#secShow');if(sh)sh.onclick=()=>{$('#secMask').textContent=s.secret||'(not set)';sh.remove()};
+  $('#netPolicy').innerHTML=srow('Policy Name','kasinet-portal')+srow('Destination IP Range',s.free_auth_ip)+srow('Destination Port','Leave empty',{copy:false})+srow('Status','Enable',{copy:false});
+  $('#apRows').innerHTML=NET.aps.map(a=>{const st=apStatus(a);return '<tr><td><b>'+esc(a.name)+'</b>'+(a.location?'<br><span class="tiny muted">'+esc(a.location)+'</span>':'')+'</td><td>'+(a.nas_id?esc(a.nas_id)+' '+copyBtn(a.nas_id):'—')+'</td><td class="tiny">'+esc(a.ap_mac||'—')+'</td><td><span class="tag '+st[0]+'">'+st[1]+'</span></td><td>'+(a.last_seen?esc(ago(a.last_seen)):'—')+'</td><td>'+a.online+'</td><td>'+a.devices_24h+'</td><td><button class="btn sm" data-editap="'+a.id+'">Edit</button></td></tr>'}).join('')||empty(8,'No access points yet. Add your first one.');
+  $('#unknownBox').hidden=!NET.unknown.length;
+  $('#unknownAps').innerHTML=NET.unknown.map(u=>'<div class="row"><span><b style="font-family:ui-monospace,Consolas,monospace">'+esc(u.ap_mac)+'</b><br><span class="tiny muted">Last report '+esc(ago(u.last_seen))+' · '+u.devices_24h+' devices in 24h</span></span><button class="btn sm primary" data-addap="'+esc(u.ap_mac)+'">Add</button></div>').join('');
+}
+function apModal(id,presetMac){
+  const a=NET.aps.find(x=>x.id===id)||{name:'',location:'',nas_id:'kasinet-ap'+(NET.aps.length+1),ap_mac:presetMac||'',notes:'',enabled:1};
+  modal(id?'Edit access point':'Add access point',
+    '<div class="field"><label>Name</label><input id="apName" maxlength="60" value="'+esc(a.name)+'" placeholder="e.g. EAP 110 - Shop front"></div>'+
+    '<div class="field"><label>Location</label><input id="apLoc" maxlength="80" value="'+esc(a.location)+'" placeholder="e.g. Kasarani, next to the stage"></div>'+
+    '<div class="fr"><div class="field"><label>NAS ID (type this into the EAP)</label><input id="apNas" maxlength="40" value="'+esc(a.nas_id||'')+'"></div>'+
+    '<div class="field"><label>AP MAC (on the EAP sticker)</label><input id="apMac" maxlength="17" value="'+esc(a.ap_mac||'')+'" placeholder="AA-BB-CC-00-00-01"></div></div>'+
+    '<div class="field"><label>Notes</label><input id="apNotes" maxlength="200" value="'+esc(a.notes||'')+'"></div>'+
+    '<label class="chk"><input type="checkbox" id="apOn"'+(+a.enabled?' checked':'')+'> Enabled</label>',
+    (id?'<button class="btn danger" id="apDel" style="margin-right:auto">Remove</button>':'')+'<button class="btn" data-close>Cancel</button><button class="btn primary" id="apSave">Save</button>');
+  $('#apSave').onclick=async()=>{
+    const body={name:$('#apName').value.trim(),location:$('#apLoc').value.trim(),nas_id:$('#apNas').value.trim(),ap_mac:$('#apMac').value.trim(),notes:$('#apNotes').value.trim(),enabled:$('#apOn').checked};
+    if(!body.name)return toast('Enter a name');
+    try{await api(id?'/api/admin/aps/'+id:'/api/admin/aps',id?'PUT':'POST',body);closeModal();toast('Access point saved');loadNetwork()}catch(e){toast(e.message)}
+  };
+  if(id)$('#apDel').onclick=async()=>{
+    if(!confirm('Remove '+a.name+' from your list? Customers on it are not affected until we turn on AP checking.'))return;
+    try{await api('/api/admin/aps/'+id,'DELETE');closeModal();toast('Removed');loadNetwork()}catch(e){toast(e.message)}
+  };
+}
+
+/* ---------- data usage & device controls ---------- */
+let USAGE={devices:[]};
+function speedTxt(d){return d.speed_down+'/'+d.speed_up+' Mbps'+(d.custom_speed?' <span class="tag warn">custom</span>':'')}
+function dursec(x){x=+x||0;const h=Math.floor(x/3600),m=Math.floor(x%3600/60);return h?h+'h '+m+'m':m+'m'}
+async function loadUsage(){
+  USAGE=await api('/api/admin/usage?period='+encodeURIComponent($('#uPeriod').value));loadUsageBreakdown().catch(()=>{});loadHeavy().catch(()=>{});
+  $('#u-down').textContent=bytes(USAGE.total_down);$('#u-up').textContent=bytes(USAGE.total_up);
+  $('#u-dev').textContent=USAGE.devices.filter(d=>d.total_b>0).length;$('#u-def').textContent=USAGE.default_down+'/'+USAGE.default_up+' Mbps';
+  renderUsage();
+}
+function renderUsage(){
+  const q=$('#uSearch').value.trim().toLowerCase(),f=$('#uFilter').value;
+  const list=USAGE.devices.filter(d=>(!q||[d.name,d.mac,d.phone,phone(d.phone)].join(' ').toLowerCase().includes(q))&&(!f||(f==='online'&&d.online)||(f==='custom'&&d.custom_speed)||(f==='blocked'&&d.blocked)));
+  $('#uRows').innerHTML=list.map(d=>'<tr><td><b>'+esc(d.name||'—')+'</b><br><span class="tiny muted">'+esc(d.mac)+(d.phone?' · '+esc(phone(d.phone)):'')+'</span></td><td>'+esc(d.plan||'—')+'</td><td class="r">'+bytes(d.down_b)+'</td><td class="r">'+bytes(d.up_b)+'</td><td class="r"><b>'+bytes(d.total_b)+'</b></td><td>'+speedTxt(d)+'</td><td>'+(d.blocked?'<span class="tag red">Blocked</span>':d.online?'<span class="tag">Online</span>':'<span class="tag gray">Offline</span>')+'</td><td class="tiny muted">'+(d.last_seen?esc(ago(d.last_seen)):'—')+'</td><td><button class="btn sm" data-device="'+esc(d.mac)+'">Manage</button></td></tr>').join('')||empty(9,'No usage recorded in this period yet. Usage appears once your access points report sessions.');
+}
+$('#uPeriod').onchange=refresh;$('#uFilter').onchange=renderUsage;$('#uSearch').oninput=renderUsage;
+$('#uExport').onclick=()=>csv('kasinet-usage-'+$('#uPeriod').value+'.csv',['name','phone','device','plan','download_bytes','upload_bytes','total_bytes','speed_down_mbps','speed_up_mbps','custom_speed','blocked','online','last_seen'],USAGE.devices.map(d=>[d.name,phone(d.phone),d.mac,d.plan,d.down_b,d.up_b,d.total_b,d.speed_down,d.speed_up,d.custom_speed,d.blocked,d.online,d.last_seen]));
+
+async function deviceModal(mac){
+  let d;try{d=await api('/api/admin/device/'+encodeURIComponent(mac))}catch(e){return toast(e.message)}
+  const c=d.customer,custom=!!c.speed_down;
+  const kpi=(l,v)=>'<div class="card kpi" style="padding:10px;margin:0"><div class="lbl">'+l+'</div><div class="val" style="font-size:18px">'+v+'</div></div>';
+  modal((c.name?c.name:'Device')+' · '+mac,
+    '<div id="dvHead"></div><details class="dvsec" open><summary>Overview</summary><div class="grid g3" style="gap:8px;margin-bottom:12px">'+kpi('Today',bytes(d.usage.today))+kpi('Last 7 days',bytes(d.usage.d7))+kpi('All time',bytes(d.usage.total))+'</div>'+
+    '<div class="row"><span>Current plan</span><b>'+(d.current?esc(d.current.plan)+' · ends '+fmt(d.current.expires_at):'None')+'</b></div>'+
+    '<div class="row"><span>Phone</span><b>'+esc(phone(c.phone))+'</b></div>'+
+    '<div class="row"><span>Free trials used</span><b>'+d.trials.n+(d.trials.last?' · last '+fmt(d.trials.last):'')+'</b></div>'+
+    '<div class="row"><span>Expiry reminders</span><b>'+(d.push?'On':'Off')+'</b></div>'+'</details><details class="dvsec"><summary>Connection</summary><div id="dvConn"><p class="muted tiny">Loading…</p></div></details>'+'<details class="dvsec"><summary>Phone &amp; browser</summary><div id="dvPhone"><p class="muted tiny">Loading…</p></div></details>'+'<details class="dvsec"><summary>Manage</summary>'+
+    
+    '<div class="field"><label>Name</label><input id="dvName" maxlength="60" value="'+esc(c.name)+'"></div>'+
+    '<div class="field"><label>Speed</label><select id="dvMode"><option value="default"'+(custom?'':' selected')+'>Default ('+d.default_down+'/'+d.default_up+' Mbps)</option><option value="custom"'+(custom?' selected':'')+'>Custom for this device</option></select></div>'+
+    '<div class="fr'+(custom?'':' hidden')+'" id="dvCustom"><div class="field"><label>Download (Mbps)</label><input id="dvDown" type="number" min="1" max="1000" value="'+(c.speed_down||d.default_down)+'"></div><div class="field"><label>Upload (Mbps)</label><input id="dvUp" type="number" min="1" max="1000" value="'+(c.speed_up||d.default_up)+'"></div></div>'+
+    '<label class="chk"><input type="checkbox" id="dvBlock"'+(c.blocked?' checked':'')+'> Block this device (no new logins, purchases, vouchers or trials)</label>'+
+    '<div class="field"><label>Block reason / internal note</label><input id="dvNote" maxlength="200" value="'+esc(c.note||c.block_reason)+'"></div>'+
+    '<div class="notice">Changes apply the next time this device connects. Your access point can\'t switch a connected device instantly, so ask the customer to turn Wi-Fi off and on to apply it now.</div>'+
+    '</details><details class="dvsec"><summary>Recent sessions</summary><div class="tablewrap"><table><thead><tr><th>Started</th><th>Length</th><th class="r">Down</th><th class="r">Up</th><th>Status</th></tr></thead><tbody>'+
+    (d.sessions.map(x=>'<tr><td>'+fmt(x.started)+'</td><td>'+dursec(x.secs)+'</td><td class="r">'+bytes(x.down_b)+'</td><td class="r">'+bytes(x.up_b)+'</td><td class="tiny">'+(x.stopped?esc(x.cause||'Ended')+' · '+fmt(x.stopped):'<span class="tag">Live</span>')+'</td></tr>').join('')||empty(5,'No sessions yet.'))+'</tbody></table></div>'+
+    '</details><details class="dvsec"><summary>Payments</summary>'+(d.payments.map(x=>{const st=STATUS[x.status]||['gray',x.status];return '<div class="row"><span>'+fmt(x.created_at)+(x.receipt?' · <b>'+esc(x.receipt)+'</b>':'')+'</span><span>'+money(x.amount)+' <span class="tag '+st[0]+'">'+st[1]+'</span></span></div>'}).join('')||'<p class="muted">No payments.</p>')+'</details>',
+    '<button class="btn" data-close>Close</button><button class="btn primary" id="dvSave">Save</button>');
+  fillDevInfo(mac);
+  $('#dvMode').onchange=()=>$('#dvCustom').classList.toggle('hidden',$('#dvMode').value!=='custom');
+  $('#dvSave').onclick=async()=>{
+    const cu=$('#dvMode').value==='custom',bl=$('#dvBlock').checked;
+    const body={name:$('#dvName').value.trim(),speed_down:cu?Math.round(+$('#dvDown').value):null,speed_up:cu?Math.round(+$('#dvUp').value):null,blocked:bl,block_reason:bl?$('#dvNote').value.trim():'',note:$('#dvNote').value.trim()};
+    if(cu&&!(body.speed_down>=1&&body.speed_up>=1))return toast('Enter both speeds');
+    try{await api('/api/admin/device/'+encodeURIComponent(mac),'PUT',body);closeModal();toast('Saved. Applies when the device next connects.');refresh()}catch(e){toast(e.message)}
+  };
+}
+
+async function loadOverviewExtra(){
+  const [t,u]=await Promise.all([api('/api/admin/traffic?hours=24'),api('/api/admin/usage?period=today')]);
+  $('#k-data-today').textContent=bytes(t.data_today);$('#k-data-7').textContent=bytes(t.data_7d);
+  $('#k-peak').textContent=t.peak_online_today;$('#k-speed').textContent=u.default_down+'/'+u.default_up+' Mbps';
+  const now=Date.now(),bins=[];for(let i=47;i>=0;i--)bins.push({t:now-i*1800000,v:[]});
+  t.points.forEach(p=>{if(p.mbps==null)return;const idx=47-Math.floor((now-new Date(p.at).getTime())/1800000);if(idx>=0&&idx<48)bins[idx].v.push(p.mbps)});
+  const vals=bins.map(b=>b.v.length?b.v.reduce((a,x)=>a+x,0)/b.v.length:0),max=Math.max(1,...vals);
+  $('#trafChart').innerHTML=bins.map((b,i)=>{const d=new Date(b.t);return '<div class="col" title="'+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')+' · '+vals[i].toFixed(1)+' Mbps"><div class="bar" style="height:'+Math.max(2,vals[i]/max*100)+'%"></div><small>'+(i%8===0?d.getHours()+'h':'&nbsp;')+'</small></div>'}).join('');
+  $('#topUsers').innerHTML=u.devices.filter(d=>d.total_b>0).slice(0,5).map(d=>'<div class="row"><span><b>'+esc(d.name||d.mac)+'</b>'+(d.name?'<br><span class="tiny muted">'+esc(d.mac)+'</span>':'')+'</span><span style="text-align:right"><b>'+bytes(d.total_b)+'</b> <button class="btn sm" data-device="'+esc(d.mac)+'">Manage</button></span></div>').join('')||'<p class="muted">No usage reported yet today.</p>';
+}
+
+/* ---------- security ---------- */
+async function loadSecurity(){loadDevices().catch(e=>toast(e.message));
+  const d=await api('/api/admin/admins'),me=d.me||{};
+  if(+me.totp){
+    $('#tfaBox').innerHTML='<p style="margin-top:0">✅ Two-step sign-in is <b>on</b> for '+esc(me.username)+'.</p><div class="field"><label for="tfaOffCode">Code from your app (to turn it off)</label><input id="tfaOffCode" maxlength="6" inputmode="numeric"></div><button class="btn danger" id="tfaOff">Turn off</button>';
+    $('#tfaOff').onclick=async()=>{try{await api('/api/admin/2fa/disable','POST',{code:$('#tfaOffCode').value});toast('Two-step sign-in turned off');loadSecurity()}catch(e){toast(e.message)}};
+  }else{
+    $('#tfaBox').innerHTML='<p class="muted" style="margin-top:0">Adds a 6-digit code from an authenticator app (Google Authenticator, Microsoft Authenticator, Authy) when you sign in. Strongly recommended.</p><button class="btn primary" id="tfaStart">Set up two-step sign-in</button><div id="tfaSetup"></div>';
+    $('#tfaStart').onclick=async()=>{try{
+      const r=await api('/api/admin/2fa/setup','POST',{});$('#tfaStart').remove();
+      $('#tfaSetup').innerHTML='<p class="tiny">1. Open your authenticator app and scan this code:</p><div style="background:#fff;padding:6px;display:inline-block;border:1px solid var(--line);border-radius:10px">'+r.svg+'</div><p class="tiny muted">Can\'t scan? Enter this key in the app: <b style="font-family:ui-monospace,Consolas,monospace;word-break:break-all">'+esc(r.secret)+'</b></p><div class="field"><label for="tfaCode">2. Enter the 6-digit code the app shows</label><input id="tfaCode" maxlength="6" inputmode="numeric"></div><button class="btn primary" id="tfaOn">Turn on</button>';
+      $('#tfaOn').onclick=async()=>{try{await api('/api/admin/2fa/enable','POST',{code:$('#tfaCode').value});toast('Two-step sign-in is on');loadSecurity()}catch(e){toast(e.message)}};
+    }catch(e){toast(e.message)}};
+  }
+  $('#admRows').innerHTML=d.admins.map(a=>'<tr><td><b>'+esc(a.username)+'</b>'+(a.username===me.username?' <span class="tag gray">you</span>':'')+'</td><td>'+(+a.totp?'<span class="tag">On</span>':'<span class="tag warn">Off</span>')+'</td><td>'+fmt(a.created_at)+'</td><td>'+(a.username===me.username?'':'<button class="btn sm danger" data-admdel="'+a.id+'">Remove</button>')+'</td></tr>').join('');
+}
+$('#pwSave').onclick=async()=>{
+  if($('#pwNew').value!==$('#pwNew2').value)return toast('The new passwords don\'t match');
+  try{await api('/api/admin/password','POST',{current:$('#pwCur').value,new:$('#pwNew').value});['#pwCur','#pwNew','#pwNew2'].forEach(x=>$(x).value='');toast('Password changed. Other devices were signed out.')}catch(e){toast(e.message)}
+};
+$('#admAdd').onclick=async()=>{try{await api('/api/admin/admins','POST',{username:$('#admUser').value.trim(),password:$('#admPass').value});$('#admUser').value='';$('#admPass').value='';toast('Admin added');loadSecurity()}catch(e){toast(e.message)}};
+$('#secOutAll').onclick=async()=>{if(!confirm('Sign out all your other devices?'))return;try{const r=await api('/api/admin/signout-others','POST',{});toast(r.count+' other session(s) signed out')}catch(e){toast(e.message)}};
+async function delAdmin(id){if(!confirm('Remove this admin? They will be signed out immediately.'))return;try{await api('/api/admin/admins/'+id,'DELETE');toast('Admin removed');loadSecurity()}catch(e){toast(e.message)}}
+
+/* ---------- M-Pesa ---------- */
+let MP=null;
+async function loadMpesa(){loadMpCfg().catch(e=>toast(e.message));
+  const m=MP=await api('/api/admin/mpesa');$('#mpPayee').value=m.payee||'';
+  $('#mpStatus').innerHTML=
+    '<div class="row"><span>Mode</span><b>'+(m.env==='production'?'<span class="tag">LIVE · real payments</span>':'<span class="tag warn">Sandbox · test</span>')+'</b></div>'+
+    '<div class="row"><span>Customer checkout</span><b>'+(!m.ready?'<span class="tag red">Not set up</span>':m.paused?'<span class="tag red">Paused · vouchers only</span>':'<span class="tag">On</span>')+'</b></div>'+
+    '<div class="row"><span>Store (head office)</span><b>'+esc(m.store||'—')+'</b></div>'+
+    '<div class="row"><span>Till</span><b>'+esc(m.till||'—')+'</b></div>'+
+    '<div class="row"><span>Type</span><b>'+esc(m.type==='CustomerBuyGoodsOnline'?'Buy Goods (till)':m.type||'—')+'</b></div>'+
+    '<div class="row"><span>Last confirmation from Safaricom</span><b>'+(m.last_callback?esc(ago(m.last_callback)):'—')+'</b></div>'+
+    '<div class="row"><span>Last paid sale</span><b>'+(m.last_paid?esc(ago(m.last_paid)):'—')+'</b></div>';
+  $('#mpPause').textContent=m.paused?'Resume M-Pesa':'Pause M-Pesa';$('#mpPause').className='btn'+(m.paused?' primary':' danger');
+  const L={paid:'Paid',pending:'Waiting',timeout:'Unconfirmed',failed:'Failed'};
+  $('#mp24').innerHTML=(m.last24||[]).map(x=>'<div class="row"><span>'+esc(L[x.status]||x.status)+'</span><b>'+x.n+' · '+money(x.total)+'</b></div>').join('')||'<p class="muted">No payments in the last 24 hours.</p>';
+}
+$('#mpPause').onclick=async()=>{
+  if(!MP)return;const pause=!MP.paused;
+  if(!confirm(pause?'Pause M-Pesa? Customers will see vouchers only until you resume.':'Resume M-Pesa payments?'))return;
+  try{await api('/api/admin/settings','PUT',{mpesa_paused:pause?1:0});toast(pause?'M-Pesa paused':'M-Pesa resumed');loadMpesa()}catch(e){toast(e.message)}
+};
+$('#mpTest').onclick=async()=>{
+  const b=$('#mpTest');b.disabled=true;$('#mpTestOut').textContent='Sending…';
+  try{const r=await api('/api/admin/mpesa/test','POST',{phone:$('#mpPhone').value});$('#mpTestOut').textContent=(r.ok?'✅ ':'❌ ')+r.message}catch(e){$('#mpTestOut').textContent='❌ '+e.message}
+  b.disabled=false;
+};
+
+/* ---------- system health ---------- */
+async function loadHealth(){
+  const h=await api('/api/admin/health');
+  const NAMES={'freeradius':'RADIUS (logins)','mariadb':'Database','caddy':'Web server / HTTPS','kasinet':'{{BRAND}} app','kasinet-sweep.timer':'Payment checker (2 min)','kasinet-backup.timer':'Daily backup','kasinet-keepalive':'Oracle keep-alive'};
+  $('#hSvc').innerHTML=Object.entries(h.services).map(([k,v])=>'<div class="row"><span>'+esc(NAMES[k]||k)+'</span><b><span class="tag '+(v==='active'?'':'red')+'">'+esc(v)+'</span></b></div>').join('');
+  const pct=(a,b)=>b?Math.round(a/b*100):0,mu=h.memory.total-h.memory.available,su=h.memory.swap_total-h.memory.swap_free;
+  const up=h.uptime,ud=Math.floor(up/86400),uh=Math.floor(up%86400/3600);
+  $('#hRes').innerHTML=
+    '<div class="row"><span>Disk</span><b>'+bytes(h.disk.used)+' / '+bytes(h.disk.total)+' ('+pct(h.disk.used,h.disk.total)+'%)</b></div>'+
+    '<div class="row"><span>Memory</span><b>'+bytes(mu)+' / '+bytes(h.memory.total)+' ('+pct(mu,h.memory.total)+'%)</b></div>'+
+    '<div class="row"><span>Swap used</span><b>'+bytes(su)+'</b></div>'+
+    '<div class="row"><span>Load (1 / 5 / 15 min)</span><b>'+h.load.map(x=>(+x).toFixed(2)).join(' / ')+'</b></div>'+
+    '<div class="row"><span>Up for</span><b>'+(ud?ud+'d ':'')+uh+'h</b></div>'+
+    '<div class="row"><span>Database size</span><b>'+bytes(h.db_bytes)+'</b></div>';
+  const bk=h.last_backup;
+  $('#hJobs').innerHTML=
+    '<div class="row"><span>Last backup</span><b>'+(bk?esc(ago(bk.at)):'—')+'</b></div>'+(bk?'<div class="tiny muted" style="margin:-4px 0 6px">'+esc(bk.details)+'</div>':'')+
+    '<div class="row"><span>Payment checker last ran</span><b>'+(h.last_sweep?esc(ago(h.last_sweep)):'—')+'</b></div>'+
+    '<div class="row"><span>Last report from an EAP</span><b>'+(h.last_ap_report?esc(ago(h.last_ap_report)):'—')+'</b></div>'+
+    '<div class="row"><span>Logins today</span><b>'+h.logins_24h.accepted+' accepted · '+h.logins_24h.rejected+' rejected</b></div>'+
+    '<div class="row"><span>Login checks</span><b>EAPs: '+esc(h.checks.ap)+' · Devices: '+esc(h.checks.device)+'</b></div>';
+  $('#hRad').innerHTML=(h.radius_log||[]).map(x=>'<div class="row"><span><b>'+esc(x.action)+'</b><br><span class="tiny muted" style="word-break:break-all">'+esc(x.details)+'</span></span><span class="tiny muted">'+esc(ago(x.at))+'</span></div>').join('')||'<p class="muted">Nothing flagged. 👍</p>';
+}
+
+/* ---------- finance ---------- */
+let FIN=null;
+function localDate(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fmtDay(iso){const d=new Date(String(iso).slice(0,10)+'T00:00');return d.toLocaleDateString('en-KE',{weekday:'short',day:'numeric',month:'short'})}
+function monthOptions(){const n=new Date();let h='';for(let i=0;i<12;i++){const d=new Date(n.getFullYear(),n.getMonth()-i,1);h+='<option value="'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'">'+d.toLocaleString('en-KE',{month:'long',year:'numeric'})+'</option>'}return h}
+$('#fMonth').innerHTML=monthOptions();
+$('#uPeriod').insertAdjacentHTML('beforeend','<optgroup label="By month">'+monthOptions()+'</optgroup>');
+$('#lCats').innerHTML=['Internet (ISP)','Equipment','Electricity','Rent','Repairs','Transport','Hosting','Cash voucher sales','Other'].map(c=>'<option value="'+c+'">').join('');
+$('#lDate').value=localDate();
+async function loadFinance(){loadElec().catch(()=>{});loadIspCycle().catch(e=>toast(e.message));
+  const f=FIN=await api('/api/admin/finance?month='+encodeURIComponent($('#fMonth').value));
+  $('#f-in').textContent=money(f.income);$('#f-in-sub').textContent=money(f.mpesa)+' M-Pesa ('+f.mpesa_count+' sales)'+(f.other_income?' · '+money(f.other_income)+' other':'');
+  $('#f-cost').textContent=money(f.costs);$('#f-cost-sub').textContent=f.isp.monthly?(f.isp.recorded?'ISP payment recorded':'Includes expected ISP '+money(f.isp.monthly)):'Add your ISP cost on the right';
+  $('#f-profit').textContent=money(f.profit);$('#f-profit').style.color=f.profit<0?'#b42318':'';
+  const be=f.breakeven,pct=f.costs?Math.min(100,Math.round(f.income/f.costs*100)):0;
+  $('#f-be').textContent=!f.costs?'—':be.reached?'Reached':money(be.remaining)+' to go';
+  $('#f-be-sub').textContent=!f.costs?'Needs costs':be.reached?'Everything more is profit':(be.eta?'At this pace: '+fmtDay(be.eta):'');
+  let msg=!f.costs?'Add your ISP cost and expenses to see break-even.':be.reached?'✅ You have covered this month\'s costs. Everything from here is profit.':be.eta?('At the current pace you break even around <b>'+esc(fmtDay(be.eta))+'</b>'+(be.on_track?'.':', which is after this month ends.')):'Not broken even yet.';
+  $('#fBE').innerHTML='<div class="row"><span>Income vs costs</span><b>'+pct+'%</b></div><div class="pbar"><span style="width:'+pct+'%"></span></div><p style="margin:10px 0">'+msg+'</p>'+
+    (be.sales_needed&&!be.reached?'<div class="row"><span>Still needed</span><b>'+money(be.remaining)+' ≈ '+be.sales_needed+' × '+esc(be.sales_plan)+'</b></div>':'')+
+    (f.current?'<div class="row"><span>Day</span><b>'+f.elapsed+' of '+f.days_in+'</b></div><div class="row"><span>Average income per day</span><b>'+money(f.daily_avg)+'</b></div><div class="row"><span>Projected month-end income</span><b>'+money(f.projected)+'</b></div><div class="row"><span>Projected month-end profit</span><b>'+money(f.projected-f.costs)+'</b></div>':'');
+  $('#fIspName').value=f.isp.name||'';$('#fIspCost').value=f.isp.monthly||'';$('#fIspDue').value=f.isp.due_day||1;
+  $('#fIspNext').textContent=fmtDay(f.isp.next_due)+(f.isp.monthly?' · '+money(f.isp.monthly):'');
+  $('#fIspRecord').disabled=!f.isp.monthly||f.isp.recorded||!f.current;$('#fIspRecord').textContent=f.isp.recorded?'ISP payment recorded ✓':'Record this month\'s ISP payment';
+  const map={};(f.daily||[]).forEach(x=>map[String(x.d).slice(0,10)]=+x.total);
+  const days=[];for(let d=1;d<=f.days_in;d++){const k=f.month+'-'+String(d).padStart(2,'0');days.push([d,map[k]||0])}
+  const max=Math.max(1,...days.map(x=>x[1]));
+  $('#fChart').innerHTML=days.map(([d,v])=>'<div class="col" title="'+d+' · '+esc(money(v))+'"><div class="bar" style="height:'+Math.max(2,v/max*100)+'%"></div><small>'+(d===1||d%5===0?d:'&nbsp;')+'</small></div>').join('');
+  $('#fPlans').innerHTML=(f.by_plan||[]).map(x=>'<div class="row"><span>'+esc(x.plan)+' <span class="tiny muted">· '+x.n+' sold</span></span><b>'+money(x.total)+'</b></div>').join('')||'<p class="muted">No sales this month yet.</p>';
+  $('#lRows').innerHTML=(f.ledger||[]).map(x=>'<tr><td>'+esc(fmtDay(x.date))+'</td><td><span class="tag '+(x.kind==='income'?'':'warn')+'">'+(x.kind==='income'?'Income':'Expense')+'</span></td><td>'+esc(x.category)+'</td><td class="tiny">'+esc(x.note)+'</td><td class="r"><b>'+money(x.amount)+'</b></td><td class="tiny muted">'+esc(x.created_by)+'</td><td><button class="btn sm danger" data-ldel="'+x.id+'">Remove</button></td></tr>').join('')||empty(7,'Nothing recorded this month.');
+}
+$('#fMonth').onchange=refresh;
+$('#fIspSave').onclick=async()=>{
+  const body={isp_name:$('#fIspName').value.trim(),isp_monthly_cost:Math.round(+$('#fIspCost').value||0),isp_due_day:Math.min(28,Math.max(1,Math.round(+$('#fIspDue').value||1)))};
+  try{await api('/api/admin/settings','PUT',body);toast('ISP details saved');loadFinance()}catch(e){toast(e.message)}
+};
+$('#fIspRecord').onclick=async()=>{
+  if(!FIN||!FIN.isp.monthly)return;
+  try{await api('/api/admin/ledger','POST',{date:localDate(),kind:'expense',category:'Internet (ISP)',amount:FIN.isp.monthly,note:FIN.isp.name||''});toast('ISP payment recorded');loadFinance()}catch(e){toast(e.message)}
+};
+$('#lAdd').onclick=async()=>{
+  const body={date:$('#lDate').value,kind:$('#lKind').value,category:$('#lCat').value.trim(),amount:Math.round(+$('#lAmt').value||0),note:$('#lNote').value.trim()};
+  if(!body.date||!body.category||!(body.amount>0))return toast('Enter a date, category and amount');
+  try{await api('/api/admin/ledger','POST',body);$('#lAmt').value='';$('#lNote').value='';toast('Saved');loadFinance()}catch(e){toast(e.message)}
+};
+async function delLedger(id){if(!confirm('Remove this entry?'))return;try{await api('/api/admin/ledger/'+id,'DELETE');toast('Removed');loadFinance()}catch(e){toast(e.message)}}
+$('#fExport').onclick=()=>{if(!FIN)return;csv('kasinet-finance-'+FIN.month+'.csv',['date','type','category','note','amount'],
+  [...(FIN.daily||[]).map(x=>[String(x.d).slice(0,10),'income','M-Pesa sales ('+x.n+')','',x.total]),...(FIN.ledger||[]).map(x=>[x.date,x.kind,x.category,x.note,x.amount])])};
+
+/* ---------- usage breakdown ---------- */
+async function loadUsageBreakdown(){
+  const b=await api('/api/admin/usage/breakdown?period='+encodeURIComponent($('#uPeriod').value));
+  $('#uAps').innerHTML=b.aps.length?b.aps.map(a=>'<div class="row"><span><b>'+esc(a.ap)+'</b><br><span class="tiny muted">'+a.logins+' logins · '+bytes(a.down_b)+' down · '+bytes(a.up_b)+' up</span></span><b>'+bytes(a.total_b)+'</b></div>').join(''):'<p class="muted">No access point data in this period yet.</p>';
+  const max=Math.max(1,...b.daily.map(x=>x.down_b+x.up_b));
+  $('#uDaily').innerHTML=b.daily.length?b.daily.map(x=>{const t=x.down_b+x.up_b,d=new Date(String(x.d).slice(0,10)+'T00:00');return '<div class="col" title="'+esc(fmtDay(x.d))+' · '+bytes(x.down_b)+' down · '+bytes(x.up_b)+' up"><div class="bar" style="height:'+Math.max(2,t/max*100)+'%"></div><small>'+d.getDate()+'</small></div>'}).join(''):'<p class="muted">No data in this period yet.</p>';
+}
+
+/* ---------- alerts ---------- */
+async function loadAlerts(){
+  const a=await api('/api/admin/alerts'),s=a.settings;
+  $('#alCh').innerHTML='<div class="row"><span>Sending from</span><b>'+(a.email.ready?'<span class="tag">Ready</span> '+esc(a.email.from):'<span class="tag red">Not set up</span>')+'</b></div>';
+  $('#alEmailTo').value=s.alert_email_to||'';$('#alEm').value=s.alert_email_enabled||'1';
+  $('#alSumOn').value=s.daily_summary_enabled||'1';$('#alSumTime').value=s.daily_summary_time||'21:00';
+  $('#alSvc').value=s.alert_services||'1';$('#alAp').value=s.alert_ap||'1';$('#alPay').value=s.alert_payfail||'1';$('#alBk').value=s.alert_backup||'1';
+  $('#alIsp').value=s.alert_isp||'1';$('#alCap').value=s.alert_capacity||'1';$('#alBig').value=s.alert_bigsale_min||0;$('#alLine').value=s.isp_line_mbps||0;$('#alPushOn').value=s.alert_push_enabled||'1';loadPushCard().catch(e=>{$('#alPush').innerHTML='<p class="muted">'+esc(e.message)+'</p>'});$('#alWk').value=s.weekly_report_enabled||'1';$('#alMo').value=s.monthly_report_enabled||'1';$('#alHv').value=s.alert_heavy||'1';$('#alHvGb').value=s.heavy_gb_hour||5;
+  $('#alHist').innerHTML=(a.history||[]).map(h=>'<div class="row"><span><b>'+esc(h.title)+'</b>'+(h.body?'<br><span class="tiny muted" style="white-space:pre-line">'+esc(h.body)+'</span>':'')+'</span><span class="tiny muted" style="text-align:right">'+esc(ago(h.at))+'<br>'+esc(h.result)+'</span></div>').join('')||'<p class="muted">No alerts sent yet.</p>';
+}
+$('#alSave').onclick=async()=>{
+  const body={alert_email_to:$('#alEmailTo').value.trim(),alert_email_enabled:$('#alEm').value,daily_summary_enabled:$('#alSumOn').value,daily_summary_time:$('#alSumTime').value||'21:00',
+    alert_services:$('#alSvc').value,alert_ap:$('#alAp').value,alert_payfail:$('#alPay').value,alert_backup:$('#alBk').value,alert_isp:$('#alIsp').value,
+    alert_capacity:$('#alCap').value,alert_bigsale_min:Math.round(+$('#alBig').value||0),isp_line_mbps:Math.round(+$('#alLine').value||0),weekly_report_enabled:$('#alWk').value,monthly_report_enabled:$('#alMo').value,alert_heavy:$('#alHv').value,heavy_gb_hour:Math.round(+$('#alHvGb').value||5)};
+  try{await api('/api/admin/settings','PUT',body);toast('Alert settings saved');loadAlerts()}catch(e){toast(e.message)}
+};
+$('#alTest').onclick=async()=>{try{const r=await api('/api/admin/alerts/test','POST',{kind:'test'});toast('Test: '+r.result);loadAlerts()}catch(e){toast(e.message)}};
+$('#alSum').onclick=async()=>{try{const r=await api('/api/admin/alerts/test','POST',{kind:'summary'});toast('Summary: '+r.result);loadAlerts()}catch(e){toast(e.message)}};
+
+/* ---------- insights ---------- */
+let INS=null;
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const pct=(a,b)=>b?Math.round(a*100/b):0;
+async function loadInsights(){
+  const d=INS=await api('/api/admin/insights?days='+$('#inDays').value),f=d.funnel,r=d.retention;
+  const steps=[['Visited the portal',f.visitors],['Tried the free trial',f.trialists],['Paid',f.buyers],['Paid 2+ times',f.repeaters]];
+  const top=Math.max(1,...steps.map(x=>x[1]));
+  $('#inFunnel').innerHTML='<div class="fun">'+steps.map((x,i)=>'<div class="fr2"><span>'+x[0]+'</span><div class="fb" style="width:'+Math.max(1,x[1]/top*100)+'%"></div><b>'+x[1]+(i?' <span class="tiny muted">'+Math.min(100,pct(x[1],steps[i-1][1]))+'%</span>':'')+'</b></div>').join('')+'</div>'+
+    '<div class="row mt"><span>Free trial → paid within 7 days</span><b>'+f.trial_paid_7d+' of '+f.trial_users+' ('+pct(f.trial_paid_7d,f.trial_users)+'%)</b></div>'+
+    '<div class="row"><span>First-time buyers</span><b>'+f.first_time+'</b></div><div class="row"><span>Used a voucher</span><b>'+f.voucher_users+'</b></div>'+
+    (d.visit_tracking_since?'<p class="tiny muted" style="margin:6px 0 0">Portal visits counted since '+esc(fmtDay(d.visit_tracking_since))+'.</p>':'<p class="tiny muted" style="margin:6px 0 0">Portal visits start counting from today.</p>');
+  $('#inRet').innerHTML=
+    '<div class="row"><span>Paying customers (all time)</span><b>'+r.customers+'</b></div>'+
+    '<div class="row"><span>Came back and bought again</span><b>'+r.repeat+' ('+pct(r.repeat,r.customers)+'%)</b></div>'+
+    '<div class="row"><span>Average spend per customer</span><b>'+money(r.avg_spend)+'</b></div>'+
+    '<div class="row"><span>Average purchases per customer</span><b>'+r.avg_purchases+'</b></div>'+
+    '<div class="row"><span>Regulars buy again every</span><b>'+(r.avg_gap_days!=null?r.avg_gap_days+' days':'—')+'</b></div>'+
+    '<div class="row"><span>Revenue from returning customers</span><b>'+r.repeat_revenue_pct+'%</b></div>'+
+    '<div class="row"><span>Active · At risk · Lapsed</span><b><span class="tag">'+r.segments.active+'</span> <span class="tag warn">'+r.segments.at_risk+'</span> <span class="tag red">'+r.segments.lapsed+'</span></b></div>'+
+    '<div class="row"><span>Win-back offers sent · redeemed</span><b>'+r.winback_sent+' · '+r.winback_redeemed+'</b></div>';
+  renderHeat();
+  const cap=d.capacity,line=cap.line_mbps,mx=Math.max(1,line,...cap.daily_peak.map(x=>x.mbps));
+  $('#inCap').innerHTML=cap.daily_peak.length?cap.daily_peak.map(x=>'<div class="col" title="'+esc(fmtDay(x.d))+' · '+x.mbps+' Mbps'+(line?' ('+pct(x.mbps,line)+'% of line)':'')+'"><div class="bar" style="height:'+Math.max(2,x.mbps/mx*100)+'%;'+(line&&x.mbps>=0.8*line?'background:linear-gradient(180deg,#f87171,#b42318)':'')+'"></div><small>'+new Date(x.d+'T00:00').getDate()+'</small></div>').join(''):'<p class="muted">Not enough traffic data yet.</p>';
+  const best=cap.daily_peak.reduce((a,x)=>x.mbps>(a?a.mbps:-1)?x:a,null);
+  $('#inCapNote').textContent=!line?'Set your ISP line speed in Alerts to compare against it.':best?'Highest: '+best.mbps+' Mbps on '+fmtDay(best.d)+' ('+pct(best.mbps,line)+'% of your '+line+' Mbps line). Red bars passed 80%.':'';
+  const L={active:['','Active'],at_risk:['warn','At risk'],lapsed:['red','Lapsed']};
+  $('#inWin').innerHTML=d.candidates.map(c=>{const sg=L[c.segment];return '<tr><td><b>'+esc(c.name||'—')+'</b><br><span class="tiny muted">'+esc(phone(c.phone))+' · '+esc(c.mac)+'</span></td><td><span class="tag '+sg[0]+'">'+sg[1]+'</span></td><td class="r">'+c.purchases+'</td><td class="r">'+money(c.total)+'</td><td>'+c.days_since+' days ago</td><td>'+(c.avg_gap!=null?c.avg_gap+' days':'—')+'</td><td class="tiny">'+(c.winback?(c.winback.redeemed?'<span class="tag">Redeemed</span>':'Sent '+esc(ago(c.winback.sent))):'—')+'</td><td><button class="btn sm" data-winback="'+esc(c.mac)+'">Send offer</button></td></tr>'}).join('')||empty(8,'Nobody to win back. Everyone has bought in the last week.');
+}
+function renderHeat(){
+  if(!INS)return;const m=$('#inHeat').value,v=[...Array(7)].map(()=>Array(24).fill(0));
+  (m==='s'||m==='n'?INS.sales:INS.network).forEach(x=>{v[x.dow][x.h]=+x[m]||0});
+  const max=Math.max(0.0001,...v.flat()),fmtv=x=>m==='s'?money(x):m==='n'?x+' sales':m==='online'?x+' online (avg)':x+' Mbps (avg)';
+  let h='<div class="heat"><div></div>'+[...Array(24).keys()].map(x=>'<div class="hh">'+(x%3===0?x:'')+'</div>').join('');
+  for(let d=0;d<7;d++)h+='<div class="hd">'+DAYS[d]+'</div>'+v[d].map((x,hr)=>'<div class="hc" style="background:rgba(15,118,110,'+(x?(0.15+0.85*x/max).toFixed(2):'0.05')+')" title="'+DAYS[d]+' '+hr+':00 · '+esc(fmtv(x))+'"></div>').join('');
+  $('#inHeatmap').innerHTML=h+'</div>';
+  const byHour=[...Array(24).keys()].map(hr=>[hr,v.reduce((a,row)=>a+row[hr],0)]),fmtH=hr=>String(hr).padStart(2,'0')+':00';
+  const busy=byHour.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>fmtH(x[0]));
+  const quiet=byHour.filter(x=>x[0]>=7&&x[0]<=22).sort((a,b)=>a[1]-b[1]).slice(0,3).map(x=>fmtH(x[0]));
+  $('#inHeatNote').textContent=busy.length?'Busiest hours: '+busy.join(', ')+'. Quietest daytime hours: '+quiet.join(', ')+'. Quiet hours are a good time for a happy-hour promo.':'Not enough data yet. This fills in as customers use the Wi-Fi.';
+}
+$('#inDays').onchange=refresh;$('#inHeat').onchange=renderHeat;
+async function winbackModal(mac){
+  if(!PLANS.length)PLANS=(await api('/api/admin/plans')).plans;
+  const c=(INS&&INS.candidates.find(x=>x.mac===mac))||{};
+  modal('Win-back offer',
+    '<p class="muted" style="margin-top:0">For <b>'+esc(c.name||mac)+'</b>'+(c.phone?' · '+esc(phone(c.phone)):'')+'. Creates a free voucher, then opens WhatsApp with a message ready to send.</p>'+
+    '<div class="fr"><div class="field"><label>Free plan</label><select id="wbPlan">'+PLANS.filter(p=>+p.active).map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('')+'</select></div>'+
+    '<div class="field"><label>Valid for (days)</label><input id="wbDays" type="number" min="1" max="90" value="14"></div></div><div id="wbOut"></div>',
+    '<button class="btn" data-close>Close</button><button class="btn primary" id="wbGo">Create offer</button>');
+  $('#wbGo').onclick=async()=>{
+    try{
+      const r=await api('/api/admin/winback','POST',{mac,plan_id:+$('#wbPlan').value,valid_days:Math.round(+$('#wbDays').value||14)});
+      $('#wbGo').remove();
+      $('#wbOut').innerHTML='<div class="notice ok">Voucher <b>'+esc(r.code)+'</b> created.</div><div class="field"><label>Message</label><textarea id="wbMsg" rows="4">'+esc(r.message)+'</textarea></div>'+
+        '<div class="tr">'+(r.wa?'<a class="btn primary" href="'+esc(r.wa)+'" target="_blank" rel="noopener">Open WhatsApp</a>':'<span class="tiny muted">No phone number on record, so copy the message and send it yourself.</span>')+'<button class="btn" id="wbCopy">Copy message</button></div>';
+      $('#wbCopy').onclick=()=>navigator.clipboard.writeText($('#wbMsg').value).then(()=>toast('Message copied'),()=>toast('Copy failed'));
+      loadInsights();
+    }catch(e){toast(e.message)}
+  };
+}
+
+/* ---------- ISP cycle ---------- */
+function ispForm(c,renew){
+  const isp=c.isp||{};
+  return '<div class="fr"><div class="field"><label for="ispProv">Provider / package</label><input id="ispProv" maxlength="60" value="'+esc(c.provider||isp.name||'')+'" placeholder="e.g. Safaricom Fibre 40 Mbps"></div>'+
+    '<div class="field"><label for="ispAmt">Amount paid (KSh)</label><input id="ispAmt" type="number" min="1" value="'+(c.amount||isp.amount||'')+'"></div></div>'+
+    '<div class="fr"><div class="field"><label for="ispDate">Date paid</label><input id="ispDate" type="date" value="'+localDate()+'"></div>'+
+    '<div class="field"><label for="ispDays">Lasts (days)</label><input id="ispDays" type="number" min="1" max="366" value="'+(c.days||isp.cycle_days||30)+'"></div></div>'+
+    '<div class="tr"><button class="btn primary" id="ispSave">'+(renew?'Record renewal':'Record ISP payment')+'</button>'+(renew?'<button class="btn" id="ispCancel">Cancel</button>':'')+'</div>';
+}
+function bindIsp(){
+  $('#ispSave').onclick=async()=>{
+    const body={provider:$('#ispProv').value.trim(),amount:Math.round(+$('#ispAmt').value||0),paid_on:$('#ispDate').value,cycle_days:Math.round(+$('#ispDays').value||30)};
+    if(!(body.amount>0)||!body.paid_on)return toast('Enter the amount and the date you paid');
+    try{await api('/api/admin/isp/payment','POST',body);toast('ISP payment recorded');loadFinance()}catch(e){toast(e.message)}
+  };
+  const cn=$('#ispCancel');if(cn)cn.onclick=()=>loadIspCycle();
+}
+async function loadIspCycle(){
+  const c=await api('/api/admin/isp/cycle'),el=$('#ispCycle');
+  if(!c.has_cycle){
+    el.innerHTML='<h3>Internet (ISP) cycle</h3><p class="muted" style="margin-top:0">Record your last ISP payment. You\'ll see profit and break-even for each cycle, counted from the day you paid until it expires.</p>'+ispForm(c,false);
+    bindIsp();return;
+  }
+  const pct=c.costs?Math.min(100,Math.round(c.income/c.costs*100)):100;
+  const leftTag=c.expired?'<span class="tag red">Expired '+fmtDay(c.expires_on)+'</span>':'<span class="tag '+(c.days_left<=3?'red':c.days_left<=7?'warn':'')+'">'+c.days_left+' day'+(c.days_left===1?'':'s')+' left</span>';
+  let msg;
+  if(c.reached)msg='✅ This cycle is paid for. Everything from here until '+esc(fmtDay(c.expires_on))+' is profit.';
+  else if(c.expired)msg='This cycle ended '+esc(money(c.remaining))+' short of break-even.';
+  else if(c.eta)msg='At the current pace you break even around <b>'+esc(fmtDay(c.eta))+'</b>, '+(c.on_track?'<b>before</b> the ISP expires. 👍':'<b>after</b> the ISP expires. Sales need to pick up.');
+  else msg='No sales yet this cycle.';
+  el.innerHTML=
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap"><div><h3 style="margin:0">Internet (ISP) · current cycle</h3><div class="tiny muted">'+esc(c.provider||'ISP')+' · '+money(c.amount)+' for '+c.days+' days</div></div>'+
+    '<div class="tr">'+leftTag+'<button class="btn sm" id="ispRenew">Record renewal</button></div></div>'+
+    '<div class="grid g4" style="margin-top:12px">'+
+      '<div><div class="tiny muted">Paid on</div><b>'+esc(fmtDay(c.paid_on))+'</b></div>'+
+      '<div><div class="tiny muted">Expires on</div><b>'+esc(fmtDay(c.expires_on))+'</b></div>'+
+      '<div><div class="tiny muted">Income this cycle</div><b>'+money(c.income)+'</b><div class="tiny muted">'+c.mpesa_count+' M-Pesa sales'+(c.other_income?' + '+money(c.other_income)+' other':'')+'</div></div>'+
+      '<div><div class="tiny muted">Profit so far</div><b style="color:'+(c.profit<0?'#b42318':'#087f5b')+'">'+money(c.profit)+'</b><div class="tiny muted">Costs '+money(c.costs)+(c.other_expenses?' (incl. '+money(c.other_expenses)+' other)':'')+'</div></div>'+
+    '</div>'+
+    '<div style="margin-top:14px"><div class="row" style="border:0;padding:0 0 6px"><span>Break-even</span><b>'+pct+'%</b></div><div class="pbar"><span style="width:'+pct+'%"></span></div></div>'+
+    '<p style="margin:10px 0 6px">'+msg+'</p>'+
+    (!c.reached&&c.need?'<div class="row"><span>Still needed</span><b>'+money(c.remaining)+' ≈ '+c.need.count+' × '+esc(c.need.plan)+'</b></div>':'')+
+    '<div class="row"><span>Day</span><b>'+c.elapsed+' of '+c.days+'</b></div>'+
+    '<div class="row"><span>Average income per day</span><b>'+money(c.daily_avg)+'</b></div>'+
+    '<div class="row"><span>Projected income by expiry</span><b>'+money(c.projected_income)+'</b></div>'+
+    '<div class="row"><span>Projected profit for the cycle</span><b style="color:'+(c.projected_profit<0?'#b42318':'#087f5b')+'">'+money(c.projected_profit)+'</b></div>'+
+    '<div id="ispRenewBox"></div>';
+  $('#ispRenew').onclick=()=>{$('#ispRenewBox').innerHTML='<h3 style="margin:14px 0 8px">Record renewal</h3>'+ispForm(c,true);bindIsp()};
+}
+
+/* ---------- electricity ---------- */
+function elecCalc(){
+  const w=+$('#elW').value||0,k=+$('#elK').value||0,kwh=+$('#elKwh').value||0,price=kwh?k/kwh:0,d=w*24/1000*price;
+  $('#elCalc').innerHTML='<div class="row"><span>Price per kWh</span><b>KSh '+price.toFixed(2)+'</b></div>'+
+    '<div class="row"><span>Cost per day</span><b>KSh '+d.toFixed(2)+'</b></div>'+
+    '<div class="row"><span>Per 30 days</span><b>'+money(Math.round(d*30))+'</b></div>'+
+    '<div class="row"><span>Per year</span><b>'+money(Math.round(d*365))+'</b></div>'+
+    (ELEC?'<div class="row"><span>Added to expenses this month</span><b>'+money(ELEC.posted_this_month)+' <span class="tiny muted">(+ KSh '+ELEC.pending+' building up)</span></b></div>':'');
+}
+let ELEC=null;
+async function loadElec(){
+  ELEC=await api('/api/admin/electricity');
+  $('#elW').value=ELEC.watts;$('#elK').value=ELEC.token_ksh;$('#elKwh').value=ELEC.token_kwh;$('#elOn').value=ELEC.enabled?'1':'0';elecCalc();
+}
+['#elW','#elK','#elKwh'].forEach(x=>$(x).addEventListener('input',elecCalc));
+$('#elSave').onclick=async()=>{
+  try{await api('/api/admin/settings','PUT',{elec_watts:String(+$('#elW').value||0),elec_token_ksh:Math.round(+$('#elK').value||0),elec_token_kwh:String(+$('#elKwh').value||0),elec_enabled:$('#elOn').value});toast('Electricity saved');loadElec();loadIspCycle().catch(()=>{})}catch(e){toast(e.message)}
+};
+
+/* ---------- heavy users ---------- */
+async function loadHeavy(){
+  const h=await api('/api/admin/heavy');
+  $('#heavyNote').textContent=h.threshold_gb?'Alert above '+h.threshold_gb+' GB per hour':'Alerts off';
+  if(!h.from){$('#heavyList').innerHTML='<p class="muted">Collecting data. This fills in after about an hour.</p>';return}
+  $('#heavyList').innerHTML=h.devices.filter(d=>d.used>0).map(d=>{const over=h.threshold_gb&&d.used/1e9>=h.threshold_gb;
+    return '<div class="row"><span><b>'+esc(d.name||d.mac)+'</b>'+(d.name?'<br><span class="tiny muted">'+esc(d.mac)+'</span>':'')+(+d.blocked?' <span class="tag red">Blocked</span>':'')+'</span>'+
+      '<span style="display:flex;align-items:center;gap:8px"><b style="color:'+(over?'#b42318':'inherit')+'">'+bytes(d.used)+'</b><button class="btn sm'+(over?' danger':'')+'" data-device="'+esc(d.mac)+'">Manage</button></span></div>'}).join('')||'<p class="muted">No traffic in the last hour.</p>';
+}
+$('#alWkNow').onclick=async()=>{try{const r=await api('/api/admin/alerts/test','POST',{kind:'weekly'});toast('Weekly report: '+r.result);loadAlerts()}catch(e){toast(e.message)}};
+$('#alMoNow').onclick=async()=>{try{const r=await api('/api/admin/alerts/test','POST',{kind:'monthly'});toast('Monthly report: '+r.result);loadAlerts()}catch(e){toast(e.message)}};
+
+/* ---------- phone layout + installable admin app ---------- */
+(function(){
+  const nb=document.querySelector('.navbtn'),pg=document.querySelector('.page');if(!nb||!pg)return;
+  const side=nb.closest('aside')||nb.closest('nav')||nb.parentElement,main=pg.closest('main')||pg.parentElement;
+  side.classList.add('kn-side');main.classList.add('kn-main');document.querySelectorAll('.navbtn').forEach(b=>b.parentElement.classList.add('kn-navlist'));
+  if(side.parentElement&&side.parentElement.contains(main))side.parentElement.classList.add('kn-wrap');
+  const back=document.createElement('div');back.className='kn-back';document.body.appendChild(back);
+  const top=document.createElement('div');top.className='kn-mtop';
+  top.innerHTML='<button type="button" id="knMenu" aria-label="Menu">☰</button><b id="knTitle">{{BRAND}}</b><button type="button" id="knReload" aria-label="Refresh">↻</button>';
+  main.insertBefore(top,main.firstChild);
+  const TABS=[['overview','▦','Home'],['sessions','◉','Online'],['payments','◈','Payments'],['vouchers','🎟','Vouchers']].filter(t=>document.querySelector('.navbtn[data-page="'+t[0]+'"]'));
+  const tabs=document.createElement('nav');tabs.className='kn-tabs';tabs.style.gridTemplateColumns='repeat('+(TABS.length+1)+',1fr)';
+  tabs.innerHTML=TABS.map(t=>'<button type="button" data-tab="'+t[0]+'"><span class="i">'+t[1]+'</span>'+t[2]+'</button>').join('')+'<button type="button" data-tab="more"><span class="i">☰</span>More</button>';
+  document.body.appendChild(tabs);
+  const closeNav=()=>document.body.classList.remove('kn-nav');
+  const mark=p=>{if(!p)return;tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tab===p||(b.dataset.tab==='more'&&!TABS.some(t=>t[0]===p))));
+    const n=document.querySelector('.navbtn[data-page="'+p+'"]');if(n)$('#knTitle').textContent=n.textContent.replace(/^[^A-Za-z]+/,'').trim()};
+  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.tab==='more'){document.body.classList.toggle('kn-nav');return}
+    const n=document.querySelector('.navbtn[data-page="'+b.dataset.tab+'"]');if(n){n.click();mark(b.dataset.tab);window.scrollTo(0,0)}});
+  document.addEventListener('click',e=>{const n=e.target.closest('.navbtn');if(n&&n.dataset.page){closeNav();mark(n.dataset.page);window.scrollTo(0,0)}},true);
+  $('#knMenu').onclick=()=>document.body.classList.toggle('kn-nav');back.onclick=closeNav;
+  $('#knReload').onclick=()=>{try{refresh();toast('Refreshed')}catch(e){location.reload()}};
+  const ib=document.createElement('button');ib.type='button';ib.className='navbtn';ib.innerHTML='<span class="ic">⤓</span>Install {{BRAND}} Console';ib.hidden=true;
+  nb.parentElement.appendChild(ib);
+  let bip=null;const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if(!standalone)ib.hidden=false});
+  if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone)ib.hidden=false;
+  const onConsole=location.hostname.indexOf('console.')===0;
+  if(!onConsole&&!standalone)ib.hidden=false;
+  ib.onclick=()=>{closeNav();
+    if(!onConsole){location.href='https://console.'+location.hostname+'/';return}
+    if(bip){bip.prompt();bip.userChoice.finally(()=>{bip=null;ib.hidden=true})}
+    else toast(/iphone|ipad|ipod/i.test(navigator.userAgent)?'On iPhone: tap Share, then "Add to Home Screen"':'Open your browser menu (⋮) and tap "Install app" or "Add to Home screen"')};
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+  let linked=false;
+  setInterval(()=>{const authed=main.getClientRects().length>0;document.body.classList.toggle('kn-authed',authed);
+    if(authed&&location.hash.indexOf('#page=')===0){const pgn=location.hash.slice(6);history.replaceState(null,'',location.pathname);const n=document.querySelector('.navbtn[data-page="'+pgn+'"]');if(n)n.click()}
+    if(authed&&location.hash.indexOf('#device=')===0){linked=true;const mac=decodeURIComponent(location.hash.slice(8));
+      history.replaceState(null,'',location.pathname);const u=document.querySelector('.navbtn[data-page="usage"]');if(u)u.click();setTimeout(()=>deviceModal(mac),700)}},700);
+  mark((document.querySelector('.navbtn.active,.navbtn.on')||nb).dataset.page);
+})();
+
+/* ---------- friendly network errors ---------- */
+(function(){const f=window.fetch.bind(window);window.fetch=function(){return f.apply(null,arguments).catch(function(e){if(e&&e.name==='AbortError')throw e;
+  throw new Error(navigator.onLine?'Can\'t reach the {{BRAND}} server right now. Check your internet and try again.':'You\'re offline. Check your internet connection and try again.')})}})();
+window.addEventListener('offline',()=>toast('You\'re offline'));window.addEventListener('online',()=>{toast('Back online');try{refresh()}catch(e){}});
+
+/* ---------- phone notifications ---------- */
+function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...b].map(c=>c.charCodeAt(0)))}
+function deviceLabel(){const u=navigator.userAgent,os=/android/i.test(u)?'Android':/iphone|ipad|ipod/i.test(u)?'iPhone':/windows/i.test(u)?'Windows':/mac os/i.test(u)?'Mac':'Device',
+  br=/edg\//i.test(u)?'Edge':/chrome|crios/i.test(u)?'Chrome':/firefox|fxios/i.test(u)?'Firefox':/safari/i.test(u)?'Safari':'Browser',
+  st=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;return os+' · '+(st?'Admin app':br)}
+async function pushState(){
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return {ok:false};
+  const reg=await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;
+  return {ok:true,reg,sub:await reg.pushManager.getSubscription(),perm:Notification.permission};
+}
+async function loadPushCard(){
+  const el=$('#alPush');if(!el)return;
+  const d=await api('/api/admin/push'),st=await pushState().catch(()=>({ok:false}));
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+  const mine=st.sub&&d.devices.find(x=>st.sub.endpoint.endsWith(x.tail));
+  let h='';
+  if(!st.ok)h=ios&&!standalone?'<p class="muted" style="margin-top:0">On iPhone: install the admin app first (Share → Add to Home Screen), open it from your home screen, then turn notifications on here.</p>':'<p class="muted" style="margin-top:0">This browser can\'t receive notifications. Use Chrome on Android or a computer, or the installed admin app on iPhone.</p>';
+  else if(st.perm==='denied')h='<p class="muted" style="margin-top:0">Notifications are blocked for this site. Allow them in your browser\'s site settings (tap the lock icon by the address), then reload.</p>';
+  else if(mine)h='<div class="row"><span>This device ('+esc(deviceLabel())+')</span><b><span class="tag">Receiving alerts</span></b></div><div class="tr" style="margin-top:8px"><button class="btn" id="pTest">Send test</button><button class="btn danger" id="pOff">Turn off on this device</button></div>';
+  else h='<p class="muted" style="margin-top:0">Get alerts, the daily summary and reports as instant notifications on this device. Free, no app store needed.</p><button class="btn primary" id="pOn">Turn on for this device</button>';
+  h+='<div class="row mt"><span>Devices receiving alerts</span><b>'+d.devices.length+'</b></div>'+d.devices.map(x=>'<div class="row"><span class="tiny"><b>'+esc(x.label||'Device')+'</b><br><span class="muted">added by '+esc(x.created_by)+' · '+esc(ago(x.created_at))+'</span></span><button class="btn sm" data-pdel="'+x.id+'">Remove</button></div>').join('');
+  el.innerHTML=h;
+  const on=$('#pOn');if(on)on.onclick=async()=>{
+    try{const perm=await Notification.requestPermission();if(perm!=='granted')return toast('Notifications were not allowed');
+      const sub=st.sub||await st.reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(d.vapid)});
+      await api('/api/admin/push/subscribe','POST',{sub:sub.toJSON(),label:deviceLabel()});toast('Phone notifications on');loadPushCard()}catch(e){toast(e.message)}};
+  const off=$('#pOff');if(off)off.onclick=async()=>{try{await api('/api/admin/push/unsubscribe','POST',{endpoint:st.sub.endpoint});toast('Turned off on this device');loadPushCard()}catch(e){toast(e.message)}};
+  const t=$('#pTest');if(t)t.onclick=async()=>{try{const r=await api('/api/admin/push/test','POST',{});toast(r.sent?'Sent to '+r.sent+' device(s)':'No device received it')}catch(e){toast(e.message)}};
+}
+async function delPushDevice(id){if(!confirm('Stop sending alerts to this device?'))return;try{await api('/api/admin/push/'+id,'DELETE');toast('Removed');loadPushCard()}catch(e){toast(e.message)}}
+$('#alPushOn').onchange=async()=>{try{await api('/api/admin/settings','PUT',{alert_push_enabled:$('#alPushOn').value});toast($('#alPushOn').value==='1'?'Phone notifications on':'Phone notifications off')}catch(e){toast(e.message)}};
+
+/* ---------- AI agent (MCP) ---------- */
+function codeBox(label,text){return '<div class="field" style="margin-top:10px"><label>'+label+'</label><textarea readonly rows="'+Math.min(9,text.split('\n').length+1)+'" style="font-family:ui-monospace,Consolas,monospace;font-size:12px">'+esc(text)+'</textarea><button class="btn sm" data-copy="'+esc(text)+'" style="margin-top:6px">Copy</button></div>'}
+function accTag(a){return a==='ops'?'<span class="tag red">Full control</span>':a==='write'?'<span class="tag warn">Read & write</span>':'<span class="tag">Read only</span>'}
+function toolTag(w){return w==='ops'?'<span class="tag red">Full control</span>':w?'<span class="tag warn">Write</span>':'<span class="tag">Read</span>'}
+async function loadMcp(){
+  const d=await api('/api/admin/mcp');
+  $('#mcpUrl').textContent=d.url;
+  $('#mcpTools').innerHTML=d.tools.map(t=>'<div class="row"><span><b>'+esc(t.title)+'</b><br><span class="tiny muted">'+esc(t.description)+'</span></span>'+toolTag(t.write)+'</div>').join('');
+  $('#mcpRows').innerHTML=d.tokens.map(t=>'<tr><td><b>'+esc(t.name)+'</b><br><span class="tiny muted">by '+esc(t.created_by)+'</span></td><td>'+accTag(t.access)+'</td><td>'+fmt(t.created_at)+'</td><td>'+(t.last_used_at?esc(ago(t.last_used_at)):'Never')+'</td><td class="r">'+t.uses+'</td><td><button class="btn sm danger" data-mcprev="'+t.id+'">Revoke</button></td></tr>').join('')||empty(6,'No access keys yet.');
+}
+$('#mcpCreate').onclick=async()=>{
+  const name=$('#mcpName').value.trim();if(!name)return toast('Give this access a name first');
+  try{
+    const r=await api('/api/admin/mcp/tokens','POST',{name,access:$('#mcpAccess').value});$('#mcpName').value='';
+    const cc='claude mcp add --transport http kasinet '+r.url+' --header "Authorization: Bearer '+r.token+'"';
+    const cd=JSON.stringify({mcpServers:{kasinet:{command:'npx',args:['-y','mcp-remote',r.url,'--header','Authorization:${KASINET_AUTH}'],env:{KASINET_AUTH:'Bearer '+r.token}}}},null,2);
+    $('#mcpNew').innerHTML='<div class="notice ok" style="margin-top:12px"><b>Key created for "'+esc(r.name)+'".</b> Copy it now. It won\'t be shown again.</div>'+
+      codeBox('Access key',r.token)+codeBox('Claude Code (terminal)',cc)+codeBox('Claude Desktop (claude_desktop_config.json)',cd)+
+      codeBox('Apps that only take a server address (keep this secret, it contains the key)',r.url+'/t/'+r.token);
+    loadMcp();
+  }catch(e){toast(e.message)}
+};
+async function revokeMcp(id){if(!confirm('Revoke this key? Any AI agent using it stops working immediately.'))return;try{await api('/api/admin/mcp/tokens/'+id,'DELETE');toast('Key revoked');$('#mcpNew').innerHTML='';loadMcp()}catch(e){toast(e.message)}}
+
+/* ---------- privacy & data ---------- */
+const PRV_LBL={usage_sessions:'usage sessions',portal_visits:'portal visits',old_logins:'old logins',trial_records:'trial records',inactive_profiles:'inactive profiles',reminder_subscriptions:'reminder subscriptions',phones_masked:'phone numbers masked',audit_entries:'audit entries'};
+function prvSummary(r){const parts=Object.entries(r||{}).filter(([k,v])=>v).map(([k,v])=>v+' '+(PRV_LBL[k]||k));return parts.length?parts.join(', '):'nothing old enough to remove'}
+async function loadPrivacy(){
+  const d=await api('/api/admin/privacy'),s=d.settings;
+  $('#prvEmail').value=s.legal_email||'';$('#prvUse').value=s.retain_usage_months||12;$('#prvCus').value=s.retain_customer_months||12;$('#prvPh').value=s.retain_phone_months||24;$('#prvAud').value=s.retain_audit_months||24;
+  $('#prvLast').textContent=d.last?'Last clean-up '+ago(d.last.at)+': '+prvSummary(d.last.removed)+'.':'No clean-up has run yet.';
+}
+$('#prvSave').onclick=async()=>{try{await api('/api/admin/settings','PUT',{legal_email:$('#prvEmail').value.trim(),retain_usage_months:Math.round(+$('#prvUse').value||12),retain_customer_months:Math.round(+$('#prvCus').value||12),retain_phone_months:Math.round(+$('#prvPh').value||24),retain_audit_months:Math.round(+$('#prvAud').value||24)});toast('Privacy settings saved');loadPrivacy()}catch(e){toast(e.message)}};
+$('#prvRun').onclick=async()=>{if(!confirm('Run the data clean-up now, using the periods above?'))return;try{const r=await api('/api/admin/privacy/cleanup','POST',{});toast('Removed: '+prvSummary(r.removed));loadPrivacy()}catch(e){toast(e.message)}};
+$('#prvForget').onclick=async()=>{const mac=$('#prvMac').value.trim();if(!mac)return toast('Enter the device ID first');
+  if(!confirm('Erase all personal data for '+mac+'? This deletes their profile, usage history, trials and reminders, and masks their phone on payments. It can\'t be undone.'))return;
+  try{const r=await api('/api/admin/device/'+encodeURIComponent(mac)+'/forget','POST',{});$('#prvMac').value='';toast('Customer data erased');}catch(e){toast(e.message)}};
+
+/* ---------- change M-Pesa account ---------- */
+async function loadMpCfg(){
+  const c=await api('/api/admin/mpesa/config');
+  $('#mpcNow').innerHTML='Now: <b>'+(c.env==='production'?'LIVE':'SANDBOX')+'</b> · '+(c.type==='paybill'?'Paybill '+esc(c.shortcode):'till <b>'+esc(c.till)+'</b> (store '+esc(c.shortcode)+')')+(c.changed_in_admin?' · last changed here in admin':'')+
+    (c.you_have_2fa?'':'<div class="notice warn" style="margin-top:8px">Turn on two-step sign-in (Security page) first. Changes need a code from your authenticator app.</div>');
+  $('#mpcEnv').value=c.env;$('#mpcType').value=c.type;$('#mpcSc').value=c.shortcode;$('#mpcTill').value=c.type==='till'?c.till:'';
+  $('#mpcKeyNow').textContent=c.key?'(set '+c.key+')':'(not set)';$('#mpcSecNow').textContent=c.secret?'(set '+c.secret+')':'(not set)';$('#mpcPassNow').textContent=c.passkey?'(set '+c.passkey+')':'(not set)';
+  $('#mpcUndo').disabled=!c.can_undo;$('#mpcTillWrap').style.display=c.type==='till'?'':'none';
+}
+$('#mpcType').onchange=()=>{$('#mpcTillWrap').style.display=$('#mpcType').value==='till'?'':'none'};
+$('#mpcSave').onclick=async()=>{
+  const body={code:$('#mpcCode').value.trim(),env:$('#mpcEnv').value,type:$('#mpcType').value,shortcode:$('#mpcSc').value.trim(),till:$('#mpcTill').value.trim(),
+    key:$('#mpcKey').value.trim(),secret:$('#mpcSec').value.trim(),passkey:$('#mpcPass').value.trim()};
+  if(body.code.length!==6)return toast('Enter the 6-digit code from your authenticator app');
+  const what=(body.env==='production'?'LIVE':'SANDBOX')+' '+(body.type==='paybill'?'Paybill '+body.shortcode:'till '+body.till);
+  if(!confirm('Switch customer payments to '+what+'?\n\nCustomers will pay this account from now on.'))return;
+  const b=$('#mpcSave');b.disabled=true;b.textContent='Checking with Safaricom…';
+  try{const r=await api('/api/admin/mpesa/config','POST',body);['#mpcKey','#mpcSec','#mpcPass','#mpcCode'].forEach(x=>$(x).value='');
+    toast('Saved: '+r.summary+'. Restarting…');setTimeout(()=>{loadMpesa().catch(()=>{})},7000)}
+  catch(e){toast(e.message)}
+  b.disabled=false;b.textContent='Check with Safaricom & save';
+};
+$('#mpcUndo').onclick=async()=>{
+  const code=$('#mpcCode').value.trim();if(code.length!==6)return toast('Enter the 6-digit code from your authenticator app first');
+  if(!confirm('Go back to the previous M-Pesa account?'))return;
+  try{const r=await api('/api/admin/mpesa/config/undo','POST',{code});$('#mpcCode').value='';toast('Restored: '+r.summary+'. Restarting…');setTimeout(()=>{loadMpesa().catch(()=>{})},7000)}catch(e){toast(e.message)}
+};
+
+$('#mpPayeeSave').onclick=async()=>{try{await api('/api/admin/settings','PUT',{mpesa_payee_name:$('#mpPayee').value.trim().toUpperCase()});toast('Saved');loadMpesa()}catch(e){toast(e.message)}};
+
+$('#fPdf').onclick=()=>{const m=$('#fMonth').value;toast('Preparing your statement…');window.location='/api/admin/statement?month='+encodeURIComponent(m)+'&receipts='+($('#fPdfRc').checked?1:0)};
+
+/* ---------- speed tests ---------- */
+let ST=null;
+const m1=v=>v==null?'—':(+v).toFixed(1);
+async function loadSpeedTests(){
+  const d=ST=await api('/api/admin/speedtests?days='+$('#stDays').value),sm=d.summary;
+  $('#st-d').textContent=sm.median_down!=null?m1(sm.median_down)+' Mbps':'—';
+  $('#st-d2').textContent=sm.reached_limit_pct!=null?sm.reached_limit_pct+'% of tests reached at least 80% of the speed limit':'';
+  $('#st-u').textContent=m1(sm.median_up);$('#st-p').textContent=sm.median_ping!=null?Math.round(sm.median_ping):'—';
+  $('#st-n').textContent=sm.tests;$('#st-n2').textContent=sm.devices+' device'+(sm.devices===1?'':'s')+' · '+bytes(sm.data_bytes)+' used';
+  $('#stAps').innerHTML=d.by_ap.map(a=>'<div class="row"><span><b>'+esc(a.ap)+'</b><br><span class="tiny muted">'+a.tests+' test'+(a.tests===1?'':'s')+'</span></span><b>'+m1(a.median_down)+' ↓ · '+m1(a.median_up)+' ↑ Mbps'+(a.median_ping!=null?' · '+Math.round(a.median_ping)+' ms':'')+'</b></div>').join('')||'<p class="muted">No tests yet.</p>';
+  const mx=Math.max(1,...d.by_hour.map(h=>h.median_down||0)),byH={};d.by_hour.forEach(h=>byH[h.h]=h);
+  $('#stHours').innerHTML=d.by_hour.length?[...Array(24).keys()].map(h=>{const x=byH[h];return '<div class="col" title="'+String(h).padStart(2,'0')+':00 · '+(x?m1(x.median_down)+' Mbps · '+x.tests+' tests':'no tests')+'"><div class="bar" style="height:'+(x?Math.max(3,x.median_down/mx*100):0)+'%"></div><small>'+(h%3===0?h:'&nbsp;')+'</small></div>'}).join(''):'<p class="muted">No tests yet.</p>';
+  $('#stRows').innerHTML=d.tests.map(t=>{const low=t.limit_down&&t.down_mbps<0.5*t.limit_down;return '<tr><td>'+fmt(t.at)+'</td><td><b>'+esc(t.name||t.mac)+'</b>'+(t.name?'<br><span class="tiny muted">'+esc(t.mac)+'</span>':'')+'</td><td>'+esc(t.ap||'—')+'</td><td class="tiny">'+esc(t.server||(+t.cloudflare?'Cloudflare':'Our server'))+'</td>'+
+    '<td class="r"><b style="color:'+(low?'#b42318':'inherit')+'">'+m1(t.down_mbps)+'</b></td><td class="r">'+m1(t.up_mbps)+'</td><td class="r">'+(t.ping_ms!=null?Math.round(t.ping_ms):'—')+'</td><td class="r">'+(t.jitter_ms!=null?Math.round(t.jitter_ms):'—')+'</td>'+
+    '<td class="r">'+bytes((+t.bytes_down||0)+(+t.bytes_up||0))+'</td><td class="r tiny">'+(t.limit_down?t.limit_down+'/'+t.limit_up:'—')+'</td><td><button class="btn sm" data-device="'+esc(t.mac)+'">Manage</button></td></tr>'}).join('')||empty(11,'No speed tests yet. They appear here when customers on a plan test their speed.');
+}
+$('#stDays').onchange=refresh;
+$('#stCsv').onclick=()=>{if(!ST)return;csv('kasinet-speedtests.csv',['time','device','name','access_point','server','down_mbps','up_mbps','ping_ms','jitter_ms','data_bytes','limit_down','limit_up'],
+  ST.tests.map(t=>[t.at,t.mac,t.name||'',t.ap,t.server,t.down_mbps,t.up_mbps,t.ping_ms,t.jitter_ms,(+t.bytes_down||0)+(+t.bytes_up||0),t.limit_down,t.limit_up]))};
+
+/* ---------- customer notifications ---------- */
+let NTD=null,NT_ONE=null;
+const NT_TPL={offer:['🎁 Special offer, {name}!','Get 24 hours of unlimited Wi-Fi at a special price today only. Tap to grab it.','/?go=plans'],
+  outage:['📶 We\'re fixing a Wi-Fi problem','Sorry {name}, {{BRAND}} Wi-Fi is having a problem right now. We\'re working on it and will update you soon.','/'],
+  back:['✅ We\'re back online','{{BRAND}} Wi-Fi is working again. Sorry for the trouble, {name}: we\'ve added free time to your plan.','/'],
+  miss:['We miss you, {name} 💚','It\'s been a while! Fast, unlimited Wi-Fi from KSh 5 is waiting for you at {{BRAND}}.','/?go=plans']};
+function ntAudOptions(){
+  const c=NTD.counts,o=[['all','Everyone with notifications on ('+c.all+')'],['active','Customers with an active plan ('+c.active+')'],['inactive','Customers without a plan right now ('+c.inactive+')'],['lapsed','Lapsed: nothing bought in 7+ days ('+c.lapsed+')']];
+  if(NT_ONE)o.unshift(['device','One customer: '+(NT_ONE.name||NT_ONE.mac)]);
+  $('#ntAud').innerHTML=o.map(x=>'<option value="'+x[0]+'">'+esc(x[1])+'</option>').join('');if(NT_ONE)$('#ntAud').value='device';
+}
+function ntPreview(){
+  const nm=(NT_ONE&&NT_ONE.name?NT_ONE.name.split(' ')[0]:'Alex'),t=$('#ntTitle').value.replace(/\{name\}/g,nm),b=$('#ntBody').value.replace(/\{name\}/g,nm);
+  $('#ntPrev').innerHTML=(t||b)?'<div style="display:flex;gap:10px;align-items:flex-start;background:var(--soft,#f1f5f9);border-radius:14px;padding:10px 12px;max-width:420px"><img src="/icon-192.png" style="width:34px;height:34px;border-radius:9px"><div><b style="font-size:13px">'+esc(t||'Title')+'</b><div class="tiny" style="margin-top:2px">'+esc(b||'Message')+'</div><div class="tiny muted" style="margin-top:3px">Preview</div></div></div>':'';
+}
+async function loadNotify(){loadOffersAdmin().catch(e=>toast(e.message));loadNotifyAuto().catch(()=>{});
+  const d=NTD=await api('/api/admin/notify');
+  $('#nt-s').textContent=d.counts.all;$('#nt-a').textContent=d.counts.active;$('#nt-a2').textContent=d.counts.inactive+' without a plan · '+d.counts.lapsed+' lapsed';
+  $('#nt-30').textContent=d.sent_30d;$('#nt-ctr').textContent=d.sent_30d?Math.round(d.clicks_30d*100/d.sent_30d)+'%':'—';
+  ntAudOptions();ntPreview();
+  const AUD={device:'One customer',all:'Everyone',active:'Active plans',inactive:'No plan',lapsed:'Lapsed'};
+  $('#ntMsgs').innerHTML=d.messages.map(m=>'<tr><td>'+fmt(m.created_at)+'<br><span class="tiny muted">by '+esc(m.created_by)+'</span></td><td><b>'+esc(m.title)+'</b><br><span class="tiny muted">'+esc(m.body)+'</span></td><td class="tiny">'+esc(AUD[m.audience]||m.audience)+'</td>'+
+    '<td class="r">'+m.recipients+'</td><td class="r">'+(+m.done?m.sent:'<span class="tag warn">sending</span>')+(+m.failed?'<br><span class="tiny muted">'+m.failed+' failed</span>':'')+'</td><td class="r">'+m.shown+'</td><td class="r"><b>'+m.clicked+'</b>'+(m.sent?'<br><span class="tiny muted">'+Math.round(m.clicked*100/m.sent)+'%</span>':'')+'</td>'+
+    '<td><button class="btn sm" data-ntmsg="'+m.id+'">Details</button></td></tr>').join('')||empty(8,'No messages sent yet.');
+  $('#ntSubs').innerHTML=d.subscribers.map(x=>'<tr><td><b>'+esc(x.name||x.mac)+'</b><br><span class="tiny muted">'+esc(x.phone||x.mac)+' · '+esc((x.ua||'').indexOf('iPhone')>=0?'iPhone':(x.ua||'').indexOf('Android')>=0?'Android':'Other')+'</span></td>'+
+    '<td>'+esc(ago(x.created_at))+'</td><td>'+(x.active?'<span class="tag">Active</span>':'<span class="tag gray">No plan</span>')+'</td><td class="r">'+x.got+'</td><td class="r">'+x.clicks+'</td>'+
+    '<td><button class="btn sm" data-ntone="'+esc(x.mac)+'">Send</button></td></tr>').join('')||empty(6,'Nobody has turned on notifications yet. Returning customers are asked automatically on the portal.');
+}
+function ntPickOne(mac){const x=NTD.subscribers.find(s=>s.mac===mac);NT_ONE=x?{mac:x.mac,name:x.name}:{mac};ntAudOptions();ntPreview();$('#ntCompose').scrollIntoView({behavior:'smooth'});$('#ntTitle').focus()}
+async function ntMsgDetails(id){
+  const r=await api('/api/admin/notify/msg/'+id);
+  modal('Message details','<div class="tablewrap"><table><thead><tr><th>Customer</th><th>Status</th><th>Shown</th><th>Clicked</th></tr></thead><tbody>'+
+    (r.log.map(l=>'<tr><td>'+esc(l.name||l.mac)+'</td><td>'+(l.status==='sent'?'<span class="tag">Delivered</span>':l.status==='queued'?'<span class="tag warn">Sending</span>':'<span class="tag red">'+esc(l.status==='expired'?'Turned off':'Failed')+'</span>')+(l.detail?'<br><span class="tiny muted">'+esc(l.detail)+'</span>':'')+'</td><td class="tiny">'+(l.shown_at?esc(ago(l.shown_at)):'—')+'</td><td class="tiny">'+(l.clicked_at?'<b>'+esc(ago(l.clicked_at))+'</b>':'—')+'</td></tr>').join('')||'<tr><td colspan="4">No recipients.</td></tr>')+
+    '</tbody></table></div>','<button class="btn" data-close>Close</button>');
+}
+['#ntTitle','#ntBody'].forEach(x=>$(x).addEventListener('input',ntPreview));
+$('#ntAud').onchange=()=>{if($('#ntAud').value!=='device'){NT_ONE=null;ntAudOptions()}ntPreview()};
+$('#ntSend').onclick=async()=>{
+  const aud=$('#ntAud').value,body={audience:aud,mac:aud==='device'&&NT_ONE?NT_ONE.mac:'',title:$('#ntTitle').value.trim(),body:$('#ntBody').value.trim(),url:$('#ntUrl').value};
+  if(!body.title||!body.body)return toast('Write a title and a message');
+  const label=$('#ntAud').selectedOptions[0].textContent;
+  if(!confirm('Send this notification to: '+label+'?'))return;
+  const b=$('#ntSend');b.disabled=true;
+  try{const r=await api('/api/admin/notify/send','POST',body);toast('Sending to '+r.recipients+' device(s)…');$('#ntTitle').value='';$('#ntBody').value='';NT_ONE=null;setTimeout(loadNotify,2500);setTimeout(loadNotify,9000)}
+  catch(e){toast(e.message)}
+  b.disabled=false;
+};
+
+/* ---------- automatic notifications ---------- */
+async function loadNotifyAuto(){
+  const d=await api('/api/admin/notify/auto');
+  $('#ntAuto').innerHTML=d.automations.map(a=>'<div class="row" style="align-items:flex-start"><span style="flex:1"><b>'+esc(a.label)+'</b><br><span class="tiny muted">'+esc(a.desc)+'</span><br>'+
+    '<span class="tiny">Sent <b>'+a.sent+'</b> · Shown <b>'+a.shown+'</b> · Clicked <b>'+a.clicked+'</b>'+(a.sent?' ('+Math.round(a.clicked*100/a.sent)+'%)':'')+'</span></span>'+
+    '<select class="btn" data-ntauto="'+a.kind+'"><option value="1"'+(a.on?' selected':'')+'>On</option><option value="0"'+(a.on?'':' selected')+'>Off</option></select></div>').join('');
+}
+document.addEventListener('change',async e=>{const el=e.target.closest('[data-ntauto]');if(!el)return;
+  try{await api('/api/admin/settings','PUT',{[el.dataset.ntauto]:el.value});toast(el.value==='1'?'Turned on':'Turned off');loadNotifyAuto()}catch(err){toast(err.message)}});
+
+/* ---------- personal offers ---------- */
+let OFD=null;
+function ofFields(){const t=$('#ofType').value;$('#ofPlanW').style.display=t==='plan'?'':'none';$('#ofDurW').style.display=(t==='free'||t==='custom')?'':'none';
+  $('#ofPriceW').style.display=(t==='plan'||t==='custom')?'':'none';$('#ofPctW').style.display=t==='percent'?'':'none'}
+async function loadOffersAdmin(){
+  const d=OFD=await api('/api/admin/offers'),keep=$('#ofCust').value;
+  $('#ofCust').innerHTML='<option value="">Choose a customer…</option>'+d.customers.map(c=>'<option value="'+esc(c.mac)+'">'+esc((c.name||'No name')+' · '+(c.phone||c.mac))+(+c.notify?' · 🔔':'')+'</option>').join('');
+  if(keep)$('#ofCust').value=keep;
+  $('#ofPlan').innerHTML=d.plans.map(x=>'<option value="'+x.id+'">'+esc(x.name)+' (normally KSh '+x.price+')</option>').join('');
+  ofFields();
+  const L={active:['','Active'],used:['gray','Used'],expired:['warn','Expired'],cancelled:['red','Cancelled']};
+  $('#ofRows').innerHTML=d.offers.map(o=>{const st=L[o.state]||['gray',o.state];return '<tr><td><b>'+esc(o.name||o.mac)+'</b></td><td>'+esc(o.desc)+'<br><span class="tiny muted">by '+esc(o.created_by)+' · '+esc(ago(o.created_at))+'</span></td>'+
+    '<td><span class="tag '+st[0]+'">'+st[1]+'</span></td><td class="tiny">'+(o.opened_at?esc(ago(o.opened_at)):'—')+'</td><td class="tiny">'+(o.used_at?'<b>'+esc(ago(o.used_at))+'</b>':'—')+'</td><td class="tiny">'+fmt(o.expires_at)+'</td>'+
+    '<td style="white-space:nowrap"><button class="btn sm" data-copy="'+esc(o.link)+'">Link</button>'+(o.state==='active'?' <button class="btn sm danger" data-ofcancel="'+o.id+'">Cancel</button>':'')+'</td></tr>'}).join('')||empty(7,'No offers yet.');
+}
+$('#ofType').onchange=ofFields;
+$('#ofCreate').onclick=async()=>{
+  const t=$('#ofType').value,body={mac:$('#ofCust').value,type:t,plan_id:+$('#ofPlan').value||0,duration_min:Math.round((+$('#ofDur').value||0)*60),price:Math.round(+$('#ofPrice').value||0),
+    percent:Math.round(+$('#ofPct').value||0),valid_hours:Math.round(+$('#ofValid').value||48),max_uses:Math.round(+$('#ofUses').value||1),notify:$('#ofNotify').checked};
+  if(!body.mac)return toast('Choose a customer');
+  const b=$('#ofCreate');b.disabled=true;
+  try{const r=await api('/api/admin/offers','POST',body);
+    $('#ofOut').innerHTML='<div class="notice ok" style="margin-top:10px"><b>Offer created:</b> '+esc(r.desc)+'. '+(r.notified?'Notification sent ✓':'No notification sent (they don\'t have notifications on, or you unticked it).')+'</div>'+
+      '<div class="tr" style="margin-top:6px"><button class="btn sm" data-copy="'+esc(r.link)+'">Copy link</button>'+(r.wa?'<a class="btn sm primary" href="'+esc(r.wa)+'" target="_blank" rel="noopener">Send on WhatsApp</a>':'')+'</div>';
+    loadOffersAdmin();
+  }catch(e){toast(e.message)}
+  b.disabled=false;
+};
+async function cancelOffer(id){if(!confirm('Cancel this offer? It stops working immediately.'))return;try{await api('/api/admin/offers/'+id+'/cancel','POST',{});toast('Offer cancelled');loadOffersAdmin()}catch(e){toast(e.message)}}
+
+/* ---------- trusted devices & passkeys ---------- */
+async function loadDevices(){
+  const d=await api('/api/admin/devices'),pkOK=!!window.PublicKeyCredential;
+  const cur=d.devices.find(x=>x.id===d.current);
+  let h='<div class="row"><span><b>This device</b><br><span class="tiny muted">'+esc(d.current_name||'Not recognised yet')+'</span></span><b>'+(d.current_trusted?'<span class="tag">Trusted ✓</span>':'<span class="tag warn">Not trusted</span>')+'</b></div>';
+  if(!d.current_trusted){
+    h+=d.trusted_count<d.max?'<div class="toolbar" style="margin:6px 0 10px"><input id="devCode" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="max-width:140px"><button class="btn primary" data-devtrust>Trust this device</button></div><p class="tiny muted" style="margin:0 0 8px">Trusted devices stay signed in for 30 days at a time and can use a passkey.</p>'
+      :'<p class="tiny muted">You already have '+d.max+' trusted devices. Remove one below to trust this one.</p>';
+  }else if(cur&&!+cur.passkeys){
+    h+=pkOK?'<div style="margin:6px 0 10px"><button class="btn primary" data-pkadd>Add a passkey on this device</button></div><p class="tiny muted" style="margin:0 0 8px">Then sign in with your fingerprint, face or screen lock instead of a code.</p>':'<p class="tiny muted">This browser doesn\'t support passkeys.</p>';
+  }else h+='<p class="tiny muted" style="margin:4px 0 8px">Passkey ✓: sign in here with your fingerprint, face or screen lock.</p>';
+  h+='<h4 style="margin:12px 0 4px">Trusted devices ('+d.trusted_count+' of '+d.max+')</h4>'+(d.devices.filter(x=>+x.trusted).map(x=>'<div class="row"><span><b>'+esc(x.name)+'</b>'+(x.id===d.current?' <span class="tag gray">this device</span>':'')+'<br><span class="tiny muted">'+(+x.passkeys?'Passkey ✓ · ':'No passkey · ')+'last used '+esc(ago(x.last_seen_at||x.created_at))+'</span></span>'+
+    '<span style="white-space:nowrap"><button class="btn sm" data-devren="'+x.id+'" data-devname="'+esc(x.name)+'">Rename</button> <button class="btn sm danger" data-devrm="'+x.id+'">Remove</button></span></div>').join('')||'<p class="muted tiny">None yet.</p>');
+  h+='<h4 style="margin:12px 0 4px">Signed in now ('+d.sessions.length+' of '+d.max+')</h4>'+d.sessions.map(x=>'<div class="row"><span><b>'+esc(x.name)+'</b>'+(x.this?' <span class="tag gray">this session</span>':'')+(x.trusted?' <span class="tag">Trusted</span>':'')+'<br><span class="tiny muted">last used '+esc(ago(x.last_seen))+(x.ip?' · '+esc(x.ip):'')+'</span></span>'+
+    (x.this?'':'<button class="btn sm danger" data-sessout="'+esc(x.sid)+'">Sign out</button>')+'</div>').join('');
+  h+='<p class="tiny muted" style="margin:10px 0 0">Max '+d.max+' devices signed in at once. Unknown devices need your authenticator code and stay signed in for 12 hours. Every sign-in sends you an alert.</p>';
+  $('#devBox').innerHTML=h;
+}
+async function addPasskey(){
+  try{const o=await api('/api/admin/passkey/options','POST',{});const c=await navigator.credentials.create({publicKey:pkCreateOpts(o.options)});
+    await api('/api/admin/passkey/register','POST',{credential:pkCredJSON(c)});toast('Passkey added ✓');loadDevices()}
+  catch(e){toast(e&&e.name==='NotAllowedError'?'Passkey cancelled':(e&&e.name==='InvalidStateError'?'This device already has a passkey for {{BRAND}}':(e.message||'Could not add the passkey')))}
+}
+
+/* ---------- device details: connection & phone ---------- */
+function leftTxt(m){if(m==null)return '';if(m<60)return m+' min left';if(m<1440)return Math.floor(m/60)+'h '+(m%60)+'m left';const d=Math.floor(m/1440);return d+' day'+(d===1?'':'s')+' left'}
+async function fillDevInfo(mac){
+  let d;try{d=await api('/api/admin/devinfo/'+encodeURIComponent(mac))}catch(e){const c=$('#dvConn');if(c)c.innerHTML='<p class="muted tiny">'+esc(e.message)+'</p>';return}
+  const c=d.connection,p=d.phone||{},row=(l,v)=>v?'<div class="row"><span>'+l+'</span><b>'+v+'</b></div>':'';
+  const q=p.net&&p.net.quality?({good:'<span class="tag">Good</span>',fair:'<span class="tag warn">Fair</span>',poor:'<span class="tag red">Poor</span>'}[p.net.quality]||''):'';
+  if($('#dvHead'))$('#dvHead').innerHTML='<div class="dvchips">'+(c.online?'<span class="tag">● Online</span>':'<span class="tag gray">Offline</span>')+(p.model?'<span class="tag gray">'+esc(p.model)+'</span>':'')+(c.ap?'<span class="tag gray">'+esc(c.ap)+'</span>':'')+'</div>';
+  if($('#dvConn'))$('#dvConn').innerHTML=
+    row('Status',c.online?'Online since '+esc(fmt(c.since)):(c.last_seen?'Last seen '+esc(ago(c.last_seen)):'Not seen yet'))+
+    row('IP address',esc(c.ip))+row('Wi-Fi name',esc(c.ssid))+row('Access point',esc(c.ap))+row('Band',esc(c.band))+row('Device ID',esc(d.mac))+
+    ((c.session_down||c.session_up)?row('This session',bytes(c.session_down)+' down · '+bytes(c.session_up)+' up'):'')+
+    (p.net&&(p.net.downlink||p.net.rtt)?row('Browser speed estimate',(p.net.downlink?(p.net.downlink>=9.5?'10+ Mbps':'~'+p.net.downlink+' Mbps'):'')+(p.net.rtt?' · '+p.net.rtt+' ms':'')+' '+q)+'<p class="tiny muted" style="margin:2px 0 0">The phone\'s own rough guess when it last opened the portal. Chrome never reports more than 10 Mbps, so 10+ simply means fast. For real speeds, see Speed tests.</p>':'')
+    ||'<p class="muted tiny">No connection details yet.</p>';
+  if($('#dvPhone'))$('#dvPhone').innerHTML=p.model||p.os?
+    row('Model',esc(p.model||'Unknown'))+row('System',esc(p.os))+row('Browser',esc(p.browser))+row('Type',esc(p.type?p.type[0].toUpperCase()+p.type.slice(1):''))+row('Screen',esc(p.screen))+
+    row('Memory',esc(p.memory))+row('Language',esc(p.language))+row('Data Saver',p.save_data?'<span class="tag warn">On</span> <span class="tiny muted">(lowers video quality)</span>':'Off')+
+    row('Opened {{BRAND}} from',esc(p.opened?p.opened[0].toUpperCase()+p.opened.slice(1):''))+(p.updated?'<p class="tiny muted" style="margin:6px 0 0">Updated '+esc(ago(p.updated))+'. iPhones don\'t share their exact model.</p>':'')
+    :'<p class="muted tiny">No phone details yet. They appear the next time this device opens the portal.</p>';
+}
+
+const LOAD={overview:loadOverview,sessions:loadSessions,subs:loadSubs,customers:loadCustomers,payments:loadPayments,plans:loadPlans,vouchers:loadVouchers,status:loadStatus,settings:loadSettings,audit:loadAudit,usage:loadUsage,notify:loadNotify,speed:loadSpeedTests,mcp:loadMcp,insights:loadInsights,alerts:loadAlerts,finance:loadFinance,security:loadSecurity,mpesa:loadMpesa,health:loadHealth,network:loadNetwork};
+
+/* ---------- clicks ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target;let b;
+  if(t.closest('[data-close]')||t===$('#modalBg'))return closeModal();
+  if((b=t.closest('[data-adj]')))return adjustModal(+b.dataset.adj,false);
+  if((b=t.closest('[data-end]')))return adjustModal(+b.dataset.end,true);
+  if((b=t.closest('[data-editplan]')))return planModal(+b.dataset.editplan);
+  if((b=t.closest('[data-void]')))return voidVoucher(b.dataset.void);
+  if((b=t.closest('[data-ann]')))return setAnn(+b.dataset.ann,b.dataset.state);
+  if((b=t.closest('[data-editap]')))return apModal(+b.dataset.editap);
+  if((b=t.closest('[data-addap]')))return apModal(0,b.dataset.addap);
+  if((b=t.closest('[data-copy]'))){navigator.clipboard.writeText(b.dataset.copy).then(()=>toast('Copied'),()=>toast('Copy failed'));return}
+  if((b=t.closest('[data-admdel]')))return delAdmin(+b.dataset.admdel);
+  if((b=t.closest('[data-ldel]')))return delLedger(+b.dataset.ldel);
+  if((b=t.closest('[data-winback]')))return winbackModal(b.dataset.winback);
+  if((b=t.closest('[data-pdel]')))return delPushDevice(+b.dataset.pdel);
+  if((b=t.closest('[data-mcprev]')))return revokeMcp(+b.dataset.mcprev);
+  if((b=t.closest('[data-copy]'))){navigator.clipboard.writeText(b.dataset.copy).then(()=>toast('Copied'),()=>toast('Copy failed, select and copy it manually'));return}
+  if((b=t.closest('[data-ntone]')))return ntPickOne(b.dataset.ntone);
+  if((b=t.closest('[data-ntmsg]')))return ntMsgDetails(+b.dataset.ntmsg);
+  if((b=t.closest('[data-nttpl]'))){const x=NT_TPL[b.dataset.nttpl];$('#ntTitle').value=x[0];$('#ntBody').value=x[1];$('#ntUrl').value=x[2];ntPreview();return}
+  if((b=t.closest('[data-ofcancel]')))return cancelOffer(+b.dataset.ofcancel);
+  if(t.closest('[data-devtrust]')){(async()=>{try{await api('/api/admin/devices/trust','POST',{code:($('#devCode')||{}).value||''});toast('This device is now trusted ✓');loadDevices()}catch(e){toast(e.message)}})();return}
+  if(t.closest('[data-pkadd]'))return addPasskey();
+  if((b=t.closest('[data-devren]'))){const n=prompt('Name this device (e.g. My phone)',b.dataset.devname||'');if(n){api('/api/admin/devices/'+b.dataset.devren,'PUT',{name:n}).then(()=>{toast('Renamed');loadDevices()},e=>toast(e.message))}return}
+  if((b=t.closest('[data-devrm]'))){if(confirm('Remove this trusted device? It is signed out now and its passkey is deleted.')){api('/api/admin/devices/'+b.dataset.devrm,'DELETE').then(()=>{toast('Device removed');loadDevices()},e=>toast(e.message))}return}
+  if((b=t.closest('[data-sessout]'))){if(confirm('Sign out that device?')){api('/api/admin/sessions/'+b.dataset.sessout,'DELETE').then(()=>{toast('Signed out');loadDevices()},e=>toast(e.message))}return}
+  if((b=t.closest('[data-device]')))return deviceModal(b.dataset.device);
+  if((b=t.closest('[data-go]')))return go(b.dataset.go);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* ---------- start ---------- */
+api('/api/admin/me').then(showApp).catch(showLogin);
+})();
+</script>
+</body>
+</html>

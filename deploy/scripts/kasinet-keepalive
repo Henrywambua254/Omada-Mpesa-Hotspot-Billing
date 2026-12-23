@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""{{BRAND}} keep-alive: short, lowest-priority CPU bursts so Oracle doesn't treat
+the server as idle. Real work always wins; bursts are skipped or cut short when
+the server is busy, memory is low, or Oracle throttles the CPU."""
+import os, random, sys, time
+
+BURST_MIN = 6        # minutes of activity per burst
+CYCLE_MIN = 30       # one burst every ~30 minutes (~20% of the time)
+DUTY = 0.45          # CPU share used during a burst
+MAX_LOAD = 0.8       # skip a burst if the 1-minute load average is above this
+MIN_FREE_MB = 150    # skip/stop if available memory drops below this
+MAX_OTHERS = 0.5     # stop if other programs use more than 50% CPU
+MAX_STEAL = 0.3      # stop if Oracle throttles us (CPU steal above 30%)
+
+def log(msg):
+    print(time.strftime("%H:%M:%S"), msg, flush=True)
+
+def lowest_priority():
+    try:
+        os.sched_setscheduler(0, os.SCHED_IDLE, os.sched_param(0))
+    except Exception:
+        pass
+    try:
+        os.nice(19)
+    except Exception:
+        pass
+
+def mem_free_mb():
+    for line in open("/proc/meminfo"):
+        if line.startswith("MemAvailable:"):
+            return int(line.split()[1]) // 1024
+    return 9999
+
+def cpu_times():
+    v = list(map(int, open("/proc/stat").readline().split()[1:]))
+    return sum(v[:8]), v[3] + v[4], (v[7] if len(v) > 7 else 0)
+
+def my_ticks():
+    f = open("/proc/self/stat").read().rsplit(")", 1)[1].split()
+    return int(f[11]) + int(f[12])
+
+def burst(seconds):
+    end = time.time() + seconds
+    pt, pi, ps = cpu_times(); pm = my_ticks(); check = time.time() + 5
+    while time.time() < end:
+        start = time.perf_counter()
+        while time.perf_counter() - start < DUTY * 0.1:
+            pass
+        time.sleep((1 - DUTY) * 0.1)
+        if time.time() >= check:
+            t, i, st = cpu_times(); m = my_ticks()
+            dt = max(1, t - pt)
+            others = ((dt - (i - pi)) - (m - pm) - (st - ps)) / dt
+            steal = (st - ps) / dt
+            if others > MAX_OTHERS:
+                return "stopped early: customers/programs need the CPU (%.0f%%)" % (others * 100)
+            if steal > MAX_STEAL:
+                return "stopped early: Oracle is throttling (steal %.0f%%)" % (steal * 100)
+            if mem_free_mb() < MIN_FREE_MB:
+                return "stopped early: memory low"
+            pt, pi, ps, pm = t, i, st, m
+            check = time.time() + 5
+    return "completed"
+
+def main():
+    lowest_priority()
+    log("keep-alive started: %d-minute bursts every ~%d minutes at %.0f%% CPU, lowest priority"
+        % (BURST_MIN, CYCLE_MIN, DUTY * 100))
+    while True:
+        load1, free = os.getloadavg()[0], mem_free_mb()
+        if load1 > MAX_LOAD or free < MIN_FREE_MB:
+            log("burst skipped: server busy (load %.2f, %d MB free); retry in 5 min" % (load1, free))
+            time.sleep(300)
+            continue
+        log("burst " + burst(BURST_MIN * 60))
+        time.sleep(max(60, (CYCLE_MIN - BURST_MIN) * 60 + random.randint(-90, 90)))
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit(0)

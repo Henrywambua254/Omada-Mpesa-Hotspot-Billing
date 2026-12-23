@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>{{BRAND}} Wi-Fi</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="{{BRAND}}">
+<style>
+:root{--ink:#142235;--muted:#6b7a8c;--line:#e4eaf0;--bg:#f3f6f8;--navy:#0f172a;--teal:#0f766e;--teal2:#14b8a6}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#e9eff2;color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);display:flex;flex-direction:column;position:relative}
+@media(min-width:520px){.app{margin:20px auto;min-height:calc(100dvh - 40px);border-radius:28px;overflow:hidden;box-shadow:0 20px 60px #0f172a22;border:1px solid #d9e2e9}}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#fffffff2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:900;font-size:18px;letter-spacing:-.4px}.brand svg{width:34px;height:34px}
+.brand small{display:block;font-size:9px;letter-spacing:.12em;color:var(--muted);font-weight:800}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800;background:#eef2f6;color:#526174}
+.pill.on{background:#e3f8ef;color:#087f5b}.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+main{flex:1;padding:16px 16px 24px}
+.view{display:none}.view.active{display:block;animation:fade .2s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(140deg,#0f172a,#123f43 70%,#0f766e);color:#fff;border-radius:22px;padding:22px 20px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;border:1px solid #ffffff1f;box-shadow:0 0 0 26px #ffffff08}
+.hero h1{font-size:27px;line-height:1.12;letter-spacing:-.8px;margin:12px 0 8px;max-width:310px}
+.hero p{margin:0;color:#cfe7e5;font-size:13px;max-width:320px}
+.promo{display:inline-flex;gap:6px;align-items:center;background:#fbbf2426;color:#fde68a;border:1px solid #fbbf2455;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800}
+.cta{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.btn{border:0;border-radius:13px;padding:13px 16px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .1s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.primary{background:var(--teal);color:#fff}.btn.amber{background:#fbbf24;color:#1f2937}.btn.ghost{background:#ffffff1a;color:#fff;border:1px solid #ffffff33}
+.btn.soft{background:#e6f5f1;color:var(--teal)}.btn.outline{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.full{width:100%}.btn.wa{background:#25d366;color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.card h2,.card h3{margin:0 0 6px;letter-spacing:-.3px}.card h2{font-size:17px}.card h3{font-size:15px}
+.muted{color:var(--muted)}.small{font-size:12px}.tiny{font-size:11px}.center{text-align:center}
+.trial{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#fff7e0,#fff);border:1px solid #f4dea6}
+.trial .ico{width:46px;height:46px;border-radius:14px;background:#fbbf24;display:grid;place-items:center;font-size:21px;flex-shrink:0}
+.trial .txt{flex:1;min-width:0}.trial b{display:block;font-size:14px}.trial span{font-size:12px;color:#7a5b14}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 2px 10px}.sec h2{font-size:16px;margin:0;letter-spacing:-.3px}
+.link{border:0;background:none;color:var(--teal);font-weight:800;font-size:12px;cursor:pointer;padding:0;font-family:inherit}
+.plan{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit;position:relative}
+.plan:active{transform:scale(.99)}.plan.pop{border:1.5px solid var(--teal);box-shadow:0 6px 18px #0f766e1a}
+.plan .dur{width:54px;height:54px;border-radius:14px;background:#e9f7f3;color:var(--teal);display:grid;place-content:center;text-align:center;font-weight:900;font-size:18px;line-height:1;flex-shrink:0}
+.plan .dur small{display:block;font-size:9px;font-weight:800;letter-spacing:.05em;margin-top:3px}
+.plan .info{flex:1;min-width:0}.plan .info b{display:block;font-size:14px}.plan .info span{font-size:11px;color:var(--muted)}
+.plan .price{font-size:18px;font-weight:900;letter-spacing:-.4px;white-space:nowrap;text-align:right}.plan .price small{display:block;font-size:9px;color:var(--muted);font-weight:700;letter-spacing:0}
+.badge{position:absolute;top:-9px;left:14px;background:var(--teal);color:#fff;font-size:9px;font-weight:900;letter-spacing:.08em;padding:3px 8px;border-radius:999px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px}.feat .fi{font-size:20px}.feat b{display:block;font-size:13px;margin-top:6px}.feat span{font-size:11px;color:var(--muted)}
+.steps{counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:11px;align-items:flex-start;padding:8px 0;font-size:13px}
+.steps li:before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;font-size:12px;display:grid;place-items:center;flex-shrink:0}
+.notice{padding:11px 13px;border-radius:13px;font-size:12px;margin-top:12px;background:#effaf7;border:1px solid #cdeee4;color:#0f5e55}
+.notice.warn{background:#fff6df;border-color:#f3dfa9;color:#8a5400}
+.active-card{background:linear-gradient(135deg,#065f46,#0f766e);color:#fff;border-radius:20px;padding:18px;margin-bottom:12px;box-shadow:0 10px 24px #0f766e33}
+.active-card .lbl{font-size:10px;letter-spacing:.1em;font-weight:800;color:#a7f3d0}
+.active-card .big{font-size:34px;font-weight:900;letter-spacing:-1px;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.active-card .row{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px;font-size:12px;color:#d1fae5}
+.field{display:grid;gap:6px;margin-top:12px}.field label{font-size:12px;font-weight:800;color:#4a5a6c}
+.field input{width:100%;border:1px solid #d3dde6;border-radius:12px;padding:13px;font:inherit;font-size:16px;background:#fff;outline:none;color:var(--ink)}
+.field input:focus{border-color:var(--teal2);box-shadow:0 0 0 3px #14b8a622}
+.field input.code{text-transform:uppercase;letter-spacing:.12em;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800}
+.list .item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #edf1f4;font-size:13px}.list .item:last-child{border:0}
+.st{font-size:10px;font-weight:900;padding:3px 7px;border-radius:7px;background:#e6f7ee;color:#087f5b;white-space:nowrap}
+.st.failed,.st.timeout{background:#ffecec;color:#b42318}.st.pending{background:#fff3d6;color:#976100}
+.nav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:#fffffff2;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:6}
+.nav button{border:0;background:none;font:inherit;font-size:10px;font-weight:800;color:#7b8795;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;cursor:pointer}
+.nav .ni{font-size:19px;line-height:1}.nav button.on{color:var(--teal)}
+.sheet-wrap{position:fixed;inset:0;background:#0f172a8c;z-index:20;display:none;align-items:flex-end;justify-content:center}.sheet-wrap.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:90dvh;overflow:auto;animation:up .22s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sheet-head h2{margin:0;font-size:19px;letter-spacing:-.4px}
+.x{border:0;background:#eef2f6;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f4faf8;border:1px solid #d5eee7;border-radius:14px;padding:13px}
+.spin{width:46px;height:46px;border-radius:50%;border:4px solid #d1fae5;border-top-color:var(--teal);animation:rot 1s linear infinite;margin:10px auto}
+@keyframes rot{to{transform:rotate(360deg)}}
+.ok-ico{width:62px;height:62px;border-radius:50%;background:#10b981;color:#fff;display:grid;place-items:center;font-size:30px;margin:6px auto 10px}
+.overlay{position:fixed;inset:0;background:#0f172ae8;color:#fff;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:24px}.overlay.open{display:flex}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#10232d;color:#fff;padding:11px 15px;border-radius:12px;font-size:13px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}.toast.show{opacity:1}
+.gauge{display:block;margin:0 auto;width:270px;max-width:100%}
+.gnum{font-size:46px;font-weight:900;letter-spacing:-1.5px;fill:#142235}.gunit{font-size:13px;font-weight:800;fill:#6b7a8c}.glbl{font-size:11px;font-weight:800;fill:#9aa7b4}
+.phase{text-align:center;font-size:13px;font-weight:800;color:var(--teal);min-height:20px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.res{background:#f6f9fb;border:1px solid var(--line);border-radius:13px;padding:10px 6px;text-align:center}
+.res b{display:block;font-size:21px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.res span{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.05em}
+details{border-bottom:1px solid #edf1f4;padding:12px 0}details:last-child{border:0}summary{font-weight:800;font-size:13px;cursor:pointer}details p{font-size:13px;color:#4a5a6c;margin:8px 0 0}
+.foot{text-align:center;font-size:11px;color:var(--muted);margin:22px 0 4px}
+.secure{display:flex;justify-content:center;gap:6px;align-items:center;font-size:11px;color:var(--muted);margin-top:10px}
+.hello{margin:0 0 10px;font-size:14px;font-weight:800;color:#a7f3d0;position:relative;z-index:1}
+.results.four{grid-template-columns:repeat(4,1fr)}.results.four .res b{font-size:18px}
+.server{text-align:center;font-size:11px;font-weight:800;color:var(--muted);margin-top:4px}
+.timebar{position:sticky;top:59px;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 16px;background:linear-gradient(135deg,#065f46,#0f766e);color:#fff;font-size:13px;font-weight:800;box-shadow:0 4px 12px #0f766e33}
+.timebar .t{font-variant-numeric:tabular-nums;font-size:15px;letter-spacing:-.3px}
+.timebar.low{background:linear-gradient(135deg,#92400e,#b45309);box-shadow:0 4px 12px #b4530933}
+.timebar button{border:0;background:#fbbf24;color:#1f2937;border-radius:10px;padding:7px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+html,body,*{overflow-anchor:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#0F766E"/><path d="M7 26h8l4-10 7 18 5-12h10" fill="none" stroke="#D1FAE5" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="39.5" cy="22" r="2.2" fill="#FBBF24"/></svg><span><span id="brandName">{{BRAND}}</span><small>FAST WI-FI</small></span></div>
+    <span class="pill" id="statusPill"><span class="dot"></span>Welcome</span>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="view active" id="v-home">
+      <div id="homeNotice"></div>
+      <div id="homeActive"></div>
+      <div id="promoLinks"></div>
+      <div id="offerCard"></div>
+      <div id="linkHome"></div>
+      <div id="homeExtras"></div>
+      <div class="hero">
+        <p class="hello" id="hello" hidden></p>
+        <span class="promo" id="promo">★ Most popular: 24 hours unlimited</span>
+        <h1 id="headline">Fast, unlimited Wi-Fi</h1>
+        <p id="subheadline">Pay with M-Pesa and get online in seconds.</p>
+        <div class="cta"><button class="btn amber" data-go="plans">Get online now</button><button class="btn ghost" data-go="speed">Test speed</button></div>
+      </div>
+      <div id="trialCard" hidden></div>
+      <div class="sec"><h2>Choose your plan</h2><button class="link" data-go="plans">All plans</button></div>
+      <div id="homePlans"></div>
+      <div class="secure">🔒 Secure M-Pesa checkout · We never ask for your PIN</div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h3>Already paid?</h3><span class="muted small">Enter your M-Pesa code to get connected</span></div><button class="btn soft" data-receipt>Enter code</button></div>
+      <div class="sec"><h2>Why {{BRAND}}</h2></div>
+      <div class="feats">
+        <div class="feat"><div class="fi">∞</div><b>Unlimited data</b><span>No bundles, no data caps</span></div>
+        <div class="feat"><div class="fi">⚡</div><b>Up to 25 Mbps</b><span>Stream, browse and video call</span></div>
+        <div class="feat"><div class="fi">📲</div><b>Pay with M-Pesa</b><span>Instant prompt on your phone</span></div>
+        <div class="feat"><div class="fi">⏱</div><b>Online in seconds</b><span>Connected right after payment</span></div>
+      </div>
+      <div class="card"><h3>How it works</h3><ol class="steps"><li><span>Pick a plan that suits you</span></li><li><span>Enter your M-Pesa PIN on the prompt that appears on your phone</span></li><li><span>You're online automatically — no codes to type</span></li></ol></div>
+      <div class="foot">Need help? <button class="link" data-go="help">Contact us</button></div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="view" id="v-plans">
+      <h2 style="margin:4px 2px 4px;font-size:22px;letter-spacing:-.6px">Plans</h2>
+      <p class="muted small" style="margin:0 2px 14px">Unlimited data on every plan. Buying while you have time left adds to it.</p>
+      <div id="plansActive"></div>
+      <div id="offerCardPlans"></div>
+      <div id="planList"></div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h3>Already paid?</h3><span class="muted small">Enter your M-Pesa code</span></div><button class="btn soft" data-receipt>Enter code</button></div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h3>Have a voucher?</h3><span class="muted small">Redeem it under My Wi-Fi</span></div><button class="btn soft" data-go="account">Redeem</button></div>
+    </section>
+
+    <!-- SPEED -->
+    <section class="view" id="v-speed">
+      <h2 style="margin:4px 2px 4px;font-size:22px;letter-spacing:-.6px">Speed test</h2>
+      <p class="muted small" style="margin:0 2px 6px">Check how your connection is performing right now.</p>
+      <div class="card">
+        <svg class="gauge" viewBox="0 0 260 210" role="img" aria-label="Speed gauge">
+          <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs>
+          <path d="M43.4 180 A100 100 0 1 1 216.6 180" fill="none" stroke="#e7eef2" stroke-width="18" stroke-linecap="round"/>
+          <path id="gArc" d="M43.4 180 A100 100 0 1 1 216.6 180" fill="none" stroke="url(#gg)" stroke-width="18" stroke-linecap="round" stroke-dasharray="418.88" stroke-dashoffset="418.88" style="transition:stroke-dashoffset .25s ease"/>
+          <text id="gNum" x="130" y="140" text-anchor="middle" class="gnum">0</text>
+          <text x="130" y="163" text-anchor="middle" class="gunit">Mbps</text>
+          <text x="44" y="205" text-anchor="middle" class="glbl">0</text>
+          <text x="216" y="205" text-anchor="middle" class="glbl">50+</text>
+        </svg>
+        <div class="phase" id="gPhase">Tap start to begin</div>
+        <div class="server" id="spServer">Uses the nearest available server</div>
+        <div class="results four">
+          <div class="res"><span>DOWN Mbps</span><b id="rDown">—</b></div>
+          <div class="res"><span>UP Mbps</span><b id="rUp">—</b></div>
+          <div class="res"><span>PING ms</span><b id="rPing">—</b></div>
+          <div class="res"><span>JITTER ms</span><b id="rJit">—</b></div>
+        </div>
+        <div class="server" id="spData"></div>
+        <button class="btn primary full" id="spBtn" style="margin-top:14px">Start test</button>
+        <p class="muted tiny" style="margin:10px 0 0">For the best result, stand near the Wi-Fi access point. One test every 2 minutes keeps the Wi-Fi fast for everyone.</p>
+      </div>
+      <div class="card" id="spVerdict" hidden></div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Recent tests</h3><button class="link" id="spClear">Clear</button></div>
+        <div class="list" id="spHist"></div>
+        <p class="muted tiny" style="margin:8px 0 0">Shared with {{BRAND}} to help keep the network fast.</p>
+      </div>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section class="view" id="v-account">
+      <h2 style="margin:4px 2px 12px;font-size:22px;letter-spacing:-.6px">My Wi-Fi</h2>
+      <div id="accStatus"></div>
+      <div id="linkAcc"></div>
+      <div id="rcptCard"></div>
+      <div id="browserCard"></div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h3>Expiry reminders</h3><span class="muted small" id="remindTxt">Get a notification before your plan ends.</span></div><button class="btn soft" id="remindBtn">Turn on</button></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #edf1f4"><div><h3>Get the app</h3><span class="muted small">Add {{BRAND}} to your home screen.</span></div><button class="btn soft" data-install>Add</button></div>
+      </div>
+      <div class="card">
+        <h3>Paid but not connected?</h3>
+        <p class="muted small" style="margin:0 0 12px">Enter the M-Pesa code from your SMS and you'll be connected straight away.</p>
+        <button class="btn soft full" data-receipt>Enter M-Pesa code</button>
+      </div>
+      <div class="card">
+        <h3>Redeem a voucher</h3>
+        <p class="muted small" style="margin:0">Enter the code you got from {{BRAND}}.</p>
+        <div class="field"><label for="vCode">Voucher code</label><input id="vCode" placeholder="e.g. KN-ABCD-2345" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+        <button class="btn primary full" id="vBtn" style="margin-top:12px">Redeem voucher</button>
+      </div>
+      <div class="card">
+        <h3>My details</h3>
+        <p class="muted small" style="margin:0">Saved on this device so checkout is faster next time. We never share your number.</p>
+        <div class="field"><label for="pName">Your name</label><input id="pName" maxlength="60" autocomplete="name" placeholder="e.g. Amina"></div>
+        <div class="field"><label for="pPhone">M-Pesa number</label><input id="pPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX"></div>
+        <button class="btn outline full" id="pBtn" style="margin-top:12px">Save details</button>
+      </div>
+      <div class="card"><h3>Recent payments</h3><div class="list" id="payList"><p class="muted small" style="margin:0">No payments yet.</p></div></div>
+    </section>
+
+    <!-- HELP -->
+    <section class="view" id="v-help">
+      <h2 style="margin:4px 2px 12px;font-size:22px;letter-spacing:-.6px">Help &amp; status</h2>
+      <div id="statusBox"></div>
+      <div class="card">
+        <h3>Talk to us</h3>
+        <p class="muted small" style="margin:0 0 12px">We reply on WhatsApp. It works once you're online or on mobile data.</p>
+        <a class="btn wa full" id="waBtn" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+      <div class="card">
+        <h3>Questions</h3>
+        <details><summary>How do I pay?</summary><p>Choose a plan, enter your M-Pesa number and confirm. A prompt appears on your phone — enter your PIN there. You're connected automatically once payment is confirmed.</p></details>
+        <details><summary>I paid but I'm not online</summary><p>Tap "Already paid?" and enter the M-Pesa code from your confirmation SMS. You'll be connected straight away, even if someone else's number paid.</p></details>
+        <details><summary>Can I move my plan to another phone?</summary><p>Yes. Enter the M-Pesa code on the other phone. The plan works on one device at a time, so it stops on the first one.</p></details>
+        <details><summary>Is the data really unlimited?</summary><p>Yes. There's no data cap on any plan. Speeds are shared, so they can be lower at very busy times.</p></details>
+        <details><summary>What happens if I buy again before my time ends?</summary><p>The new time is added to what you have left. Nothing is lost.</p></details>
+        <details id="payeeFaq" hidden><summary>Why does the M-Pesa prompt show <span class="payeeName">OWNER</span>?</summary><p>That's the name on {{BRAND}}'s M-Pesa till. Your plan starts as soon as the payment is confirmed.</p></details>
+<details><summary>How does the free trial work?</summary><p>Each device can try {{BRAND}} FREE for 10 minutes once every 24 hours. No payment needed.</p></details>
+        <details><summary>Will {{BRAND}} ever ask for my PIN?</summary><p>Never. Only enter your PIN on the official M-Pesa prompt on your phone.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav" aria-label="Main">
+    <button class="on" data-go="home"><span class="ni">⌂</span>Home</button>
+    <button data-go="plans"><span class="ni">＋</span>Plans</button>
+    <button data-go="speed"><span class="ni">◔</span>Speed</button>
+    <button data-go="account"><span class="ni">◉</span>My Wi-Fi</button>
+    <button data-go="help"><span class="ni">?</span>Help</button>
+  </nav>
+</div>
+
+<div class="sheet-wrap" id="sheet" role="dialog" aria-modal="true"><div class="sheet" id="sheetBody"></div></div>
+<div class="overlay" id="overlay"><div class="spin" style="border-color:#ffffff33;border-top-color:#fff"></div><b style="font-size:18px">Connecting you…</b><span class="small" style="color:#cbd5e1">This takes a few seconds</span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px">Please enable JavaScript to use {{BRAND}} Wi-Fi.</p></noscript>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var S={mac:'',target:'',fromAP:false,plans:[],site:{},trial:{},method:'get',mpesa:false,me:null,expiry:0};
+var SAFE_TARGET=/^[A-Za-z0-9.:\-]+$/;
+var pollT=null,tt=null,testing=false,ARC=418.88;
+
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n){return 'KSh '+Number(n).toLocaleString('en-KE')}
+function dur(m){m=+m;if(m%1440===0){var d=m/1440;return d+(d===1?' day':' days')}if(m%60===0){var h=m/60;return h+(h===1?' hour':' hours')}if(m<60)return m+' min';return Math.floor(m/60)+'h '+(m%60)+'m'}
+function durShort(m){m=+m;if(m%1440===0)return[m/1440,m===1440?'DAY':'DAYS'];if(m%60===0)return[m/60,m===60?'HOUR':'HOURS'];return[m,'MIN']}
+function pad(n){return(n<10?'0':'')+n}
+function left(s){s=Math.max(0,Math.floor(s));var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;return(d?d+'d ':'')+pad(h)+':'+pad(m)+':'+pad(x)}
+function bytes(b){b=+b||0;if(b<1e6)return(b/1e3).toFixed(0)+' KB';if(b<1e9)return(b/1e6).toFixed(1)+' MB';return(b/1e9).toFixed(2)+' GB'}
+function when(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleString('en-KE',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},3800)}
+function api(p,body){
+  return fetch(p,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'})
+  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(typeof j.detail==='string'?j.detail:'Something went wrong. Please try again.');return j})});
+}
+function waLink(text){return 'https://wa.me/'+encodeURIComponent(S.site.whatsapp||'')+'?text='+encodeURIComponent(text+(S.mac?' (Device '+S.mac+')':''))}
+function myPhone(){return store('kn_phone')||''}
+
+/* ---------- where did we come from? ---------- */
+var q=new URLSearchParams(location.search);
+if(/^\d+-[0-9a-f]{16}$/.test(q.get('offer')||''))try{localStorage.setItem('kn_offer_tok',q.get('offer'))}catch(e){}
+var GO_TAB=/^(plans|speed|help)$/.test(q.get('go')||'')?q.get('go'):'';if(q.get('ntreset'))try{localStorage.removeItem('kn_nt_ask')}catch(e){}
+(function(){var f=window.fetch.bind(window);window.fetch=function(){return f.apply(null,arguments).catch(function(e){if(e&&e.name==='AbortError')throw e;
+  throw new Error(navigator.onLine?'Can\'t reach {{BRAND}} right now. Check that you\'re connected to {{BRAND}} Wi-Fi and try again.':'You\'re offline. Connect to {{BRAND}} Wi-Fi and try again.')})}})();
+window.addEventListener('offline',function(){toast('You\'re offline. Check your Wi-Fi connection.')});
+window.addEventListener('online',function(){toast('Back online');try{refreshMe()}catch(e){}});
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+var userScrolled=false;['touchstart','wheel','keydown'].forEach(function(ev){window.addEventListener(ev,function(){userScrolled=true},{once:true,passive:true})});
+function toTop(){window.scrollTo(0,0);document.querySelectorAll('main,.main,.views,.view,.content,.scroll').forEach(function(e){if(e.scrollTop)e.scrollTop=0})}
+window.addEventListener('load',function(){if(!userScrolled)toTop()});
+var qm=q.get('clientMac')||q.get('clientmac')||q.get('mac')||'';
+var qt=q.get('target')||'';
+if(qm){S.mac=qm;store('kn_mac',qm)}else{S.mac=store('kn_mac')||''}
+if(qt&&SAFE_TARGET.test(qt)){S.target=qt;store('kn_target',qt)}else{S.target=store('kn_target')||''}
+S.fromAP=!!(qm&&qt);
+if(location.search)history.replaceState(null,'',location.pathname);
+
+/* ---------- navigation & sheets ---------- */
+function go(v){
+  document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('active',x.id==='v-'+v)});
+  document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.go===v)});
+  window.scrollTo(0,0);
+  if(v==='account')refreshMe();
+}
+function sheet(title,html){$('#sheetBody').innerHTML='<div class="sheet-head"><h2>'+esc(title)+'</h2><button class="x" data-close aria-label="Close">×</button></div>'+html;$('#sheet').classList.add('open')}
+function closeSheet(){$('#sheet').classList.remove('open');clearInterval(pollT)}
+function needWifi(){sheet('Connect to {{BRAND}} Wi-Fi','<p class="muted">Join the <b>'+esc(S.site.brand_name||'{{BRAND}}')+'</b> Wi-Fi network first. This page opens automatically when you connect.</p><p class="muted small">If it doesn\'t, open any website in your browser while connected to the Wi-Fi.</p><button class="btn primary full" data-close>Got it</button>')}
+
+/* ---------- rendering ---------- */
+function planHTML(p){
+  var d=durShort(p.duration_min);
+  return '<button class="plan'+(p.popular?' pop':'')+'" data-plan="'+p.id+'">'+(p.popular?'<span class="badge">MOST POPULAR</span>':'')+
+    '<span class="dur">'+d[0]+'<small>'+d[1]+'</small></span>'+
+    '<span class="info"><b>'+esc(p.name)+'</b><span>Unlimited data · up to '+p.down_mbps+' Mbps</span></span>'+
+    '<span class="price">'+money(p.price)+'<small>one-time</small></span></button>';
+}
+function renderSite(){
+  var s=S.site;
+  if(s.brand_name){$('#brandName').textContent=s.brand_name;document.title=s.brand_name+' Wi-Fi'}
+  if(s.headline)$('#headline').textContent=s.headline;
+  if(s.subheadline)$('#subheadline').textContent=s.subheadline;
+  if(s.promo_text)$('#promo').textContent='★ '+s.promo_text;else $('#promo').hidden=true;
+  $('#waBtn').href=waLink('Hi '+(s.brand_name||'{{BRAND}}')+', I need help with my Wi-Fi.');
+}
+function renderPlans(){
+  var html=S.plans.map(planHTML).join('')||'<p class="muted">Plans are being updated. Please check back shortly.</p>';
+  $('#homePlans').innerHTML=html;$('#planList').innerHTML=html;
+}
+function activeCard(a){
+  return '<div class="active-card"><div class="lbl">YOUR PLAN · '+esc((a.plan||'').toUpperCase())+'</div>'+
+    '<div class="big" data-left>'+left(a.seconds_left)+'</div><div class="tiny" style="color:#d1fae5">time remaining · unlimited data</div>'+
+    '<div class="row"><span>Ends '+esc(when(a.expires_at))+'</span>'+(S.target?'<button class="btn amber" data-connect style="padding:9px 13px;font-size:12px">Connect now</button>':'')+'</div></div>';
+}
+function trialPeriod(){var d=+((S.trial&&S.trial.window_days)||1);return d===1?'every day':d===7?'every week':'every '+d+' days'}
+function renderCountdown(){
+  var a=S.me&&S.me.active&&S.me.access;
+  if(a&&!S.expiry)S.expiry=Date.now()+a.seconds_left*1000;
+  var html=a?activeCard(a):'';
+  ['#homeActive','#plansActive'].forEach(function(id){var el=$(id);if(el)el.innerHTML=html});
+  if(a&&!S.topDone&&!userScrolled){S.topDone=true;toTop()}
+}
+function renderMe(){
+  try{renderCountdown()}catch(e){if(window.console)console.error('countdown',e)}
+  try{renderMeInner()}catch(e){if(window.console)console.error('page',e)}
+  try{collectDeviceInfo()}catch(e){}
+  try{if(S.mac&&!S.ntSynced&&NT.sub)ntRefresh();renderPromoLinks();ntMaybePrompt()}catch(e){}
+  try{loadOffers(!S.me||!S.me.active)}catch(e){}
+  try{loadReceipts()}catch(e){}
+  try{if(S.me&&S.me.active!==undefined)syncSpeedHist()}catch(e){}
+  try{renderCountdown()}catch(e){if(window.console)console.error('countdown',e)}
+}
+function renderMeInner(){try{renderTimeBar()}catch(e){};renderLink();renderBrowserCard();
+  var m=S.me,a=m&&m.access;
+  var nm=((m&&m.profile&&m.profile.name)||'').trim().split(' ')[0];
+  var pill=$('#statusPill');pill.className='pill'+(a?' on':'');pill.innerHTML='<span class="dot"></span>'+(a?'Plan active':(nm?'Hi '+esc(nm):'Welcome'));
+  var hl=$('#hello');if(nm){hl.hidden=false;hl.textContent='Welcome back, '+nm+' 👋'}else{hl.hidden=true}
+  $('#homeExtras').innerHTML=a?'<div style="display:flex;gap:18px;justify-content:center;margin:-2px 0 12px">'+(isStandalone?'':'<button class="link" data-install>📲 Add to home screen</button>')+'<button class="link" data-go="account">🔔 Expiry reminders</button></div>':'';
+  try{updateRemind()}catch(e){}
+  $('#homeActive').innerHTML=a?activeCard(a):'';var pa=$('#plansActive');if(pa)pa.innerHTML=a?activeCard(a):'';
+  var tc=$('#trialCard'),mins=(m&&m.trial_minutes)||S.trial.minutes||10;
+  if(S.trial.enabled&&!a&&(!m||m.trial_available)){
+    tc.hidden=false;tc.className='card trial';
+    tc.innerHTML='<div class="ico">🎁</div><div class="txt"><b>Try it FREE for '+mins+' minutes</b><span>No payment needed. One free try per device '+trialPeriod()+'.</span></div><button class="btn primary" data-trial style="padding:11px 13px">Try FREE</button>';
+  }else if(S.trial.enabled&&!a&&m&&m.next_trial_at){
+    tc.hidden=false;tc.className='card';
+    tc.innerHTML='<p class="muted small" style="margin:0">You\'ve used your free trial. Your next FREE trial is available '+esc(when(m.next_trial_at))+'.</p>';
+  }else{tc.hidden=true}
+  $('#accStatus').innerHTML=a?
+    activeCard(a)+'<div class="card"><div class="list"><div class="item"><span class="muted">Data used</span><b>'+bytes(m.usage_bytes)+'</b></div><div class="item"><span class="muted">Plan</span><b>'+esc(a.plan)+'</b></div></div><button class="btn soft full" data-go="plans" style="margin-top:10px">Add more time</button></div>':
+    '<div class="card center"><h3>No active plan</h3><p class="muted small">Pick a plan and get online in seconds.</p><button class="btn primary full" data-go="plans">See plans</button></div>';
+  if(m&&m.profile){
+    if(document.activeElement!==$('#pName'))$('#pName').value=m.profile.name||'';
+    if(document.activeElement!==$('#pPhone')){$('#pPhone').value='';$('#pPhone').placeholder=m.profile.phone?('Saved: '+m.profile.phone+' · type to change'):'07XX XXX XXX'}
+  }
+  var pays=(m&&m.payments)||[];
+  $('#payList').innerHTML=pays.length?pays.map(function(p){
+    var label={paid:'Paid',pending:'Waiting',failed:'Not completed',timeout:'Unconfirmed'}[p.status]||p.status;
+    return '<div class="item"><span><b>'+esc(p.plan||'Plan')+'</b><br><span class="muted tiny">'+esc(when(p.at))+(p.receipt?' · '+esc(p.receipt):'')+'</span></span><span style="text-align:right"><b>'+money(p.amount)+'</b><br><span class="st '+esc(p.status)+'">'+esc(label)+'</span></span></div>';
+  }).join(''):'<p class="muted small" style="margin:0">No payments yet.</p>';
+}
+function refreshMe(){
+  if(!S.mac){S.me=null;renderMe();return Promise.resolve()}
+  return api('/api/me?mac='+encodeURIComponent(S.mac)).then(function(m){
+    S.me=m;S.expiry=m.access?Date.now()+m.access.seconds_left*1000:0;renderMe();
+  }).catch(function(){S.me=null;renderMe()});
+}
+function loadStatus(){
+  api('/api/status').then(function(r){
+    var list=r.announcements||[],act=list.filter(function(x){return x.state==='active'});
+    $('#statusBox').innerHTML=(act.length?'':'<div class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill on"><span class="dot"></span>All systems normal</span><span class="muted small">No known issues right now.</span></div>')+
+      list.map(function(x){return '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>'+esc(x.title)+'</h3><span class="st '+(x.state==='active'?'pending':'')+'">'+(x.state==='active'?'Ongoing':'Resolved')+'</span></div>'+(x.body?'<p class="muted small" style="margin:6px 0 0;white-space:pre-line">'+esc(x.body)+'</p>':'')+'<p class="tiny muted" style="margin:8px 0 0">Updated '+esc(when(x.updated_at))+'</p></div>'}).join('');
+    $('#homeNotice').innerHTML=act.length?'<div class="notice warn" style="margin:0 0 12px">⚠ '+esc(act[0].title)+' · <button class="link" data-go="help">Details</button></div>':'';
+  }).catch(function(){});
+}
+
+/* ---------- logging the device in at the access point ---------- */
+function handoff(a){
+  if(!a)return;
+  var t=S.target;
+  if(!t||!SAFE_TARGET.test(t)){
+    refreshMe();
+    sheet('You\'re all set','<div class="center"><div class="ok-ico">✓</div><p>Your plan is active until <b>'+esc(when(a.expires_at))+'</b>.</p><p class="muted small">If you\'re not browsing yet, turn your Wi-Fi off and on to reconnect.</p></div><button class="btn primary full" data-close>Done</button>');
+    return;
+  }
+  closeSheet();$('#overlay').classList.add('open');
+  setTimeout(function(){$('#overlay').classList.remove('open');toast('Still connecting? Tap Connect now, or turn Wi-Fi off and on.')},15000);
+  var url='http://'+t+'/portal/auth';
+  if(S.method==='post'){
+    var f=document.createElement('form');f.method='POST';f.action=url;
+    [['username',a.username],['password',a.password],['clientMac',S.mac]].forEach(function(kv){var i=document.createElement('input');i.type='hidden';i.name=kv[0];i.value=kv[1];f.appendChild(i)});
+    document.body.appendChild(f);f.submit();
+  }else{
+    location.href=url+'?'+new URLSearchParams({username:a.username,password:a.password,clientMac:S.mac}).toString();
+  }
+}
+function granted(a,title,msg){
+  S.me=Object.assign({},S.me||{},{active:true,access:a});S.expiry=Date.now()+a.seconds_left*1000;try{renderCountdown()}catch(e){}toTop();
+  sheet(title,'<div class="center"><div class="ok-ico">✓</div><p><b>'+esc(msg)+'</b></p><p class="muted small">'+esc(a.plan||'')+' · active until '+esc(when(a.expires_at))+'</p><p class="muted tiny">Connecting you now…</p></div>');
+  setTimeout(function(){handoff(a)},1600);
+}
+function autoConnect(){
+  var last=+(sessionStorage.getItem('kn_auto')||0);
+  if(Date.now()-last<90000){toast('Tap Connect now to get online.');return}
+  sessionStorage.setItem('kn_auto',String(Date.now()));
+  setTimeout(function(){handoff(S.me.access)},900);
+}
+
+/* ---------- payments ---------- */
+function openPay(id){
+  var p=S.plans.filter(function(x){return x.id===id})[0];if(!p)return;
+  if(!S.mac)return needWifi();
+  if(!S.mpesa){
+    sheet('M-Pesa coming soon','<p class="muted">Online M-Pesa checkout is being switched on. Meanwhile, get a voucher from us and redeem it under My Wi-Fi.</p><a class="btn wa full" href="'+waLink('Hi, I would like a voucher for '+p.name+' ('+money(p.price)+').')+'" target="_blank" rel="noopener">Get a voucher on WhatsApp</a><button class="btn outline full" data-go="account" style="margin-top:8px">I have a voucher</button>');
+    return;
+  }
+  sheet('Confirm your plan',
+    '<div class="sum"><div><b>'+esc(p.name)+'</b><div class="muted tiny">'+dur(p.duration_min)+' · unlimited data · up to '+p.down_mbps+' Mbps</div></div><b style="font-size:22px;white-space:nowrap">'+money(p.price)+'</b></div>'+
+    (S.me&&S.me.active?'<div class="notice">This adds '+dur(p.duration_min)+' to the time you already have.</div>':'')+
+    '<div class="field"><label for="payPhone">M-Pesa number</label><input id="payPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" value="'+esc(myPhone())+'"></div>'+
+    (S.me&&S.me.profile&&S.me.profile.name?'':'<div class="field"><label for="payName">Your first name <span class="muted">(optional)</span></label><input id="payName" maxlength="40" autocomplete="given-name" placeholder="So we can say hi next time"></div>')+
+    '<button class="btn primary full" id="payBtn" style="margin-top:14px">Pay '+money(p.price)+' with M-Pesa</button>'+
+    '<p class="muted tiny center" style="margin:10px 0 0">A prompt will appear on your phone. Enter your PIN there — we will never ask for it.</p>');
+  $('#payBtn').onclick=function(){startPay(p)};
+}
+function startPay(p){
+  var phone=$('#payPhone').value.trim(),clean=phone.replace(/[\s-]/g,'');
+  if(!/^(?:\+?254|0)?[17]\d{8}$/.test(clean)){toast('Enter a valid M-Pesa number, e.g. 0712345678');return}
+  store('kn_phone',clean);
+  var pn=$('#payName');if(pn&&pn.value.trim())api('/api/profile',{mac:S.mac,name:pn.value.trim(),phone:''}).catch(function(){});
+  var b=$('#payBtn');b.disabled=true;b.textContent='Sending prompt…';
+  api('/api/pay',{mac:S.mac,phone:clean,plan_id:p.id}).then(function(r){waitPay(r.payment_id,p,phone)})
+  .catch(function(e){b.disabled=false;b.textContent='Pay '+money(p.price)+' with M-Pesa';toast(e.message)});
+}
+function waitPay(id,p,phone){
+  sheet('Check your phone','<div class="center"><div class="spin"></div><p><b>Enter your M-Pesa PIN</b> on the prompt sent to '+esc(phone)+'.</p>'+payeeLine()+'<p class="muted small">'+money(p.price)+' for '+esc(p.name)+'. This page updates by itself.</p><p class="muted tiny" id="payWait">Waiting for confirmation…</p><button class="link" data-receipt style="margin-top:6px">I already got the M-Pesa SMS</button></div>');
+  var n=0;clearInterval(pollT);
+  pollT=setInterval(function(){
+    n++;
+    api('/api/pay/'+id+'?mac='+encodeURIComponent(S.mac)).then(function(s){
+      if(s.status==='paid'&&s.access){clearInterval(pollT);granted(s.access,'Payment received','You\'re all paid up!');return}
+      if(s.status==='failed'){clearInterval(pollT);payProblem(id,p,s.message||'The payment was not completed.',false);return}
+      if(s.status==='timeout'||n>=70){clearInterval(pollT);payProblem(id,p,'We haven\'t received confirmation from M-Pesa yet.',true);return}
+      var w=$('#payWait');if(w&&n>12)w.textContent='Still waiting… If the prompt disappeared, close this and try again.';
+    }).catch(function(){});
+  },3000);
+}
+function payProblem(id,p,msg,canCheck){
+  sheet('Payment not confirmed','<p>'+esc(msg)+'</p>'+payeeRetry()+'<p class="muted small">If M-Pesa sent you a confirmation SMS, don\'t pay again. Enter the code from the SMS and you\'ll be connected.</p>'+
+    '<button class="btn primary full" data-receipt>Enter M-Pesa code</button>'+
+    (canCheck?'<button class="btn outline full" id="chkBtn" style="margin-top:8px">Check again</button>':'<button class="btn outline full" id="retryBtn" style="margin-top:8px">Try again</button>')+
+    '<a class="btn outline full" style="margin-top:8px" href="'+waLink('Hi, I paid for '+p.name+' but I am not connected.')+'" target="_blank" rel="noopener">Get help on WhatsApp</a>');
+  if(canCheck)$('#chkBtn').onclick=function(){
+    api('/api/pay/'+id+'?mac='+encodeURIComponent(S.mac)).then(function(s){
+      if(s.status==='paid'&&s.access)granted(s.access,'Payment received','You\'re all paid up!');else toast('Not confirmed yet. Please try again in a moment.');
+    }).catch(function(e){toast(e.message)});
+  };
+  else $('#retryBtn').onclick=function(){openPay(p.id)};
+}
+
+/* ---------- M-Pesa code recovery ---------- */
+function openReceipt(){
+  if(!S.mac)return needWifi();
+  sheet('Enter your M-Pesa code',
+    '<p class="muted small" style="margin:0">It\'s at the start of your M-Pesa confirmation SMS: 10 letters and numbers.</p>'+
+    '<div class="field"><label for="rCode">M-Pesa code</label><input id="rCode" class="code" maxlength="10" placeholder="SLH7XK2P9Q" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>'+
+    '<div class="field"><label for="rPhone">Number that paid <span class="muted">(optional)</span></label><input id="rPhone" type="tel" inputmode="tel" placeholder="Only needed if the code isn\'t found"></div>'+
+    '<button class="btn primary full" id="rBtn" style="margin-top:14px">Connect me</button>'+
+    '<p class="muted tiny center" style="margin:10px 0 0">A plan works on one device at a time. Using the code here moves it to this device.</p>');
+  var c=$('#rCode');
+  c.addEventListener('input',function(){var v=c.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);if(v!==c.value)c.value=v});
+  c.focus();
+  $('#rBtn').onclick=function(){
+    var code=c.value,ph=$('#rPhone').value.replace(/[\s-]/g,'');
+    if(code.length!==10){toast('The M-Pesa code has 10 letters and numbers');return}
+    if(ph&&!/^(?:\+?254|0)?[17]\d{8}$/.test(ph)){toast('Check the phone number, e.g. 0712345678');return}
+    var b=$('#rBtn');b.disabled=true;b.textContent='Checking…';
+    api('/api/receipt',{mac:S.mac,receipt:code,phone:ph}).then(function(a){granted(a,'Payment found','You\'re connected to your plan')})
+    .catch(function(e){b.disabled=false;b.textContent='Connect me';toast(e.message);if(/number that paid/.test(e.message))$('#rPhone').focus()});
+  };
+}
+
+/* ---------- trial, voucher, profile ---------- */
+function startTrial(btn){
+  if(!S.mac)return needWifi();
+  btn.disabled=true;
+  api('/api/trial',{mac:S.mac}).then(function(a){granted(a,'Enjoy your free trial','Your free minutes have started')})
+  .catch(function(e){btn.disabled=false;toast(e.message);refreshMe()});
+}
+function redeem(){
+  var c=$('#vCode').value.trim();
+  if(c.replace(/[^A-Za-z0-9]/g,'').length<6){toast('Enter the full voucher code');return}
+  if(!S.mac)return needWifi();
+  var b=$('#vBtn');b.disabled=true;
+  api('/api/voucher',{mac:S.mac,code:c}).then(function(a){$('#vCode').value='';granted(a,'Voucher accepted','Your voucher is active')})
+  .catch(function(e){toast(e.message)}).then(function(){b.disabled=false});
+}
+function saveProfile(){
+  if(!S.mac)return needWifi();
+  var b=$('#pBtn');b.disabled=true;
+  api('/api/profile',{mac:S.mac,name:$('#pName').value,phone:$('#pPhone').value.replace(/[\s-]/g,'')})
+  .then(function(r){if(S.me)S.me.profile=r.profile;var tp=$('#pPhone').value.replace(/[\s-]/g,'');if(tp)store('kn_phone',tp);toast('Details saved');renderMe()})
+  .catch(function(e){toast(e.message)}).then(function(){b.disabled=false});
+}
+
+/* ---------- speed test ---------- */
+var CF='https://speed.cloudflare.com',STREAMS=4,DUR=10000,WARM=2000,SP={busy:false,gap:120,d:null},UPBUF=null;
+var COLO={NBO:'Nairobi, Kenya',MBA:'Mombasa, Kenya',DAR:'Dar es Salaam, Tanzania',EBB:'Kampala, Uganda',KGL:'Kigali, Rwanda',ADD:'Addis Ababa, Ethiopia',JNB:'Johannesburg, South Africa',CPT:'Cape Town, South Africa',LOS:'Lagos, Nigeria',CAI:'Cairo, Egypt',DXB:'Dubai, UAE',MCT:'Muscat, Oman',FRA:'Frankfurt, Germany',LHR:'London, UK',AMS:'Amsterdam, Netherlands',MRS:'Marseille, France',CDG:'Paris, France'};
+function gauge(v){var f=Math.min(1,Math.log(1+Math.max(0,v))/Math.log(51));$('#gArc').style.strokeDashoffset=ARC*(1-f);$('#gNum').textContent=v<10?v.toFixed(1):Math.round(v)}
+function phase(t){$('#gPhase').textContent=t}
+function fmt1(v){v=+v||0;return v<10?v.toFixed(1):String(Math.round(v))}
+function tfetch(url,opt,ms){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms);opt=opt||{};opt.signal=c.signal;return fetch(url,opt).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}
+function isAbort(e){return e&&e.name==='AbortError'}
+function devKey(){var h=(S.mac||'').replace(/[^0-9A-Fa-f]/g,'').toUpperCase();return h.length===12?h:'web'}
+function nextAllowed(){return +(store('kn_speed_next_'+devKey())||0)}
+function setNext(t){store('kn_speed_next_'+devKey(),String(t))}
+function fmtWait(ms){var s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+pad(s%60)}
+function tickBtn(){var b=$('#spBtn');if(!b||SP.busy)return;var w=nextAllowed()-Date.now();if(w>0){b.disabled=true;b.textContent='Test again in '+fmtWait(w)}else{b.disabled=false;b.textContent=SP.d!=null?'Test again':'Start test'}}
+setInterval(tickBtn,1000);
+
+/* Cloudflare's nearest server when reachable, otherwise our own server */
+function pickServer(){
+  return tfetch(CF+'/__down?bytes=0&r='+Math.random(),{cache:'no-store'},3000).then(function(r){
+    if(!r.ok)throw new Error('cf');
+    return tfetch(CF+'/__up',{method:'POST',body:new Blob([new Uint8Array(1024)],{type:'text/plain'})},3000);
+  }).then(function(r){
+    if(!r.ok)throw new Error('cf');
+    return tfetch(CF+'/meta',{cache:'no-store'},2500).then(function(r){return r.json()}).then(function(j){return j&&j.colo?j.colo:null}).catch(function(){
+      return tfetch(CF+'/cdn-cgi/trace',{cache:'no-store'},2500).then(function(r){return r.text()}).then(function(t){var m=t.match(/colo=([A-Z]{3})/);return m&&m[1]}).catch(function(){return null});
+    });
+  }).then(function(colo){return{kind:'cf',label:'Cloudflare · '+(coloName(colo)||'nearest server')}})
+  .catch(function(){return{kind:'own',label:'{{BRAND}} server · our hosting region, Israel'}});
+}
+function coloName(c){
+  if(!c)return null;
+  if(typeof c==='string')return COLO[c]||c;
+  var code=c.iata||c.code||'';if(COLO[code])return COLO[code];
+  var city=c.city||c.name||'',cc=c.cca2||c.countryCode||(typeof c.country==='string'?c.country:'');
+  return city?(city+(cc?', '+cc:'')):(code||null);
+}
+function urls(srv,tok){
+  return srv.kind==='cf'?
+    {ping:function(){return CF+'/__down?bytes=0&r='+Math.random()},down:function(){return CF+'/__down?bytes=25000000&r='+Math.random()},up:CF+'/__up',upType:'text/plain'}:
+    {ping:function(){return '/api/speed/ping?r='+Math.random()},down:function(){return '/api/speed/down?mb=25&t='+encodeURIComponent(tok)+'&r='+Math.random()},up:'/api/speed/up?t='+encodeURIComponent(tok),upType:'application/octet-stream'};
+}
+function measurePing(u){
+  var s=[],chain=Promise.resolve();
+  for(var i=0;i<12;i++){chain=chain.then(function(){if(SP.stop)throw new Error('stopped');var t=performance.now();return tfetch(u.ping(),{cache:'no-store'},4000).then(function(r){return r.arrayBuffer()}).then(function(){s.push(performance.now()-t)})})}
+  return chain.then(function(){
+    var x=s.slice(2),srt=x.slice().sort(function(a,b){return a-b}),j=0;
+    for(var i=1;i<x.length;i++)j+=Math.abs(x[i]-x[i-1]);
+    return{ping:srt[Math.floor(srt.length/2)],jitter:x.length>1?j/(x.length-1):0};
+  });
+}
+/* speed from the part after warm-up */
+function steady(samples,t0){
+  var s0=null,last=samples[samples.length-1];
+  for(var i=0;i<samples.length;i++){if(samples[i][0]>=t0+WARM){s0=samples[i];break}}
+  if(!s0||last[0]-s0[0]<500)s0=[t0,0];
+  return (last[1]-s0[1])*8/((last[0]-s0[0])/1000)/1e6;
+}
+/* live needle: speed over the last second */
+function live(samples){
+  var n=samples.length;if(n<2)return;var last=samples[n-1],ref=samples[0];
+  for(var i=n-1;i>=0;i--){if(last[0]-samples[i][0]>=1000){ref=samples[i];break}}
+  var dt=(last[0]-ref[0])/1000;if(dt>0)gauge((last[1]-ref[1])*8/dt/1e6);
+}
+function runPhase(worker){
+  var t0=performance.now(),st={total:0,end:t0+DUR,ctrls:[]},samples=[[t0,0]];SP.cur=st;
+  var tick=setInterval(function(){samples.push([performance.now(),st.total]);live(samples)},200);
+  var stop=setTimeout(function(){st.ctrls.forEach(function(c){try{c.abort()}catch(e){}})},DUR+200);
+  function done(){clearInterval(tick);clearTimeout(stop);st.ctrls.forEach(function(c){try{c.abort()}catch(e){}})}
+  var ws=[];for(var i=0;i<STREAMS;i++)ws.push(worker(st));
+  return Promise.all(ws).then(function(){done();samples.push([performance.now(),st.total]);SP.lastBytes=st.total;return steady(samples,t0)},function(e){done();throw e});
+}
+function downWorker(u){return function(st){
+  function next(){
+    if(performance.now()>=st.end)return Promise.resolve();
+    var c=new AbortController();st.ctrls.push(c);
+    return fetch(u.down(),{cache:'no-store',signal:c.signal}).then(function(r){
+      if(!r.ok)throw new Error('download '+r.status);
+      if(!r.body||!r.body.getReader)return r.arrayBuffer().then(function(b){st.total+=b.byteLength});
+      var rd=r.body.getReader();
+      function pump(){return rd.read().then(function(x){if(x.done)return;st.total+=x.value.length;return pump()})}
+      return pump();
+    }).then(next,function(e){if(isAbort(e))return;throw e});
+  }
+  return next();
+}}
+function upBlob(n,type){
+  if(!UPBUF){UPBUF=new Uint8Array(8388608);for(var i=0;i<UPBUF.length;i+=65536)crypto.getRandomValues(UPBUF.subarray(i,i+65536))}
+  return new Blob([UPBUF.subarray(0,n)],{type:type});
+}
+function upWorker(u){return function(st){
+  function next(size){
+    if(performance.now()>=st.end)return Promise.resolve();
+    var c=new AbortController(),ts=performance.now();st.ctrls.push(c);
+    return fetch(u.up,{method:'POST',body:upBlob(size,u.upType),cache:'no-store',signal:c.signal}).then(function(r){
+      if(!r.ok)throw new Error('upload '+r.status);
+      st.total+=size;
+      return next(performance.now()-ts<700?Math.min(size*2,8388608):size);
+    },function(e){if(isAbort(e))return;throw e});
+  }
+  return next(262144);
+}}
+
+function mbs(b){b=+b||0;return b>=1e9?(b/1e9).toFixed(2)+' GB':(b/1e6).toFixed(b<1e7?1:0)+' MB'}
+function dataLine(r){return 'Data used: '+mbs((r.db||0)+(r.ub||0))+' ('+mbs(r.db)+' down · '+mbs(r.ub)+' up)'}
+
+/* what the result means */
+var USES=[
+  ['Browsing, WhatsApp & email',function(r){return r.d>=0.5}],
+  ['SD video (480p)',function(r){return r.d>=1.5}],
+  ['YouTube & social video',function(r){return r.d>=3}],
+  ['HD video (1080p)',function(r){return r.d>=5}],
+  ['4K video',function(r){return r.d>=35}],
+  ['Video calls',function(r){return r.d>=1.5&&r.u>=1.5&&r.j<30}],
+  ['Online gaming',function(r){return r.cf?(r.p<70&&r.j<20&&r.d>=3):null}]
+];
+function headline(r){return r.d>=35?'Great for 4K streaming':r.d>=5?'Great for HD video':r.d>=3?'Good for YouTube and social video':r.d>=1.5?'OK for SD video and calls':r.d>=0.5?'Good for browsing and WhatsApp':'Very slow right now'}
+function planMbps(){var a=S.me&&S.me.access;if(!a)return 0;var p=S.plans.filter(function(x){return x.name===a.plan})[0];return p?p.down_mbps:0}
+function minPrice(){var ps=S.plans.map(function(p){return p.price});return ps.length?Math.min.apply(null,ps):0}
+function showVerdict(r){
+  var pm=planMbps(),slow=r.d<3||(pm&&r.d<pm*0.4),weak=(r.cf&&(r.j>30||r.p>150))||(slow&&r.j>30),v=$('#spVerdict');
+  v.hidden=false;
+  v.innerHTML='<h3>'+esc(headline(r))+'</h3><p class="muted small" style="margin:0 0 6px">'+(pm?'Your plan: up to '+pm+' Mbps · ':'')+'Tested on '+esc(r.s)+'<br>'+esc(dataLine(r))+'. Free on {{BRAND}} Wi-Fi; on mobile data it uses your bundle.</p>'+
+    '<div class="list">'+USES.map(function(x){var ok=x[1](r);return '<div class="item"><span>'+esc(x[0])+'</span><span class="st '+(ok===null?'pending':ok?'':'failed')+'">'+(ok===null?'Not measured':ok?'✓ Yes':'Not right now')+'</span></div>'}).join('')+'</div>'+
+    (r.cf?'':'<p class="muted tiny" style="margin:8px 0 0">Ping was measured to our server abroad, so it reads higher than to nearby sites.</p>')+
+    (weak?'<div class="notice warn">Your Wi-Fi signal may be weak: the connection is unsteady (high jitter). Move closer to the access point, ideally where you can see it, and test again.</div>':slow?'<div class="notice warn">Slower than expected. Move closer to the Wi-Fi, try again in a few minutes, or report it below.</div>':'')+
+    '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn soft" id="spShare" style="flex:1">Share result</button>'+(slow?'<a class="btn outline" id="spReport" target="_blank" rel="noopener" style="flex:1">Report slow speed</a>':'')+'</div>';
+  $('#spShare').onclick=function(){shareResult(r)};
+  if(slow)$('#spReport').href=waLink('Hi, my {{BRAND}} speed is slow. Test on '+when(r.t)+': '+fmt1(r.d)+' Mbps down, '+fmt1(r.u)+' Mbps up, '+Math.round(r.p)+' ms ping, '+Math.round(r.j)+' ms jitter ('+r.s+').');
+}
+function shareResult(r){
+  var url=location.origin,mp=minPrice();
+  var text='My '+(S.site.brand_name||'{{BRAND}}')+' Wi-Fi speed: '+fmt1(r.d)+' Mbps down · '+fmt1(r.u)+' Mbps up · '+Math.round(r.p)+' ms ping.'+(mp?' Unlimited Wi-Fi from '+money(mp)+'.':'');
+  if(navigator.share){navigator.share({title:'My Wi-Fi speed',text:text,url:url}).catch(function(){})}
+  else{window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank','noopener')}
+}
+
+/* last 5 results, on this phone only, per device */
+function histKey(){return 'kn_speed_hist_'+devKey()}
+function loadHist(){try{return JSON.parse(store(histKey())||'[]')}catch(e){return[]}}
+function saveHist(r){var h=loadHist();h.unshift(r);store(histKey(),JSON.stringify(h.slice(0,5)));renderHist()}
+function renderHist(){
+  var h=loadHist();
+  $('#spHist').innerHTML=h.length?h.map(function(x){return '<div class="item"><span><b>'+fmt1(x.d)+'</b> <span class="muted tiny">down</span> · <b>'+fmt1(x.u)+'</b> <span class="muted tiny">up</span> · '+Math.round(x.p)+' ms'+(x.db?' · '+mbs((x.db||0)+(x.ub||0)):'')+'<br><span class="muted tiny">'+esc(when(x.t))+' · '+esc(x.s)+'</span></span></div>'}).join(''):'<p class="muted small" style="margin:0">No tests yet.</p>';
+}
+$('#spClear').onclick=function(){store(histKey(),'[]');renderHist()};
+
+function stopSpeed(){SP.stop=true;var b=$('#spBtn');b.disabled=true;b.textContent='Stopping…';if(SP.cur){SP.cur.end=0;SP.cur.ctrls.forEach(function(c){try{c.abort()}catch(e){}})}}
+function runSpeed(){
+  if(SP.busy){stopSpeed();return}
+  var w=nextAllowed()-Date.now();if(w>0){toast('You can test again in '+fmtWait(w));return}
+  SP.busy=true;SP.stop=false;var b=$('#spBtn');b.disabled=false;b.textContent='Stop test';
+  ['#rPing','#rDown','#rUp','#rJit'].forEach(function(x){$(x).textContent='—'});$('#spData').textContent='';gauge(0);$('#spVerdict').hidden=true;
+  phase('Starting…');
+  var r={t:Date.now()};
+  api('/api/speed/start',{mac:S.mac||''}).then(function(st){
+    if(!st.ok){setNext(Date.now()+st.wait*1000);throw new Error('wait')}
+    SP.gap=st.gap||120;setNext(Date.now()+SP.gap*1000);
+    phase('Finding the nearest server…');$('#spServer').textContent='Finding the nearest server…';
+    return pickServer().then(function(srv){
+      r.s=srv.label;r.cf=srv.kind==='cf';$('#spServer').textContent='Server: '+srv.label;
+      var u=urls(srv,st.token);
+      phase('Checking ping…');
+      return measurePing(u).then(function(p){
+        r.p=p.ping;r.j=p.jitter;$('#rPing').textContent=Math.round(p.ping);$('#rJit').textContent=Math.round(p.jitter);
+        if(SP.stop)throw new Error('stopped');phase('Testing download…');return runPhase(downWorker(u));
+      }).then(function(d){
+        r.d=d;r.db=SP.lastBytes;$('#rDown').textContent=fmt1(d);if(SP.stop)throw new Error('stopped');gauge(0);phase('Testing upload…');return runPhase(upWorker(u));
+      }).then(function(up){
+        r.u=up;r.ub=SP.lastBytes;$('#rUp').textContent=fmt1(up);$('#spData').textContent=dataLine(r);gauge(r.d);if(SP.stop)throw new Error('stopped');phase('Done');SP.d=r.d;saveHist(r);showVerdict(r);reportSpeed(r);
+      });
+    });
+  }).catch(function(e){gauge(0);phase(e&&e.message==='stopped'?'Test stopped.':e&&e.message==='wait'?'Please wait a moment before testing again.':'The test could not finish. Check your connection and try again.')})
+  .then(function(){SP.busy=false;tickBtn()});
+}
+renderHist();
+
+/* ---------- app install & expiry reminders ---------- */
+var deferredInstall=null,swReg=null;
+var isStandalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstall=e});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').then(function(r){swReg=r;updateRemind()}).catch(function(){})}
+function appLink(){return location.origin+'/'+(S.mac?'?mac='+encodeURIComponent(S.mac):'')}
+function openInstall(){
+  if(isStandalone){sheet('You have the app','<p class="muted">You\'re already using {{BRAND}} from your home screen.</p><button class="btn primary full" data-close>OK</button>');return}
+  if(deferredInstall){var d=deferredInstall;deferredInstall=null;d.prompt();d.userChoice.then(function(c){if(c.outcome==='accepted')toast('{{BRAND}} added to your home screen')});return}
+  var link=appLink();
+  var steps=isIOS?
+    '<ol class="steps"><li><span>Open this page in <b>Safari</b>: tap Copy link, then paste it in Safari.</span></li><li><span>Tap the <b>Share</b> button (square with an arrow).</span></li><li><span>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</span></li></ol>':
+    '<ol class="steps"><li><span>Tap <b>Open in browser</b> below.</span></li><li><span>In Chrome, tap the <b>⋮</b> menu at the top right.</span></li><li><span>Choose <b>Install app</b> or <b>Add to Home screen</b>.</span></li></ol>';
+  sheet('Add {{BRAND}} to your home screen',steps+
+    (isIOS?'':'<a class="btn primary full" href="'+esc(link)+'" target="_blank" rel="noopener" style="margin-top:12px">Open in browser</a>')+
+    '<button class="btn outline full" id="copyLink" style="margin-top:8px">Copy link</button>'+
+    '<p class="muted tiny center" style="margin:10px 0 0;word-break:break-all">'+esc(link)+'</p>'+
+    '<p class="muted tiny center" style="margin:6px 0 0">The Wi-Fi login window can\'t add apps, so this opens in your normal browser.</p>');
+  $('#copyLink').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){toast('Link copied')},function(){toast('Press and hold the link above to copy it')})};
+}
+function b64ToU8(s){s=s.replace(/-/g,'+').replace(/_/g,'/');var p=s.length%4?'===='.slice(s.length%4):'';var r=atob(s+p),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
+function pushSupported(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
+function updateRemind(){
+  var b=$('#remindBtn'),t=$('#remindTxt');if(!b)return;
+  if(!pushSupported()){
+    var ios=isIOS&&!isStandalone;b.textContent=ios?'How?':'Open in browser';b.dataset.mode=ios?'ios':'browser';
+    t.textContent=ios?'On iPhone, add {{BRAND}} to your home screen first.':'Reminders work in your normal browser, not the Wi-Fi login window.';return}
+  if(Notification.permission==='denied'){b.textContent='Blocked';b.dataset.mode='denied';t.textContent='Notifications are blocked for this site in your browser settings.';return}
+  if(!swReg){b.textContent='Turn on';b.dataset.mode='on';return}
+  swReg.pushManager.getSubscription().then(function(sub){
+    if(sub){b.textContent='Turn off';b.dataset.mode='off';t.textContent='On. We\'ll notify you 15 minutes before your plan ends.'}
+    else{b.textContent='Turn on';b.dataset.mode='on';t.textContent='Get a notification before your plan ends.'}
+  }).catch(function(){});
+}
+function toggleRemind(){
+  var b=$('#remindBtn'),mode=b.dataset.mode;
+  if(mode==='ios'||mode==='browser')return openInstall();
+  if(mode==='denied'){toast('Allow notifications for this site in your browser settings, then try again.');return}
+  if(!S.mac)return needWifi();
+  if(!S.vapid||!swReg){toast('Open this page in your normal browser to turn on reminders.');return}
+  b.disabled=true;
+  if(mode==='off'){
+    swReg.pushManager.getSubscription().then(function(sub){if(!sub)return;return api('/api/push/unsubscribe',{endpoint:sub.endpoint}).catch(function(){}).then(function(){return sub.unsubscribe()})})
+    .then(function(){toast('Reminders turned off')}).catch(function(){}).then(function(){b.disabled=false;updateRemind()});
+    return;
+  }
+  Notification.requestPermission().then(function(perm){
+    if(perm!=='granted')throw new Error('Notifications were not allowed.');
+    return swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ToU8(S.vapid)});
+  }).then(function(sub){var j=sub.toJSON();return api('/api/push/subscribe',{mac:S.mac,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth})})
+  .then(function(){toast('Reminders on. We\'ll let you know before your time ends.')})
+  .catch(function(e){toast(e.message||'Could not turn on reminders.')})
+  .then(function(){b.disabled=false;updateRemind()});
+}
+
+/* ---------- open in the real browser ---------- */
+function inLoginWindow(){
+  var ua=navigator.userAgent;
+  if(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)return false;
+  if(/android/i.test(ua))return /; wv\)/.test(ua);
+  if(/iphone|ipad|ipod/i.test(ua))return !/Safari\//.test(ua);
+  return false;
+}
+function renderBrowserCard(){
+  var el=$('#browserCard');if(!el)return;
+  if(!S.mac||!inLoginWindow()){el.innerHTML='';return}
+  var q=S.mac?'?mac='+encodeURIComponent(S.mac):'',link=location.origin+'/'+q,android=/android/i.test(navigator.userAgent);
+  var intent='intent://'+location.host+'/'+q+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(link)+';end';
+  el.innerHTML='<div class="card"><h3>Open {{BRAND}} in your browser</h3>'+
+    '<p class="muted small" style="margin:0 0 12px">This Wi-Fi login window closes after you connect. Open {{BRAND}} in '+(android?'Chrome':'Safari')+' to check your time, top up and get reminders any time.</p>'+
+    (android?'<a class="btn primary full" href="'+esc(intent)+'">Open in Chrome</a>':'')+
+    '<button class="btn '+(android?'outline':'primary')+' full" id="bcCopy" style="margin-top:8px">Copy link</button>'+
+    '<p class="muted tiny center" style="margin:8px 0 0;word-break:break-all">'+esc(link)+'</p>'+
+    (android?'':'<p class="muted tiny center" style="margin:4px 0 0">Then open Safari and paste it into the address bar.</p>')+'</div>';
+  $('#bcCopy').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){toast('Link copied')},function(){toast('Press and hold the link to copy it')})};
+}
+
+/* ---------- link this browser ---------- */
+function renderLink(){
+  var h=S.mac?'':'<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h3>Already a customer?</h3><span class="muted small">Link this browser to see your plan and payments.</span></div><button class="btn soft" data-link>Link</button></div>';
+  var a=$('#linkHome'),b=$('#linkAcc');if(a)a.innerHTML=h;if(b)b.innerHTML=h;
+}
+function openLink(){
+  sheet('Link this browser','<p class="muted small" style="margin:0">Enter the M-Pesa code from any payment you made for {{BRAND}} Wi-Fi.</p>'+
+    '<div class="field"><label for="lkCode">M-Pesa code</label><input id="lkCode" class="code" maxlength="10" placeholder="SLH7XK2P9Q" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>'+
+    '<button class="btn primary full" id="lkBtn" style="margin-top:14px">Link this browser</button>'+
+    '<p class="muted tiny center" style="margin:10px 0 0">No payment yet? Just connect to the Wi-Fi and open any website. You\'ll be recognised automatically.</p>');
+  var c=$('#lkCode');
+  c.addEventListener('input',function(){var v=c.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);if(v!==c.value)c.value=v});
+  c.focus();
+  $('#lkBtn').onclick=function(){
+    if(c.value.length!==10){toast('The M-Pesa code has 10 letters and numbers');return}
+    var b=$('#lkBtn');b.disabled=true;b.textContent='Checking…';
+    api('/api/link',{receipt:c.value}).then(function(r){S.mac=r.mac;store('kn_mac',r.mac);closeSheet();toast('This browser is now linked');refreshMe()})
+    .catch(function(e){b.disabled=false;b.textContent='Link this browser';toast(e.message)});
+  };
+}
+
+/* ---------- countdown bar at the top ---------- */
+function renderTimeBar(){
+  var b=$('#timeBar');if(!b)return;
+  var a=S.me&&S.me.access;
+  if(!a){b.hidden=true;b.innerHTML='';return}
+  var secs=S.expiry?(S.expiry-Date.now())/1000:a.seconds_left;
+  b.hidden=false;b.className='timebar'+(secs<600?' low':'');
+  b.innerHTML='<span>⏱ <b>'+esc((a.plan||'Your plan').toUpperCase())+'</b> · <span class="t" data-left>'+left(secs)+'</span> left</span>'+
+    (S.target?'<button data-connect>Connect</button>':'<button data-go="plans">Top up</button>');
+}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshMe()});
+window.addEventListener('focus',function(){refreshMe()});
+setInterval(function(){if(!document.hidden)refreshMe()},60000);
+
+/* ---------- terms & privacy links (bottom of the landing page) ---------- */
+(function(){
+  var css=document.createElement('style');
+  css.textContent='.legal{font-size:12px;color:#64748b;text-align:center;margin:16px 8px 6px}.legal a{color:#0f766e;font-weight:700;text-decoration:none}';
+  document.head.appendChild(css);
+  var els=[].slice.call(document.querySelectorAll('h2,h3,h4,b,strong,p,span,div'));
+  var hit=els.filter(function(e){return e.children.length===0&&/need help\?/i.test(e.textContent)})[0];
+  if(!hit)return;
+  var block=hit.closest('.card')||hit.parentNode;
+  var f=document.createElement('p');f.className='legal';
+  f.innerHTML='<a href="/terms">Terms of use</a> · <a href="/privacy">Privacy notice</a>';
+  block.parentNode.insertBefore(f,block.nextSibling);
+})();
+
+/* ---------- name shown on M-Pesa prompts ---------- */
+S.payee='';
+function payeeName(){return esc(String(S.payee||'').toUpperCase())}
+function payeeLine(){return S.payee?'<p class="payee">The prompt shows <b>'+payeeName()+'</b>.</p>':''}
+function payeeRetry(){return S.payee?'<p class="payee">The prompt shows <b>'+payeeName()+'</b>. You can try again.</p>':''}
+function applyPayee(){
+  var sec=document.querySelector('.secure');
+  if(sec){if(!sec.dataset.orig)sec.dataset.orig=sec.innerHTML;sec.innerHTML=S.payee?'🔒 Secure M-Pesa checkout · Prompts show <b>'+payeeName()+'</b> · We never ask for your PIN':sec.dataset.orig}
+  var fq=$('#payeeFaq');if(fq){fq.hidden=!S.payee;fq.querySelectorAll('.payeeName').forEach(function(x){x.textContent=String(S.payee||'').toUpperCase()})}
+}
+(function(){var css=document.createElement('style');css.textContent='.payee{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:12px;padding:9px 12px;font-size:13px;margin:10px 0;text-align:left}';document.head.appendChild(css)})();
+api('/api/plans').then(function(d){S.payee=(d&&d.payee)||'';applyPayee()}).catch(function(){});
+(function(){var o=openPay;openPay=function(){var r=o.apply(this,arguments);
+  try{var b=$('#payBtn');if(b&&S.payee&&!$('#payeeNote')){var n=document.createElement('p');n.id='payeeNote';n.className='payee';
+    n.innerHTML='Your M-Pesa prompt will show the name <b>'+payeeName()+'</b>.';b.parentNode.insertBefore(n,b)}}catch(e){}
+  return r}})();
+
+/* ---------- payment receipts in My Wi-Fi ---------- */
+function loadReceipts(){
+  var el=$('#rcptCard');if(!el||!S.mac)return;
+  var now=Date.now();if(S.rcAt&&now-S.rcAt<60000&&S.rcMac===S.mac)return;S.rcAt=now;S.rcMac=S.mac;
+  api('/api/receipts?mac='+encodeURIComponent(S.mac)).then(function(r){
+    var list=(r&&r.receipts)||[];
+    if(!list.length){el.innerHTML='';return}
+    el.innerHTML='<div class="card"><h3>Receipts</h3>'+list.map(function(x){
+      return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #e2e8f0">'+
+        '<span><b>'+esc(x.plan)+'</b> · '+money(x.amount)+'<br><span class="muted tiny">'+esc(x.date)+(x.code?' · '+esc(x.code):'')+'</span></span>'+
+        '<a href="'+esc(x.url)+'" class="btn soft" style="padding:8px 11px;white-space:nowrap;text-decoration:none">View receipt</a></div>'}).join('')+'</div>';
+  }).catch(function(){});
+}
+
+function reportSpeed(r){
+  if(!S.mac||!r||r.demo)return;
+  var sent=[];try{sent=JSON.parse(store('kn_speed_sent')||'[]')}catch(e){}
+  if(r.t&&sent.indexOf(r.t)>=0)return;
+  api('/api/speed/result',{mac:S.mac,down:+r.d||0,up:+r.u||0,ping:+r.p||0,jitter:+r.j||0,bytes_down:+r.db||0,bytes_up:+r.ub||0,server:String(r.s||''),cloudflare:!!r.cf,at:+r.t||0})
+  .then(function(x){if(x&&x.ok&&r.t){try{var s2=JSON.parse(store('kn_speed_sent')||'[]');s2.push(r.t);store('kn_speed_sent',JSON.stringify(s2.slice(-60)))}catch(e){}}}).catch(function(){});
+}
+function syncSpeedHist(){
+  if(!S.mac||S.histSynced)return;S.histSynced=true;
+  try{loadHist().forEach(function(r,n){if(r&&r.t&&r.d!=null&&!r.demo)setTimeout(function(){reportSpeed(r)},800*(n+1))})}catch(e){}
+}
+
+/* ---------- notifications opt-in & home links ---------- */
+var NT={reg:null,sub:null},ntTouched=false;
+document.addEventListener('click',function(){ntTouched=true},true);
+function ntSupported(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
+function ntIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)}
+function ntStandalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
+function ntInstalled(){return ntStandalone()||store('kn_installed')==='1'}
+function ntLoginWin(){return typeof inLoginWindow==='function'&&inLoginWindow()}
+window.addEventListener('appinstalled',function(){store('kn_installed','1');renderPromoLinks()});
+function ntState(){
+  if(ntIOS()&&!ntStandalone())return 'needs-install';
+  if(!ntSupported())return 'unsupported';
+  if(Notification.permission==='denied')return 'blocked';
+  return (NT.sub&&Notification.permission==='granted')?'on':'off';
+}
+function ntB64(v){var p='='.repeat((4-v.length%4)%4),b=atob((v+p).replace(/-/g,'+').replace(/_/g,'/'));var a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function ntSave(sub){return api('/api/notify/subscribe',{mac:S.mac,sub:sub.toJSON(),ua:navigator.userAgent.slice(0,120)}).then(function(){store('kn_nt_mac',S.mac)})}
+function ntRefresh(){
+  if(!ntSupported()){renderPromoLinks();return}
+  navigator.serviceWorker.register('/sw.js').then(function(r){NT.reg=r;return r.pushManager.getSubscription()}).then(function(sub){
+    NT.sub=sub;
+    if(sub&&Notification.permission==='granted'&&S.mac&&!S.ntSynced){S.ntSynced=true;ntSave(sub).catch(function(){S.ntSynced=false})}
+    renderPromoLinks();
+  }).catch(function(){renderPromoLinks()});
+}
+function ntInstallHelp(){
+  if(typeof openInstall==='function'&&!ntIOS())return openInstall();
+  sheet('Add {{BRAND}} to your Home Screen','<p class="muted small" style="margin-top:0">'+(ntIOS()?'On iPhone, notifications work from the {{BRAND}} app on your Home Screen:':'Add {{BRAND}} to your home screen:')+'</p>'+
+    '<ol class="small" style="padding-left:18px;line-height:1.8">'+(ntIOS()?'<li>Open this page in <b>Safari</b></li><li>Tap the <b>Share</b> button</li><li>Choose <b>Add to Home Screen</b></li><li>Open {{BRAND}} from your Home Screen</li>':'<li>Open your browser menu (⋮)</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b></li>')+'</ol>');
+}
+function ntBlockedHelp(){sheet('Notifications are blocked','<p class="muted small" style="margin-top:0">Notifications for {{BRAND}} were blocked earlier. To allow them, tap the lock icon next to the address (or browser Settings → Site settings → Notifications), allow {{BRAND}}, then come back here.</p>')}
+function ntEnable(){
+  var st=ntState();
+  if(st==='needs-install')return ntInstallHelp();
+  if(st==='unsupported'){toast(ntLoginWin()?'Open {{BRAND}} in your browser (My Wi-Fi → Open in browser) to turn on notifications':'This browser can\'t show notifications');return}
+  if(st==='blocked')return ntBlockedHelp();
+  if(!S.mac){toast('Connect to {{BRAND}} Wi-Fi first');return}
+  Notification.requestPermission().then(function(perm){
+    if(perm!=='granted'){renderPromoLinks();if(perm==='denied')ntBlockedHelp();return}
+    return (S.vapid?Promise.resolve(S.vapid):api('/api/plans').then(function(d){S.vapid=d.vapid_public;return S.vapid}))
+    .then(function(v){return navigator.serviceWorker.register('/sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(r){NT.reg=r;
+      return r.pushManager.getSubscription().then(function(sub){return sub||r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ntB64(v)})})})})
+    .then(function(sub){NT.sub=sub;return ntSave(sub)})
+    .then(function(){closeSheet();toast('Notifications are on 🔔');renderPromoLinks();try{updateRemind()}catch(e){}});
+  }).catch(function(e){toast((e&&e.message)||'Couldn\'t turn on notifications. Please try again.')});
+}
+function renderPromoLinks(){
+  var el=$('#promoLinks');if(!el)return;
+  var hx=$('#homeExtras');if(hx)hx.style.display='none';
+  var st=ntState(),parts=[];
+  if(!ntInstalled())parts.push('<button class="link" data-ntinstall>📲 Add to home screen</button>');
+  if(st!=='on'&&!(st==='unsupported'&&!ntLoginWin()))parts.push('<button class="link" data-nton>🔔 '+(st==='blocked'?'Allow notifications':'Turn on notifications')+'</button>');
+  el.innerHTML=parts.length?'<div class="promolinks">'+parts.join('')+'</div>':'';
+}
+var ntSheetOpen=false,ntLastTouch=Date.now();
+['click','touchstart','keydown','scroll'].forEach(function(ev){document.addEventListener(ev,function(){ntLastTouch=Date.now()},{passive:true,capture:true})});
+(function(){var _s=sheet,_c=closeSheet;
+  sheet=function(){ntSheetOpen=true;return _s.apply(this,arguments)};
+  closeSheet=function(){if(S.ntPromptOpen){S.ntPromptOpen=false;try{sessionStorage.setItem('kn_nt_skip','1')}catch(e){}}ntSheetOpen=false;return _c.apply(this,arguments)};
+})();
+function ntSkipped(){try{return sessionStorage.getItem('kn_nt_skip')==='1'}catch(e){return false}}
+function ntMaybePrompt(){
+  if(S.ntTimer||S.ntShown)return;
+  S.ntTimer=setInterval(function(){
+    var m=S.me;if(!m||!S.mac)return;
+    var st=ntState(),returning=(m.profile&&m.profile.name)||(m.payments&&m.payments.length)||m.active;
+    if(st==='on'||st==='blocked'||st==='unsupported'||ntLoginWin()||ntSkipped()){clearInterval(S.ntTimer);S.ntTimer=null;return}
+    if(!returning||document.hidden||ntSheetOpen||Date.now()-ntLastTouch<3000)return;
+    clearInterval(S.ntTimer);S.ntTimer=null;S.ntShown=true;
+    var nm=(m.profile&&m.profile.name)?esc(m.profile.name.split(' ')[0])+', t':'T';
+    sheet('Never miss a thing 🔔','<p style="margin-top:0">'+nm+'urn on notifications and we\'ll let you know:</p>'+
+      '<ul class="small" style="padding-left:18px;margin:6px 0 12px;line-height:1.8"><li>⏰ Before your plan runs out</li><li>🎁 About offers and cashback</li><li>📶 When there\'s an outage, and when you get free time for it</li></ul>'+
+      (st==='needs-install'?'<p class="muted small">On iPhone, first add {{BRAND}} to your Home Screen, then open it from there.</p><button class="btn primary full" data-ntinstall>Show me how</button>'
+        :'<button class="btn primary full" data-nton>Turn on notifications</button>')+
+      '<button class="btn ghost full" data-ntlater style="margin-top:8px">Not now</button><p class="muted tiny center" style="margin:8px 0 0">You can turn them off any time.</p>');
+    S.ntPromptOpen=true;
+  },1500);
+}
+(function(){var c=document.createElement('style');c.textContent='.promolinks{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:6px 0 12px}.promolinks .link{font-weight:800;color:#0f766e;font-size:14px;background:none;border:0;cursor:pointer;padding:4px 2px}';document.head.appendChild(c)})();
+ntRefresh();
+if(GO_TAB)setTimeout(function(){try{go(GO_TAB)}catch(e){}},500);
+
+/* ---------- personal offers ---------- */
+S.offers=[];
+function loadOffers(force){
+  if(!S.mac){checkOfferTok();return}
+  if(!force&&S.offAt&&Date.now()-S.offAt<30000)return;S.offAt=Date.now();
+  api('/api/offers?mac='+encodeURIComponent(S.mac)).then(function(r){S.offers=(r&&r.offers)||[];renderOffers();checkOfferTok()}).catch(function(){checkOfferTok()});
+}
+function checkOfferTok(){
+  var tok=store('kn_offer_tok');if(!tok||S.tokChecked===tok)return;S.tokChecked=tok;
+  if(!S.mac){sheet('Your exclusive offer 🎁','<p class="muted small" style="margin-top:0">To confirm this offer is really yours, connect to <b>{{BRAND}} Wi-Fi</b>, then tap below.</p><a class="btn primary full" href="http://neverssl.com/">I\'m on {{BRAND}} Wi-Fi, show my offer</a>');return}
+  api('/api/offer/'+encodeURIComponent(tok)+'?mac='+encodeURIComponent(S.mac)).then(function(r){
+    store('kn_offer_tok','');
+    if(r&&r.ok){S.offers=[r.offer].concat(S.offers.filter(function(o){return o.id!==r.offer.id}));renderOffers();openOffer(r.offer);return}
+    var why=r&&r.reason;
+    if(why==='other')sheet('Offer not available','<p class="muted small" style="margin-top:0">This offer was made for another customer, so it can\'t be used on this device.</p>');
+    else if(why==='used')toast('You\'ve already used this offer');
+    else if(why==='expired')toast('Sorry, this offer has expired');
+    else if(why!=='device')toast('This offer is no longer available');
+  }).catch(function(){});
+}
+function offerCardHtml(o){
+  var top='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><span class="tag" style="background:#fef3c7;color:#92400e">🎁 JUST FOR YOU</span><span class="muted tiny">Ends '+esc(o.until_text)+'</span></div>';
+  var body='';
+  if(o.type==='free')body='<h3 style="margin:0 0 4px">'+esc(o.duration_text)+' free</h3><p class="muted small" style="margin:0 0 10px">A gift from {{BRAND}}. No payment needed.</p><button class="btn amber full" data-offer="'+o.id+'">Claim my free time</button>';
+  else if(o.type==='plan')body='<h3 style="margin:0 0 4px">'+esc(o.plan_name)+'</h3><p style="margin:0 0 10px"><s class="muted">'+money(o.orig)+'</s> <b style="font-size:22px;color:#0f766e">'+money(o.price)+'</b></p><button class="btn amber full" data-offer="'+o.id+'">Get it for '+money(o.price)+'</button>';
+  else if(o.type==='custom')body='<h3 style="margin:0 0 4px">'+esc(o.duration_text)+' of unlimited Wi-Fi</h3><p style="margin:0 0 10px"><b style="font-size:22px;color:#0f766e">'+money(o.price)+'</b> <span class="muted small">exclusive deal</span></p><button class="btn amber full" data-offer="'+o.id+'">Get it for '+money(o.price)+'</button>';
+  else body='<h3 style="margin:0 0 8px">'+o.percent+'% off every plan</h3>'+(o.plans||[]).map(function(x){return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #e2e8f0"><span><b>'+esc(x.name)+'</b><br><s class="muted tiny">'+money(x.orig)+'</s> <b style="color:#0f766e">'+money(x.price)+'</b></span><button class="btn soft" data-offer="'+o.id+'" data-oplan="'+x.id+'" style="padding:8px 12px">Buy</button></div>'}).join('');
+  return '<div class="card" style="border:2px solid #fbbf24;background:linear-gradient(180deg,#fffbeb,#fff)">'+top+body+'</div>';
+}
+function renderOffers(){var h=(S.offers||[]).map(offerCardHtml).join('');['#offerCard','#offerCardPlans'].forEach(function(id){var el=$(id);if(el)el.innerHTML=h})}
+function findOffer(id){return (S.offers||[]).filter(function(o){return o.id==id})[0]}
+function openOffer(o){
+  if(o.type==='free'){sheet('🎁 '+esc(o.duration_text)+' free','<p style="margin-top:0">A gift from {{BRAND}}, just for you. It starts as soon as you claim it.</p><button class="btn amber full" data-offer="'+o.id+'">Claim my free time</button>');return}
+  if(o.type==='percent'){go('home');setTimeout(function(){var el=$('#offerCard');if(el)el.scrollIntoView({behavior:'smooth'})},200);return}
+  offerCheckout(o);
+}
+function claimOffer(o){
+  api('/api/offer/claim',{mac:S.mac,offer_id:o.id}).then(function(r){S.offers=S.offers.filter(function(x){return x.id!==o.id});renderOffers();granted(r.access,'Enjoy your gift 🎁','Your free time has started.')})
+  .catch(function(e){toast(e.message)});
+}
+function offerCheckout(o,planId){
+  var pl=null,price=o.price,name=o.plan_name||(o.duration_text+' of unlimited Wi-Fi'),orig=o.orig;
+  if(o.type==='percent'){pl=(o.plans||[]).filter(function(x){return x.id==planId})[0];if(!pl)return;price=pl.price;name=pl.name;orig=pl.orig}
+  var ph=store('kn_phone')||'';
+  sheet('🎁 '+esc(name),'<p style="margin-top:0">'+(orig?'<s class="muted">'+money(orig)+'</s> ':'')+'<b style="font-size:24px;color:#0f766e">'+money(price)+'</b> <span class="tag" style="background:#fef3c7;color:#92400e">Just for you</span></p>'+
+    '<div class="field"><label for="ofPhone">M-Pesa number</label><input id="ofPhone" type="tel" value="'+esc(ph)+'" placeholder="07XX XXX XXX"></div>'+
+    (S.payee?'<p class="payee">Your M-Pesa prompt will show the name <b>'+esc(String(S.payee).toUpperCase())+'</b>.</p>':'')+
+    '<button class="btn primary full" id="ofPay" style="margin-top:10px">Pay '+money(price)+' with M-Pesa</button>');
+  $('#ofPay').onclick=function(){
+    var phone=$('#ofPhone').value.trim();if(phone.replace(/\D/g,'').length<9){toast('Enter your M-Pesa number');return}
+    var b=$('#ofPay');b.disabled=true;b.textContent='Sending prompt…';store('kn_phone',phone);
+    api('/api/offer/pay',{mac:S.mac,offer_id:o.id,plan_id:pl?pl.id:0,phone:phone}).then(function(r){S.offAt=0;waitPay(r.payment_id,{id:0,name:name,price:price,offerId:o.id,planId:pl?pl.id:0},phone)})
+    .catch(function(e){b.disabled=false;b.textContent='Pay '+money(price)+' with M-Pesa';toast(e.message)});
+  };
+}
+(function(){var o=openPay;openPay=function(p){if(p&&p.offerId){var of=findOffer(p.offerId);if(of)return offerCheckout(of,p.planId);toast('This offer is no longer available');return}return o.apply(this,arguments)}})();
+
+/* ---------- device & connection details (once per visit) ---------- */
+function collectDeviceInfo(){
+  if(!S.mac||S.diSent)return;S.diSent=true;
+  var ua=navigator.userAgent,c=navigator.connection||{},opened='browser';
+  try{if(typeof ntLoginWin==='function'&&ntLoginWin())opened='login window';else if(typeof ntStandalone==='function'&&ntStandalone())opened='installed app'}catch(e){}
+  var d={mac:S.mac,ua:ua.slice(0,250),screen:(screen.width||0)+'x'+(screen.height||0),lang:(navigator.language||'').slice(0,20),
+    memory:navigator.deviceMemory||0,cores:navigator.hardwareConcurrency||0,net_type:c.effectiveType||'',downlink:c.downlink||0,rtt:c.rtt||0,save_data:!!c.saveData,opened:opened};
+  var send=function(){api('/api/device/info',d).catch(function(){})};
+  try{
+    if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){
+      navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion','fullVersionList']).then(function(h){
+        d.model=h.model||'';d.platform=h.platform||'';d.platform_version=h.platformVersion||'';d.mobile=!!navigator.userAgentData.mobile;
+        var b=(h.fullVersionList||[]).filter(function(x){return !/Not.?A.?Brand|Chromium/i.test(x.brand)})[0];
+        if(b){d.browser=b.brand;d.browser_version=String(b.version).split('.')[0]}
+        send();
+      }).catch(send);
+    }else send();
+  }catch(e){send()}
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.closest('[data-close]')||t===$('#sheet'))return closeSheet();
+  var pl=t.closest('[data-plan]');if(pl)return openPay(+pl.dataset.plan);
+  if(t.closest('[data-receipt]')){clearInterval(pollT);return openReceipt()}
+  if(t.closest('[data-install]')){closeSheet();return openInstall()}
+  if(t.closest('[data-link]'))return openLink();
+  var ob=t.closest('[data-offer]');if(ob){var of=findOffer(ob.dataset.offer);closeSheet();if(!of){toast('This offer is no longer available');return}if(of.type==='free')return claimOffer(of);return offerCheckout(of,ob.dataset.oplan)}
+  if(t.closest('[data-nton]'))return ntEnable();
+  if(t.closest('[data-ntinstall]')){closeSheet();return ntInstallHelp()}
+  if(t.closest('[data-ntlater]'))return closeSheet();
+  var g=t.closest('[data-go]');if(g){closeSheet();return go(g.dataset.go)}
+  if(t.closest('[data-connect]')){if(S.me&&S.me.access)handoff(S.me.access);return}
+  var tr=t.closest('[data-trial]');if(tr)return startTrial(tr);
+});
+$('#remindBtn').onclick=toggleRemind;
+$('#vBtn').onclick=redeem;$('#pBtn').onclick=saveProfile;$('#spBtn').onclick=runSpeed;
+$('#vCode').addEventListener('keydown',function(e){if(e.key==='Enter')redeem()});
+
+setInterval(function(){
+  if(!S.expiry)return;
+  var s=(S.expiry-Date.now())/1000;
+  document.querySelectorAll('[data-left]').forEach(function(el){el.textContent=left(s)});var tb=$('#timeBar');if(tb&&!tb.hidden)tb.classList.toggle('low',s<600);
+  if(s<=0){S.expiry=0;refreshMe()}
+},1000);
+
+/* ---------- start ---------- */
+api('/api/plans').then(function(p){
+  S.plans=p.plans||[];S.site=p.site||{};S.trial=p.trial||{};S.method=p.ap_login_method||'get';S.mpesa=!!p.mpesa_ready;S.vapid=p.vapid_public||'';
+  renderSite();renderPlans();
+}).catch(function(){toast('Could not load plans. Pull down to refresh.')})
+.then(refreshMe).then(function(){
+  loadStatus();
+  if(S.mac)api('/api/visit',{mac:S.mac}).catch(function(){});
+  if(S.fromAP&&S.me&&S.me.active)autoConnect();
+});
+})();
+</script>
+</body>
+</html>

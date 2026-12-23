@@ -1,0 +1,15 @@
+[Unit]
+Description={{BRAND}} hotspot backend
+After=network.target mariadb.service
+
+[Service]
+User=kasinet
+Group=kasinet
+WorkingDirectory=/opt/kasinet
+ExecStart=/opt/kasinet/venv/bin/uvicorn app:app --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers
+Restart=always
+RestartSec=3
+MemoryMax=300M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+[Unit]
+Description={{BRAND}} keep-alive (prevents Oracle idle reclamation)
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/kasinet-keepalive
+User=nobody
+Nice=19
+CPUSchedulingPolicy=idle
+CPUQuota=50%
+MemoryMax=30M
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

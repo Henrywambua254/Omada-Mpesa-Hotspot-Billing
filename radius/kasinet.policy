@@ -1,0 +1,40 @@
+# {{BRAND}} login checks: registered access points, device lock, one live session per plan.
+# Modes come from the admin console (Settings -> Rules): off / log / enforce.
+kasinet_checks {
+	if (&Packet-Src-IP-Address != 127.0.0.1) {
+		update request {
+			&Tmp-String-1 := "%{sql:SELECT v FROM kn_settings WHERE k='check_ap'}"
+			&Tmp-String-2 := "%{sql:SELECT v FROM kn_settings WHERE k='check_device'}"
+		}
+
+		if (&Tmp-String-1 && (&Tmp-String-1 != "off")) {
+			if ("%{sql:SELECT COUNT(*) FROM kn_aps WHERE enabled=1 AND ((nas_id IS NOT NULL AND nas_id<>'' AND nas_id='%{NAS-Identifier}') OR (ap_mac IS NOT NULL AND REPLACE(REPLACE(UPPER('%{Called-Station-Id}'),'-',''),':','') LIKE CONCAT(REPLACE(UPPER(ap_mac),'-',''),'%%')))}" == "0") {
+				update request {
+					&Tmp-String-3 := "%{sql:INSERT INTO kn_audit (actor, action, details) VALUES ('RADIUS','Unknown access point',LEFT('nas-id=%{NAS-Identifier} called=%{Called-Station-Id} src=%{Packet-Src-IP-Address} user=%{User-Name} mode=%{Tmp-String-1}',500))}"
+				}
+				if (&Tmp-String-1 == "enforce") {
+					reject
+				}
+			}
+		}
+
+		if (&Tmp-String-2 && (&Tmp-String-2 != "off") && &Calling-Station-Id) {
+			if ("%{sql:SELECT COUNT(*) FROM kn_access WHERE username='%{User-Name}' AND REPLACE(REPLACE(UPPER(mac),'-',''),':','') = REPLACE(REPLACE(UPPER('%{Calling-Station-Id}'),'-',''),':','')}" == "0") {
+				update request {
+					&Tmp-String-3 := "%{sql:INSERT INTO kn_audit (actor, action, details) VALUES ('RADIUS','Login from another device',LEFT('device=%{Calling-Station-Id} user=%{User-Name} nas-id=%{NAS-Identifier} mode=%{Tmp-String-2}',500))}"
+				}
+				if (&Tmp-String-2 == "enforce") {
+					reject
+				}
+			}
+			elsif ("%{sql:SELECT COUNT(*) FROM radacct WHERE username='%{User-Name}' AND acctstoptime IS NULL AND COALESCE(acctupdatetime, acctstarttime) > NOW() - INTERVAL 10 MINUTE AND REPLACE(REPLACE(UPPER(callingstationid),'-',''),':','') <> REPLACE(REPLACE(UPPER('%{Calling-Station-Id}'),'-',''),':','')}" != "0") {
+				update request {
+					&Tmp-String-3 := "%{sql:INSERT INTO kn_audit (actor, action, details) VALUES ('RADIUS','Second session on one plan',LEFT('device=%{Calling-Station-Id} user=%{User-Name} nas-id=%{NAS-Identifier} mode=%{Tmp-String-2}',500))}"
+				}
+				if (&Tmp-String-2 == "enforce") {
+					reject
+				}
+			}
+		}
+	}
+}
