@@ -28,14 +28,14 @@ A self-hosted Wi-Fi hotspot billing platform for **TP-Link Omada EAP access poin
 [How it works](#how-it-works) · [Features](#features) · [Requirements](#requirements) · [Install](#install) · [Access point setup](#access-point-setup) · [After installing](#after-installing) · [Backups](#backups) · [Troubleshooting](#troubleshooting) · [Limits](#notes-and-limits) · [Roadmap](#roadmap) · [Contributing](#contributing) · [Licence](#licence)
 
 ## How it works
-~~
+```
 Customer phone --Wi-Fi--> TP-Link EAP (standalone, external portal)
                              |  RADIUS (login, usage)       ^ login hand-off
                              v                              |
               Your server: FreeRADIUS + MariaDB + app (FastAPI) + HTTPS (Caddy)
                              |                              ^
                  M-Pesa STK Push (Safaricom Daraja) --------+ payment confirmation
-~~
+```
 1. A customer joins your Wi-Fi and the EAP opens your branded portal.
 2. They pick a plan and approve the M-Pesa prompt on their phone.
 3. Safaricom confirms the payment, the server creates their login, and the EAP lets them online until the plan ends.
@@ -71,11 +71,11 @@ Customer phone --Wi-Fi--> TP-Link EAP (standalone, external portal)
 - Cloud firewall open for **TCP 80, 443** and **UDP 1812, 1813**.
 
 ## Install
-~~bash
+```bash
 git clone https://github.com/Henrywambua254/Omada-Mpesa-Hotspot-Billing.git
 cd Omada-Mpesa-Hotspot-Billing
 sudo ./install.sh
-~~
+```
 The installer asks for your **brand name**, **domain** and **server IP**, then installs and configures MariaDB, FreeRADIUS, the app, HTTPS, timers, security updates and fail2ban, and creates your admin account. At the end it prints the exact settings for your access points.
 
 ## Access point setup
@@ -109,11 +109,11 @@ If your router gives clients IPv6 addresses, turn off LAN IPv6 (the EAP portal w
 
 ## Backups
 Daily encrypted backups to any storage that accepts uploads by URL (e.g. an Oracle Object Storage pre-authenticated request):
-~~bash
+```bash
 sudo sh -c 'openssl rand -hex 32 > /etc/kasinet/backup.key && chmod 600 /etc/kasinet/backup.key'
 echo "PAR_URL='https://your-upload-url/'" | sudo tee /etc/kasinet/backup.conf >/dev/null && sudo chmod 600 /etc/kasinet/backup.conf
 sudo systemctl enable --now kasinet-backup.timer
-~~
+```
 Keep a copy of `backup.key` somewhere safe off the server: without it, backups can't be decrypted.
 
 ## Troubleshooting
