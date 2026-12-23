@@ -1,3 +1,6 @@
+#Hotspot Billing for TP-Link Omada (M-Pesa)
+A self-hosted Wi-Fi hotspot billing platform for TP-Link Omada EAP access points in standalone mode (external portal + RADIUS), with M-Pesa STK Push (Safaricom Daraja). Brand it with your own name.
+
 1. A customer joins your Wi-Fi and the EAP opens your branded portal.
 2. They pick a plan and approve the M-Pesa prompt on their phone.
 3. Safaricom confirms the payment, the server creates their login, and the EAP lets them online until the plan ends.
