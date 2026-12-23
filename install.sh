@@ -89,7 +89,7 @@ cp app/app.py /opt/kasinet/; cp app/static/* /opt/kasinet/static/
 for f in /opt/kasinet/app.py /opt/kasinet/static/*.html /opt/kasinet/static/*.js /var/www/kasinet-errors/*.html; do
   [ -f "$f" ] && sed -i -e "s/{{BRAND}}/$BRAND/g" -e "s/{{DOMAIN}}/$DOMAIN/g" -e "s/{{SERVER_IP}}/$SERVER_IP/g" "$f"; done
 python3 -m venv /opt/kasinet/venv
-/opt/kasinet/venv/bin/pip install --quiet fastapi "uvicorn[standard]" pymysql httpx pillow pywebpush segno reportlab "webauthn>=2.0"
+/opt/kasinet/venv/bin/pip install --quiet -r requirements.txt "uvicorn[standard]"
 openssl ecparam -name prime256v1 -genkey -noout -out /etc/kasinet/vapid_private.pem
 VAPID_PUB=$(openssl ec -in /etc/kasinet/vapid_private.pem -pubout -outform DER 2>/dev/null | tail -c 65 | base64 | tr '/+' '_-' | tr -d '=\n')
 python3 - "$DBPASS" "$RADSECRET" "$CBTOKEN" "$DOMAIN" "$SERVER_IP" "$VAPID_PUB" <<'PY'
