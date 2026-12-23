@@ -28,13 +28,26 @@ A self-hosted Wi-Fi hotspot billing platform for **TP-Link Omada EAP access poin
 [How it works](#how-it-works) · [Features](#features) · [Requirements](#requirements) · [Install](#install) · [Access point setup](#access-point-setup) · [After installing](#after-installing) · [Backups](#backups) · [Troubleshooting](#troubleshooting) · [Limits](#notes-and-limits) · [Roadmap](#roadmap) · [Contributing](#contributing) · [Licence](#licence)
 
 ## How it works
-```
-Customer phone --Wi-Fi--> TP-Link EAP (standalone, external portal)
-                             |  RADIUS (login, usage)       ^ login hand-off
-                             v                              |
-              Your server: FreeRADIUS + MariaDB + app (FastAPI) + HTTPS (Caddy)
-                             |                              ^
-                 M-Pesa STK Push (Safaricom Daraja) --------+ payment confirmation
+```mermaid
+flowchart LR
+  P["📱 Customer phone"]
+  E["📶 TP-Link EAP<br/>standalone · external portal"]
+  M["💳 M-Pesa<br/>Safaricom Daraja"]
+  subgraph S["🖥️ Your server"]
+    H["HTTPS<br/>Caddy"]
+    A["App<br/>FastAPI"]
+    R["FreeRADIUS"]
+    D[("MariaDB")]
+  end
+  P -->|"1 · joins Wi-Fi"| E
+  P -->|"2 · opens portal"| H
+  H --> A
+  A -->|"3 · STK Push"| M
+  M -->|"4 · payment confirmed"| A
+  P -->|"5 · login hand-off"| E
+  E -->|"6 · RADIUS login & usage"| R
+  A --- D
+  R --- D
 ```
 1. A customer joins your Wi-Fi and the EAP opens your branded portal.
 2. They pick a plan and approve the M-Pesa prompt on their phone.
